@@ -51,12 +51,8 @@ try {
 }
 if (saved) applyBrand(saved);
 else if (typeof document !== 'undefined') {
-  const sync =() => applyBrand(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark': 'light',
-  {
+  // Bronze is a dark-first identity: without a saved choice the app opens in the charcoal-and-bronze mode.
+  applyBrand('dark', {
     persist: false
-  });
-  sync();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',() => {
-    if (!globalThis.localStorage?.getItem(KEY)) sync()
   });
 }

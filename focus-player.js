@@ -1,24 +1,26 @@
-import {instructionRouteHTML} from './movement-instructions.js?v=32';
-import {sessionHeaderHTML} from './session-structure.js?v=32';
-import {extraTimeText} from './session-extras.js?v=32';
-import { variationSelectorHTML } from './variation-choice.js?v=32';
-import { effortText, painRule, doseText } from './training-safety.js?v=32';
+import {instructionRouteHTML} from './movement-instructions.js?v=34';
+import {sessionHeaderHTML} from './session-structure.js?v=34';
+import {extraTimeText} from './session-extras.js?v=34';
+import { variationSelectorHTML } from './variation-choice.js?v=34';
+import { effortText, painRule, doseText } from './training-safety.js?v=34';
 import {
   exercises
 }
-from './data/exercises.js?v=32';
+from './data/exercises.js?v=34';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=32';
+from './data/movement-atlas.js?v=34';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=32';
+from './ui.js?v=34';
 import {
   infographicSVG, siblingOptionsHTML
 }
-from './exercise-visuals.js?v=32';
+from './exercise-visuals.js?v=34';
+// Short doses are the screen's numeral; sentence-length doses read as instructions, not a poster.
+const targetHTML = text => `<div class="focus-target${String(text).length > 16 ? ' is-long' : ''}">${esc(text)}</div>`;
 const work = b => ['work', 'skill'].includes(b?.phase);
 export function playerProgress(session) {
   const active = session.plan.blocks[session.index];
@@ -148,7 +150,7 @@ export function focusPlayerHTML( {
         `${esc(performed.muscles.join(' · '))}` +
         `</p>`
       ): ''}` +
-      `${isWork || b.rampUp ? `<div class="focus-target">${esc(doseText(b))}</div>` : ''}` +
+      `${isWork || b.rampUp ? targetHTML(doseText(b)) : ''}` +
       `${isWork ? '<div class="difficulty-controls" role="group" aria-label="התאמת קושי">' +
         '<button class="secondary" data-difficulty="hard">קשה מדי</button>' +
         '<button class="secondary" data-difficulty="easy">קל מדי</button></div>' : ''}` +

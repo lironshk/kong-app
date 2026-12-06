@@ -23,7 +23,8 @@ export function unresolvedPain(profile = {}, {logs = profile.logs || [], now = n
 // Actual training and an explicit reassessment can end a break; future/empty logs cannot.
 export function returnDecision(profile = {}, logs = profile.logs || [], now = new Date()) {
   const dates = [profile.capabilityCheck?.assessedAt,
-    ...logs.filter(l => l.sets?.some(s => s.actual > 0)).map(l => l.completed_at)]
+    // Only a controlled, pain-free set counts as being back in training.
+    ...logs.filter(l => !l.pain && l.sets?.some(s => s.actual > 0 && s.quality === 'good' && !s.pain)).map(l => l.completed_at)]
     .map(Date.parse).filter(t => Number.isFinite(t) && t <= +now);
   const reassessed = Date.parse(profile.assessmentAt);
   if (dates.length && Number.isFinite(reassessed) && reassessed <= +now) dates.push(reassessed);

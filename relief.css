@@ -1,7 +1,6 @@
 /* Relief guide: body map, sensation close-ups and evidence-graded steps. */
-:root{--rv-body:#E7DED3;--rv-body-line:#CBBFB2;--rv-zone:color-mix(in srgb,var(--action) 16%,var(--rv-body));--rv-cramp:var(--action);--rv-stiff:#6E4FA0;--rv-doms:#B7791F;--rv-sharp:var(--danger)}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--rv-body:#4A423D;--rv-body-line:#665B53;--rv-stiff:#C7B3ED;--rv-doms:#F2BE6B}}
-:root[data-theme="dark"]{--rv-body:#4A423D;--rv-body-line:#665B53;--rv-stiff:#C7B3ED;--rv-doms:#F2BE6B}
+:root{--rv-body:#4A423D;--rv-body-line:#665B53;--rv-zone:color-mix(in srgb,var(--action) 16%,var(--rv-body));--rv-cramp:var(--action);--rv-stiff:#C7B3ED;--rv-doms:#F2BE6B;--rv-sharp:var(--danger)}
+:root[data-theme="light"],:root[data-theme="sunlight"]{--rv-body:#E7DED3;--rv-body-line:#CBBFB2;--rv-stiff:#6E4FA0;--rv-doms:#8A5A12}
 
 .relief-page{max-width:1120px;margin:0 auto}
 .relief-review{font-size:14px;color:var(--text-secondary);border-inline-start:3px solid var(--action);padding:4px 12px;margin:0 0 20px}

@@ -1,61 +1,62 @@
-import {replayTour} from '../tour.js?v=32';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=32';
+import {reviewer} from '../coach-review.js?v=34';
+import {replayTour} from '../tour.js?v=34';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=34';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=32';
+from '../brand.js?v=34';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=32';
+from '../capability-check.js?v=34';
 import {
   skills
 }
-from '../data/skills.js?v=32';
+from '../data/skills.js?v=34';
 import {
   exercises
 }
-from '../engine.js?v=32';
+from '../engine.js?v=34';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=32';
+from '../store.js?v=34';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=32';
+from '../ui.js?v=34';
 import {
   go, render
 }
-from '../router.js?v=32';
+from '../router.js?v=34';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=32';
+from '../admin-inbox.js?v=34';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=32';
+from '../screens/capability.js?v=34';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=32';
+from '../screens/onboarding.js?v=34';
 import {
   captureDraft
 }
-from '../screens/player.js?v=32';
+from '../screens/player.js?v=34';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=32';
+from '../shared.js?v=34';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=32';
+from '../shell.js?v=34';
 import {
   save, state
 }
-from '../state.js?v=32';
+from '../state.js?v=34';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -103,6 +104,7 @@ function profileMenu() {
   ) + ` KONG</p><div class="profile-menu-actions"><button class="secondary" id="menu-sources">מקורות ` +
   `ושקיפות</button><button class="secondary" id="menu-privacy">פרטיות והנתונים שלי</button>` +
   `${isAdmin() ? '<button class="secondary" id="menu-admin">כלי מנהל · בדיקת תרגילים</button>': ''}` +
+  `${reviewer() ? '<button class="secondary" id="menu-review">מצב מאמנת · בדיקה ואישור</button>': ''}` +
   `<button class="secondary" id="menu-tour">הדרכה על האפליקציה</button>` +
   `<button class="secondary" id="menu-skills">הסקילים שלי</button><button class="secondary" ` +
   `id="reviewed-execution">בדיקה מקצועית ותקופת אימון</button><button class="secondary" ` + `id="add-profile">` + (
@@ -143,6 +145,7 @@ function profileMenu() {
     go('settings')
   });
   on('#reviewed-execution',() => reviewedExecution());
+  on('#menu-review', () => ($('#modal').close(), go('review')));
   on('#menu-sources',() => {
     $('#modal').close();
     go('research')
@@ -356,7 +359,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=32');
+      } = await import('../media-store.js?v=34');
       await Promise.all(images.map(deleteImage))
     } catch {
     }

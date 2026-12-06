@@ -1,9 +1,9 @@
-import { returnDecision } from './training-safety.js?v=32';
+import { returnDecision } from './training-safety.js?v=34';
 // Editorial defaults pending qualified review. Intake doses stay provisional; the squat family has one explicit conservative step.
 import {
   exercises
 }
-from './data/exercises.js?v=32';
+from './data/exercises.js?v=34';
 const byId = id => exercises.find(e => e.id === id);
 export const equipmentSchema = ['wall', 'band', 'lowbar', 'bar', 'parallettes', 'rings', 'parallel',
 'box', 'anchor', 'pole', 'bench'];
@@ -214,11 +214,14 @@ export function variationPrescription(profile, e, logs, {
   };
   if ((e.advancedOnly || e.novelEccentric) && reviewedClearance(profile, e, now)) {
     const c = profile.exerciseClearances[e.id], last = evidence?.last;
-    const target = last && evidenceKey( {
+    let target = last && evidenceKey( {
       ... last, performed_exercise_id: e.id
     }) === evidenceKey( {
       ... c, performed_exercise_id: e.id, unit: e.unit, side_allocation: e.perSide ? 'total_both_sides': null
     }) ? Math.min(c.target, last.actual): c.target;
+    // After a break the reviewed dose is not resumed in full: the larger of one step or 20% off, never below one unit.
+    const step = e.perSide ? 2 : 1;
+    if (returning) target = Math.max(step, Math.min(target - step, Math.floor(target * 0.8)));
     return {
       ... base, target, added_load: c.added_load ?? 0, setup: c.setup, assistance: c.assistance, range_of_motion: c.range_of_motion,
       execution_standard: c.execution_standard, tempo: c.tempo, restSeconds: c.restSeconds, reviewer: c.reviewer,
@@ -267,6 +270,12 @@ export function variationPrescription(profile, e, logs, {
   };
   const last = evidence.last;
   let target = e.perSide ? 2 * Math.min(last.left_actual, last.right_actual): last.actual;
+  // Overperformance is evidence, not a prescription: an accepted result above the prescribed target
+  // raises the next target by at most one step or 20%. Larger moves go through the approval path below.
+  if (Number.isFinite(last.target) && last.target > 0 && target > last.target) {
+    const step = e.perSide ? 2 : 1;
+    target = Math.min(target, Math.max(last.target + step, Math.ceil(last.target * 1.2)));
+  }
   const later = logs.flatMap(l =>(l.sets || []).map(s =>( {
     s, l
   }))).filter(( {

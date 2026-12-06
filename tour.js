@@ -1,9 +1,9 @@
-import {focusPlayerHTML} from './focus-player.js?v=32';
-import {openCoachPreview} from './coach-flow.js?v=32';
-import {exercises} from './data/exercises.js?v=32';
-import {effortChoicesHTML} from './player-coach.js?v=32';
-import {createPlayerSignals} from './player-signals.js?v=32';
-import {escapeHTML as esc, formatTime, icon} from './ui.js?v=32';
+import {focusPlayerHTML} from './focus-player.js?v=34';
+import {openCoachPreview} from './coach-flow.js?v=34';
+import {exercises} from './data/exercises.js?v=34';
+import {effortChoicesHTML} from './player-coach.js?v=34';
+import {createPlayerSignals} from './player-signals.js?v=34';
+import {escapeHTML as esc, formatTime, icon} from './ui.js?v=34';
 
 export const TOUR_VERSION = 1;
 const tourStep = (id, route, target, title, text, extra = {}) => ({id, route, target, title, text, ...extra});
@@ -289,7 +289,7 @@ function createTourController(env, profile) {
     root.classList.toggle('is-intro', intro);
     root.classList.toggle('is-finish', finish && !reduce());
     bubble.innerHTML = '<button class="tour-skip" id="tour-skip">דילוג</button>' +
-      (intro ? '<img class="tour-mark" src="./assets/brand/kong-mark.svg" alt="קונג" width="72" height="84">' : '') +
+      (intro ? '<span class="tour-mark" role="img" aria-label="קונג"></span>' : '') +
       '<div class="tour-dots" aria-hidden="true">' + chapters.map(c =>
         `<span class="${c === chapter ? 'is-current' : ''}"></span>`).join('') + '</div>' +
       `<p class="tour-count">${names[chapters.indexOf(chapter)]} · ${index + 1} מתוך ${TOUR_STEPS.length}</p>` +

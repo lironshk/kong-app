@@ -1,13 +1,13 @@
-import {exercises} from './data/exercises.js?v=32';
-import {familyOf} from './data/exercise-families.js?v=32';
+import {exercises} from './data/exercises.js?v=34';
+import {familyOf} from './data/exercise-families.js?v=34';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=32';
+from './data/movement-atlas.js?v=34';
 import {
   poses
 }
-from './data/poses.js?v=32';
+from './data/poses.js?v=34';
 export const visualExerciseIds = Object.keys(poses);
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'

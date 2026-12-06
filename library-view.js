@@ -1,43 +1,45 @@
-import {variationEvidence} from './training-evidence.js?v=32';
-import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=32';
-import {recommendTier} from './variation-choice.js?v=32';
+import {variationEvidence} from './training-evidence.js?v=34';
+import {xrayPlates, muscleRoles} from './data/xray.js?v=34';
+import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=34';
+import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=34';
+import {recommendTier} from './variation-choice.js?v=34';
 import {
   skillTarget
 }
-from './journey-view.js?v=32';
+from './journey-view.js?v=34';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=32';
+from './phase-bar.js?v=34';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=32';
+from './data/glossary.js?v=34';
 // Library (ספרייה): pure render + filter helpers. No DOM access, so Node tests can render every area.
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=32';
+from './data/movement-atlas.js?v=34';
 import {
   exercises
 }
-from './data/exercises.js?v=32';
+from './data/exercises.js?v=34';
 import {
   skills
 }
-from './data/skills.js?v=32';
+from './data/skills.js?v=34';
 import {
   workouts
 }
-from './data/workouts.js?v=32';
+from './data/workouts.js?v=34';
 import {
   exerciseVisual, movementThumb
 }
-from './exercise-visuals.js?v=32';
+from './exercise-visuals.js?v=34';
 import {
   skillState, skillSelections
 }
-from './skill-progress.js?v=32';
+from './skill-progress.js?v=34';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }
@@ -59,6 +61,36 @@ export const MUSCLE_LABELS_EN = {
   'מסובבי ירך': 'Hip rotators', 'מייצבי אגן': 'Pelvic stabilizers', 'רגליים': 'Legs',
   'תנועתיות עמוד שדרה': 'Spine mobility', 'תנועתיות בית חזה': 'Thoracic mobility', 'תנועתיות קרסול': 'Ankle mobility'
 };
+// X-ray toggle: the photo stays, a second plate shows the main muscles as an X-ray window.
+export function xrayDemoHTML(e, visual, lang = 'he') {
+  const x = xrayPlates[e?.id];
+  if (!x) return visual;
+  const he = lang !== 'en', name = esc(he ? e.he : e.en);
+  return `<div class="lib-xray" data-view="xray"><div class="lib-xray-seg" role="group" aria-label="${he ? 'תצוגת התמונה' : 'Image view'}">` +
+    `<button type="button" data-xray-view="xray" aria-pressed="true">${he ? 'רנטגן על השרירים' : 'Muscle X-ray'}</button>` +
+    `<button type="button" data-xray-view="photo" aria-pressed="false">${he ? 'תמונה' : 'Photo'}</button></div>` +
+    `<figure class="lib-xray-plate"><img src="${x.src}" width="${x.width}" height="${x.height}" decoding="async" ` +
+    `alt="${name}: ${he ? 'השרירים העיקריים מסומנים כחלון רנטגן' : 'main muscles shown as an X-ray window'}"></figure>` +
+    `<div class="lib-xray-photo">${visual}</div></div>`;
+}
+export function approvalHTML(e, lang = 'he', reviewer = coachReviewer, reviews = coachReviews) {
+  const x = reviews?.exercises?.[e?.id];
+  if (!reviewer?.consent || x?.status !== 'approved') return '';
+  const he = lang !== 'en';
+  return `<p class="lib-approved">${he ? 'נבדק ואושר על ידי' : 'Reviewed and approved by'} ${esc(reviewer.name)}, ` +
+    `${esc(reviewer.qualification)} · ${esc(x.at)}</p>`;
+}
+export function muscleIndexHTML(e, lang = 'he') {
+  const list = e?.muscles || [];
+  if (!list.length) return '';
+  const he = lang !== 'en';
+  return `<section class="lib-muscle-group lib-muscle-index"><h3>${he ? 'מה עובד בתרגיל' : 'What this works'}</h3><ul>` +
+    list.map(m => {
+      const role = muscleRoles[m];
+      return `<li><i class="lib-muscle-swatch" aria-hidden="true"></i><div><b>${esc(he ? m : MUSCLE_LABELS_EN[m] || m)}</b>` +
+        `${role ? `<span>${esc(role[he ? 0 : 1])}</span>` : ''}</div></li>`;
+    }).join('') + `</ul></section>`;
+}
 export function musclesHTML(e, lang = 'he') {
   const list = e.muscles || [];
   return list.length ? (
@@ -719,9 +751,9 @@ export function exerciseDetailHTML(e, {
   const harder = variationList((e.progressions || []).filter(id => !siblings.has(id)), lang);
   return (
     `<article class="lib-detail"><div class="lib-detail-demo">` +
-    `${exerciseVisual(e, {
+    `${xrayDemoHTML(e, exerciseVisual(e, {
       lang, compact: false
-    })}` +
+    }), lang)}` +
     `</div><header class="lib-detail-head"><h2>` +
     `${esc(nameOf(e, lang))}` +
     `</h2><p class="lib-card-meta">` +
@@ -735,13 +767,8 @@ export function exerciseDetailHTML(e, {
       `</button>`
     ): ''}` +
     `</header>` +
-    `${e.muscles?.length ? (
-      `<section class="lib-muscle-group"><h3>` +
-      `${t('שרירים עיקריים', 'Main muscles')}` +
-      `</h3>` +
-      `${musclesHTML(e, lang)}` +
-      `</section>`
-    ): ''}` +
+    `${approvalHTML(e, lang)}` +
+    `${muscleIndexHTML(e, lang)}` +
     `
     <section><h3>` +
     `${t('איך מבצעים', 'How to do it')}` +

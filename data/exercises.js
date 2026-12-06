@@ -1,5 +1,5 @@
-import {libraryDrills} from './library-drills.js?v=32';
-import {registerPose} from './poses.js?v=32';
+import {libraryDrills} from './library-drills.js?v=34';
+import {registerPose} from './poses.js?v=34';
 // Original Hebrew editorial coaching copy. Source links are references, not a medical review.
 const baseExercises = [
   {
@@ -488,9 +488,7 @@ const baseExercises = [
     "regressions": [
       "תמיכה עם רגליים או שכיבות סמיכה."
     ],
-    "progressions": [
-      "support"
-    ],
+    "progressions": [],
     "media": [
       {
         "type": "article",
@@ -1573,9 +1571,7 @@ const baseExercises = [
     "regressions": [
       "שתי רגליים על הרצפה."
     ],
-    "progressions": [
-      "calf"
-    ],
+    "progressions": [],
     "media": [
       {
         "type": "article",
@@ -1689,9 +1685,7 @@ const baseExercises = [
     "regressions": [
       "סקוואט על רגל אחת עם תמיכה."
     ],
-    "progressions": [
-      "single-squat"
-    ],
+    "progressions": [],
     "media": [
       {
         "type": "article",
@@ -2184,9 +2178,7 @@ const baseExercises = [
     "regressions": [
       "לחזור למכווצת או ליישר רגל אחת בלבד."
     ],
-    "progressions": [
-      "tuck-lsit"
-    ],
+    "progressions": [],
     "media": [
       {
         "type": "article",

@@ -1,24 +1,24 @@
-import {trainingStyle, trainingDays} from './session-structure.js?v=32';
+import {trainingStyle, trainingDays} from './session-structure.js?v=34';
 import {
   conditionsKnown, equipmentSchema
 }
-from './training-evidence.js?v=32';
+from './training-evidence.js?v=34';
 import {
   skills
 }
-from './data/skills.js?v=32';
+from './data/skills.js?v=34';
 import {
   skillSelections
 }
-from './skill-progress.js?v=32';
+from './skill-progress.js?v=34';
 import {
   validateHome
 }
-from './home-storage.js?v=32';
+from './home-storage.js?v=34';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=32';
+from './session-settings.js?v=34';
 const KEY = 'form-coach-v1';
 const RECOVERY_KEY = 'form-coach-recovery-v1';
 const MAX_LENGTH = 8_000_000;
@@ -90,7 +90,8 @@ function checkSets(sets) {
     for (const k of['attempts', 'practice_seconds']) if (s[k] !== undefined && !finite(s[k], 0, 7200)) fail();
     if (s.pain !== undefined && typeof s.pain !== 'boolean') fail();
     if (s.warmup !== undefined && typeof s.warmup !== 'boolean') fail();
-    if (s.setup != null &&(typeof s.setup !== 'string' || s.setup.length > 120)) fail();
+    // Setup carries authored first-step instructions (some exceed 120 chars); a log must never be rejected for them.
+    if (s.setup != null &&(typeof s.setup !== 'string' || s.setup.length > 400)) fail();
     if (s.assistance != null &&(typeof s.assistance !== 'string' || s.assistance.length > 80)) fail();
     if (s.added_load != null && !finite(s.added_load, 0, 200)) fail();
     if (s.side_allocation != null && s.side_allocation !== 'total_both_sides') fail();

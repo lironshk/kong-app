@@ -1,12 +1,17 @@
-/* KONG semantic colors: all component styles consume these tokens. */
-:root{--canvas:#F6F3EE;--surface:#FFFDFA;--text-primary:#252222;--text-secondary:#68615B;--action:#B83E28;--on-action:#FFFFFF;--control-border:#91877E;--divider:#E2DBD2;--focus:#7354A0;--danger:#A33332;--signal-field:#EEE5DA;--success:#426653;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-control:8px;--radius-group:16px;--radius-sheet:24px;--scrim:#25222280;--signal-ink:#252222;--font-ui:HeeboLocal,Heebo,Arial,sans-serif;--font-latin:Manrope,Arial,sans-serif;--motion-fast:140ms;--motion-sheet:220ms;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--canvas:#242120;--surface:#302B28;--text-primary:#F7F2EC;--text-secondary:#C7BCB2;--action:#FFAB91;--on-action:#242120;--control-border:#A4968A;--divider:#514840;--focus:#C7B3ED;--danger:#FFB4AB;--signal-field:#EEE5DA;--success:#9BC5AA;color-scheme:dark}}
-:root[data-theme="dark"]{--canvas:#242120;--surface:#302B28;--text-primary:#F7F2EC;--text-secondary:#C7BCB2;--action:#FFAB91;--on-action:#242120;--control-border:#A4968A;--divider:#514840;--focus:#C7B3ED;--danger:#FFB4AB;--signal-field:#EEE5DA;--success:#9BC5AA;color-scheme:dark}
-:root[data-theme="light"],:root[data-theme="sunlight"]{--canvas:#F6F3EE;--surface:#FFFDFA;--text-primary:#252222;--text-secondary:#68615B;--action:#B83E28;--on-action:#FFFFFF;--control-border:#91877E;--divider:#E2DBD2;--focus:#7354A0;--danger:#A33332;--signal-field:#EEE5DA;--success:#426653;color-scheme:light}
-:root[data-theme="sunlight"]{--text-secondary:var(--text-primary);--control-border:var(--text-primary)}
+/* KONG semantic colors — Bronze direction (12/2026). All component styles consume these tokens.
+   Default (no saved choice) and "dark": warm charcoal + bronze. "light": warm chalk. "sunlight": max contrast outdoors. */
+@font-face{font-family:SuezOneLocal;src:url('./assets/fonts/suez-one-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:NotoHebrewLocal;src:url('./assets/fonts/noto-sans-hebrew-var.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{--canvas:#14110E;--surface:#1E1A16;--text-primary:#F3ECE2;--text-secondary:#AA9E90;--action:#C9A266;--on-action:#1A140C;--control-border:#7A6E60;--divider:#332C25;--focus:#E8CF9E;--danger:#F0A090;--signal-field:#2B241C;--signal-ink:#E8D3AE;--success:#A9C3A0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-control:10px;--radius-group:16px;--radius-sheet:24px;--scrim:#0A0806b3;--font-ui:NotoHebrewLocal,"Noto Sans Hebrew",HeeboLocal,Arial,sans-serif;--font-display:SuezOneLocal,"Suez One",NotoHebrewLocal,serif;--font-latin:NotoHebrewLocal,"Noto Sans Hebrew",Arial,sans-serif;--motion-fast:140ms;--motion-sheet:220ms;--ease:cubic-bezier(.2,.7,.2,1);--photo-filter:sepia(.32) saturate(.82) brightness(.96);color-scheme:dark}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"],:root[data-theme="sunlight"]{--canvas:#F3ECE2;--surface:#FBF7F1;--text-primary:#1E1A16;--text-secondary:#5E554B;--action:#7F5F33;--on-action:#FFFFFF;--control-border:#8A7E70;--divider:#DED3C4;--focus:#5B3F8F;--danger:#A33332;--signal-field:#E9DCC6;--signal-ink:#1E1A16;--success:#426653;--scrim:#1E1A1699;--photo-filter:sepia(.22) saturate(.9);color-scheme:light}
+:root[data-theme="sunlight"]{--canvas:#FFFFFF;--surface:#FFFFFF;--text-primary:#000000;--text-secondary:#000000;--control-border:#000000;--divider:#6E665E;--action:#6E4F24;--focus:#3B1F70;--photo-filter:none}
 :root{--ink:var(--text-primary);--paper:var(--canvas);--muted:var(--text-secondary);--accent:var(--action);--accent2:var(--signal-field);--line:var(--divider);--radius:var(--radius-group)}
 
-:root{--plate:#F3EFE8;--plate-ink:#252222;--accent-dark:var(--action);--green:var(--action);--lime:var(--signal-field);--shadow:none}
-/* Phase V: semantic materials stay legible in every appearance. Plates retain their photographic porcelain. */
-:root{--surface-recessed:color-mix(in srgb,var(--text-primary) 5%,var(--canvas));--surface-hover:color-mix(in srgb,var(--text-primary) 7%,var(--surface));--accent-soft:color-mix(in srgb,var(--action) 10%,var(--surface));--action-hover:color-mix(in srgb,var(--action) 86%,var(--text-primary));--elevation:0 8px 24px #2522220f;--space-5:20px;--space-10:40px;--space-16:64px}
-:root[data-theme=sunlight]{--canvas:#fff;--surface:#fff;--divider:#76706A;--action:#9F3422;--focus:#563480}
+:root{--plate:#E9E0D3;--plate-ink:#1E1A16;--accent-dark:var(--action);--green:var(--action);--lime:var(--signal-field);--shadow:none}
+/* Phase V: semantic materials stay legible in every appearance. */
+:root{--surface-recessed:color-mix(in srgb,var(--text-primary) 4%,var(--canvas));--surface-hover:color-mix(in srgb,var(--text-primary) 6%,var(--surface));--accent-soft:color-mix(in srgb,var(--action) 14%,var(--surface));--action-hover:color-mix(in srgb,var(--action) 86%,var(--text-primary));--elevation:0 10px 28px #0000004d;--space-5:20px;--space-10:40px;--space-16:64px}
+:root[data-theme="light"],:root[data-theme="sunlight"]{--elevation:0 8px 24px #1E1A1612}
+/* Browser surfaces carry the palette too. */
+::selection{background:color-mix(in srgb,var(--action) 38%,transparent);color:var(--text-primary)}
+:root{accent-color:var(--action);caret-color:var(--action);scrollbar-color:var(--control-border) transparent}

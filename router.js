@@ -1,69 +1,70 @@
-import {renderTourPage, offerTour, isTourActive} from './tour.js?v=32';
-import {exercises} from './data/exercises.js?v=32';
-import {skills} from './data/skills.js?v=32';
-import {shell} from './shell.js?v=32';
+import {renderTourPage, offerTour, isTourActive} from './tour.js?v=34';
+import {exercises} from './data/exercises.js?v=34';
+import {skills} from './data/skills.js?v=34';
+import {shell} from './shell.js?v=34';
 import {
   bindEditorial, destinations
 }
-from './screens/home.js?v=32';
+from './screens/home.js?v=34';
 import {
   state
 }
-from './state.js?v=32';
+from './state.js?v=34';
 import {
   $, user, pageHead, t
 }
-from './shared.js?v=32';
+from './shared.js?v=34';
 import {
   captureView
 }
-from './view-state.js?v=32';
+from './view-state.js?v=34';
 import {
   dashboard
 }
-from './screens/coach.js?v=32';
+from './screens/coach.js?v=34';
 import {
   landing, home
 }
-from './screens/home.js?v=32';
+from './screens/home.js?v=34';
 import {
   library, exerciseDetail
 }
-from './screens/library.js?v=32';
+from './screens/library.js?v=34';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=32';
+from './screens/onboarding.js?v=34';
 import {
   captureDraft, work
 }
-from './screens/player.js?v=32';
+from './screens/player.js?v=34';
 import {
   research, settings
 }
-from './screens/profile.js?v=32';
+from './screens/profile.js?v=34';
 import {
   history as progress
 }
-from './screens/progress.js?v=32';
+from './screens/progress.js?v=34';
 import {
   skillDetail
 }
-from './screens/skills.js?v=32';
+from './screens/skills.js?v=34';
 import {
   admin
 }
-from './screens/admin.js?v=32';
+from './screens/admin.js?v=34';
 import {
   relief
 }
-from './screens/relief.js?v=32';
+from './screens/relief.js?v=34';
+import {review} from './screens/review.js?v=34';
 const aliases = {
   today: 'home', history: 'progress', workouts: 'library', program: 'coach', settings: 'profile', research: 'profile'
 };
 const pages = {
   home: 'home', coach: 'coach', work: 'work', library: 'library', skills: 'skills', progress: 'history',
-  profile: 'settings', admin: 'admin', relief: 'relief'
+  profile: 'settings', admin: 'admin', relief: 'relief', review: 'review'
 };
 export function resolveRoute(hash, {
   hasSession = false, section = null
@@ -234,6 +235,7 @@ export function renderPage() {
   }
   if (state.page === 'research' || state.profileSection === 'sources') return research();
   if (state.page === 'admin') return admin();
+  if (state.page === 'review') return review();
   if (state.page === 'relief') return relief();
   if (!user()) {
     if (state.page === 'settings') return startOnboarding();

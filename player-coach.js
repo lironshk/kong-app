@@ -1,8 +1,8 @@
-import {exercises} from './data/exercises.js?v=32';
-import {familyOf} from './data/exercise-families.js?v=32';
-import {recommendTier, variationReady} from './variation-choice.js?v=32';
-import {conditionsKnown, evidenceKey} from './training-evidence.js?v=32';
-import {escapeHTML as esc} from './ui.js?v=32';
+import {exercises} from './data/exercises.js?v=34';
+import {familyOf} from './data/exercise-families.js?v=34';
+import {recommendTier, variationReady} from './variation-choice.js?v=34';
+import {conditionsKnown, evidenceKey} from './training-evidence.js?v=34';
+import {escapeHTML as esc} from './ui.js?v=34';
 
 const tiers = ['easy', 'regular', 'hard'];
 const byId = id => exercises.find(e => e.id === id);
@@ -73,7 +73,7 @@ export function sessionDebrief(profile, session) {
     return last?.comparable && !s.pain && s.quality === 'good' && s.actual > Math.max(...last.rows.map(r => r.actual));
   });
   const fact = progress ? `${byId(progress.performed_exercise_id)?.he}: ${progress.actual} ${progress.unit === 'seconds' ? 'שניות' : 'חזרות'}` +
-    ' — יותר מהפעם הקודמת באותם תנאים.' : `${controlled} סטים תועדו בשליטה; זה הבסיס להתקדמות.`;
+    ' — יותר מהפעם הקודמת באותם תנאים.' : `${controlled === 1 ? 'סט אחד תועד' : `${controlled} סטים תועדו`} בשליטה; זה הבסיס להתקדמות.`;
   const feedback = Object.values(session.variationFeedback || {}).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).at(-1);
   const next = session.painReported || sets.some(s => s.pain) ? 'בפעם הבאה נבדוק מוכנות לפני שחוזרים לעומס.' :
     feedback?.changed ? `בפעם הבאה נתחיל מ${byId(feedback.selectedId)?.he}; נבדוק שוב את המוכנות.` :

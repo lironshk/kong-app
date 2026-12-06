@@ -1,13 +1,13 @@
-import {executionBlock} from './session-execution.js?v=32';
-import { exercises } from './data/exercises.js?v=32';
-import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=32';
-import { adaptTarget } from './engine.js?v=32';
-import { unresolvedPain, returnDecision } from './training-safety.js?v=32';
+import {executionBlock} from './session-execution.js?v=34';
+import { exercises } from './data/exercises.js?v=34';
+import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=34';
+import { adaptTarget } from './engine.js?v=34';
+import { unresolvedPain, returnDecision } from './training-safety.js?v=34';
 import {
   hasEquipment, reviewedClearance, recoveryState, isBlocked, lighterActive,
   variationEvidence, variationPrescription, prescriptionBand, conditionsKnown, evidenceKey, emomPrescription
-} from './training-evidence.js?v=32';
-import { escapeHTML as esc } from './ui.js?v=32';
+} from './training-evidence.js?v=34';
+import { escapeHTML as esc } from './ui.js?v=34';
 const tiers = ['easy', 'regular', 'hard'];
 const labels = {easy: 'קלה', regular: 'רגילה', hard: 'קשה'};
 const byId = id => exercises.find(e => e.id === id);
@@ -88,10 +88,10 @@ export function recommendTier(profile, family, {
   const baseline = current || authored, index = tiers.indexOf(baseline.tier);
   if (returnDecision(profile, logs, now).returnAfterBreak || lighter || options.some(o => o.lockedReason.includes('התאוששות'))) {
     const selected = available.filter(o => tiers.indexOf(o.tier) < index).at(-1);
-    if (selected) return result(selected, 'חזרה הדרגתית: נבחרה דרגה קלה יותר; כדאי לבדוק שוב את היכולת.');
+    if (selected) return result(selected, 'חזרה הדרגתית: נבחרה דרגה קלה יותר; כדאי לבדוק שוב את היכולת.', 'ease');
     // The family fallback supplies preparation when no lower tier is usable.
     if (returnDecision(profile, logs, now).returnAfterBreak && family.easierFamily) return result(null, 'נדרשת הכנה קלה ובדיקת יכולת.');
-    return result(available.find(o => o.tier === baseline.tier), 'נשמרת הדרגה הזמינה לתרגול קל; אין דרגה קלה יותר עם הציוד הנוכחי.');
+    return result(available.find(o => o.tier === baseline.tier), 'נשמרת הדרגה הזמינה לתרגול קל; אין דרגה קלה יותר עם הציוד הנוכחי.', 'ease');
   }
   if (current) {
     const e = byId(current.exerciseId);
@@ -148,7 +148,9 @@ export function chooseVariation(profile, sourceExerciseId, options = {}) {
     choices.filter(o => o.available && tiers.indexOf(o.tier) < tiers.indexOf(recommendation.tier)).at(-1);
   const returning = returnDecision(profile, options.logs ?? profile.logs, new Date(options.now ?? Date.now())).returnAfterBreak;
   const firstMiss = recommendation.decision === 'regress';
-  const remembered = !returning && !firstMiss && choices.find(o => o.tier === profile.variationChoices?.[family.id] && o.available);
+  // Return, first-miss and lighter-period ("ease") decisions outrank a remembered harder choice.
+  const remembered = !returning && !firstMiss && recommendation.decision !== 'ease' &&
+    choices.find(o => o.tier === profile.variationChoices?.[family.id] && o.available);
   const selected = remembered || recommended;
   if (!selected) return null;
   const feedback = profile.variationFeedback?.[family.id];

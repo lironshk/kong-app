@@ -1,68 +1,68 @@
 import {
   reliefEntry
 }
-from '../screens/relief.js?v=32';
+from '../screens/relief.js?v=34';
 import {
   localDateKey
 }
-from '../calendar.js?v=32';
+from '../calendar.js?v=34';
 import {
   workouts
 }
-from '../data/workouts.js?v=32';
+from '../data/workouts.js?v=34';
 import {
   exercises
 }
-from '../engine.js?v=32';
+from '../engine.js?v=34';
 import {
   activeFilterChips, activeFilterCount, emptyFilters, exerciseDetailHTML, exerciseResults, filterExercises,
   filterPanel, libraryHeader, quickFilters, skillsArea, sortExercises, workoutsArea
 }
-from '../library-view.js?v=32';
+from '../library-view.js?v=34';
 import {
   bindMedia, mediaPanel
 }
-from '../media.js?v=32';
+from '../media.js?v=34';
 import {
   skillSummary
 }
-from '../skill-progress.js?v=32';
+from '../skill-progress.js?v=34';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=32';
+from '../ui.js?v=34';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=32';
+from '../workout-engine.js?v=34';
 import {
   go
 }
-from '../router.js?v=32';
+from '../router.js?v=34';
 import {
   bindCommon, blocked, recipeDetail, sessionSetup
 }
-from '../screens/coach.js?v=32';
+from '../screens/coach.js?v=34';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=32';
+from '../screens/onboarding.js?v=34';
 import {
   restoreSkillPickerSelections, skillPicker
 }
-from '../screens/skills.js?v=32';
+from '../screens/skills.js?v=34';
 import {
   $, $$, change, dayIndex, he, on, t, user
 }
-from '../shared.js?v=32';
+from '../shared.js?v=34';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=32';
+from '../shell.js?v=34';
 import {
   save, state
 }
-from '../state.js?v=32';
+from '../state.js?v=34';
 function exerciseDetail(id) {
   const e = exercises.find(e => e.id === id);
   if (!e) return;
@@ -77,6 +77,11 @@ function exerciseDetail(id) {
     wide: true
   });
   bindMedia($('#modal'));
+  $$('#modal [data-xray-view]').forEach(b => b.onclick = () => {
+    const box = b.closest('.lib-xray');
+    box.dataset.view = b.dataset.xrayView;
+    box.querySelectorAll('[data-xray-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
   $$('#modal [data-page]').forEach(b => b.onclick =() => {
     $('#modal').close();
     go(b.dataset.page)
@@ -473,7 +478,7 @@ function importBoard() {
       if (image) {
         const {
           putImage
-        } = await import('../media-store.js?v=32');
+        } = await import('../media-store.js?v=34');
         await putImage(u.id + ':' + id, image)
       }(u.imports ??= []).push( {
         id, name: $('#board-name').value.trim(), transcription: $('#board-text').value.trim(), notes: $('#board-notes').value.trim(),
@@ -495,7 +500,7 @@ async function viewBoard(r) {
   try {
     const {
       getImage
-    } = await import('../media-store.js?v=32'), blob = await getImage(r.image_key);
+    } = await import('../media-store.js?v=34'), blob = await getImage(r.image_key);
     if (!blob) return toast(t('התמונה לא נמצאת במכשיר הזה. גיבוי נתונים אינו כולל תמונות.',
     'Image unavailable on this device. JSON backups do not include images.'));
     if (state.boardUrl) URL.revokeObjectURL(state.boardUrl);

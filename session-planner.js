@@ -1,39 +1,39 @@
-import {trainingQueue, legPatterns} from './session-structure.js?v=32';
-import {finishExecution,executionBlock} from './session-execution.js?v=32';
-import { chooseVariation } from './variation-choice.js?v=32';
+import {trainingQueue, legPatterns} from './session-structure.js?v=34';
+import {finishExecution,executionBlock} from './session-execution.js?v=34';
+import { chooseVariation } from './variation-choice.js?v=34';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=32';
+from './data/glossary.js?v=34';
 import {
   volumeFamily, volumeBudget, fatigueDecision, experiencedProfile
 }
-from './training-volume.js?v=32';
+from './training-volume.js?v=34';
 import {
   unresolvedDoses, doseAuthorized, evidenceKey, conditionsKnown, recoveryState, isBlocked, hasEquipment,
   reviewedClearance, variationEvidence, variationPrescription, workSeconds, squatReportStep, recoveryBefore
 }
-from './training-evidence.js?v=32';
+from './training-evidence.js?v=34';
 import {
   focusSkills, skillState
 }
-from './skill-progress.js?v=32';
+from './skill-progress.js?v=34';
 import {
   exercises
 }
-from './data/exercises.js?v=32';
+from './data/exercises.js?v=34';
 import {
   skills
 }
-from './data/skills.js?v=32';
+from './data/skills.js?v=34';
 import {
   plan as safetyPlan
 }
-from './engine.js?v=32';
+from './engine.js?v=34';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=32';
+from './session-settings.js?v=34';
 const phaseBudgets = [[300, 300, 1500, 0, 180], [360, 600, 2100, 0, 180],
   [420, 720, 2880, 0, 240], [480, 1080, 3420, 0, 300]];
 export const budgets = Object.fromEntries(SESSION_DURATIONS.map((minutes, i) => [minutes, phaseBudgets[i]]));

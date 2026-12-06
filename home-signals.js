@@ -1,12 +1,12 @@
-import { unresolvedPain } from './training-safety.js?v=32';
+import { unresolvedPain } from './training-safety.js?v=34';
 import {
   recoveryState, loadingExposure, conditionsKnown
 }
-from './training-evidence.js?v=32';
+from './training-evidence.js?v=34';
 import {
   exercises
 }
-from './data/exercises.js?v=32';
+from './data/exercises.js?v=34';
 // Product thresholds, not physiological diagnoses. Pure functions; missing is never zero.
 export const dayKey =(now = new Date()) => new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit'
@@ -278,7 +278,8 @@ export function nextAction(c = {
   }: c.planned && !c.completed && !c.checkInSkipped && !c.readiness.complete &&(c.missingChangesDecision ?? true) ? {
     id: 'checkin', title: 'איך הגוף היום?', reason: 'גם תשובה אחת יכולה לעזור להתאים את היום. אפשר גם לדלג.',
     cta: 'לבדיקת מצב קצרה'
-  }: c.readiness?.count >= 2 || c.lighter?.suggest ? {
+  // A lighter-day suggestion only makes sense when a workout is still ahead today.
+  }: c.planned && !c.completed &&(c.readiness?.count >= 2 || c.lighter?.suggest) ? {
     id: 'lighter', title: 'כדאי לשקול יום קל יותר', reason: c.lighter?.suggest ? c.lighter.reasons.slice(0,
     2).join(' · '): c.readiness.reason, cta: 'לבחון התאמה עם המאמן'
   }: c.planned && !c.completed ? {
@@ -418,8 +419,11 @@ export function homeSignals(profile = {
   now), lighter = lighterWeek(trend, load, performance), baseAnchor = recoveryAnchor(profile, now,
   trend), anchor = baseAnchor?.id === 'daylight' && weather?.selected?.hot ? null: baseAnchor;
   const weekday = new Date(date + 'T12:00Z').getUTCDay(), completed = datedLogs(profile.logs, now).some(l => logDate(l) === date && performed(l).
-  length), rest =(home.restDates || []).includes(date) ||(home.sabbathRest && weekday === 6), planned = !rest &&(profile.days || []).includes(
-  weekday), reviewKey = shiftDay(date, -((weekday -(home.reviewDay ?? 6) + 7) % 7)), historyStart = profile.createdAt ? dayKey(new Date(profile.
+  length), rest =(home.restDates || []).includes(date) ||(home.sabbathRest && weekday === 6),
+  firstSession = !datedLogs(profile.logs, now).some(l => performed(l).length),
+  // Until the calibration session is logged, any non-rest day can be the first training day.
+  planned = !rest &&((profile.days || []).includes(weekday) || firstSession),
+  reviewKey = shiftDay(date, -((weekday -(home.reviewDay ?? 6) + 7) % 7)), historyStart = profile.createdAt ? dayKey(new Date(profile.
   createdAt)): datedLogs(profile.logs, now)[0]?.local_date || week.start, reviewDue =(reviewKey >= historyStart || home.reviewAvailable ===
   reviewKey) && home.reviewCompleted !== reviewKey && home.reviewDismissed !== reviewKey;
   const saved = profile.session, block = saved?.plan?.blocks?.[saved.index], unfinished = !!saved && !saved.completed;
