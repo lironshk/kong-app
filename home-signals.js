@@ -1,12 +1,12 @@
-import { unresolvedPain } from './training-safety.js?v=36';
+import { unresolvedPain } from './training-safety.js?v=37';
 import {
   recoveryState, loadingExposure, conditionsKnown
 }
-from './training-evidence.js?v=36';
+from './training-evidence.js?v=37';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 // Product thresholds, not physiological diagnoses. Pure functions; missing is never zero.
 export const dayKey =(now = new Date()) => new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit'

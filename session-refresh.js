@@ -1,5 +1,5 @@
-import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=36';
-import {workClockSeconds} from './training-safety.js?v=36';
+import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=37';
+import {workClockSeconds} from './training-safety.js?v=37';
 // Logged prescriptions only change after explicit confirmation; completed steps remain immutable.
 const stable = value => Array.isArray(value) ? value.map(stable): value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort
 ().map(k => [k, stable(value[k])])): value;
@@ -37,13 +37,15 @@ export function sessionInputs(profile, options = {
     profile: {...Object.fromEntries(keys.map(k => [k, rest[k] ?? null])),
       trainingStyle: profile.trainingStyle || 'full', dedicatedLegDay: !!profile.dedicatedLegDay,
       sessionStructure: profile.sessionStructure || 'mixed', sessionExtras: {warmup: true, cooldown: true, ...profile.sessionExtras}},
-    options: Object.fromEntries( ['minutes',
+    options: {...Object.fromEntries( ['minutes',
     'structure', 'locationId', 'readiness', 'focus', 'skillChoice', 'skillFocusOverride', 'equipment', 'confirmedTargets'].map(k => [k,
     options[k] ??( {
       focus: 'auto', readiness: 'normal', skillChoice: 'pull', skillFocusOverride: false, confirmedTargets: {
       }
     }
-    [k]) ?? null])), checkIns
+    [k]) ?? null])),
+    // Difficulty joins only when it differs from normal, so sessions saved before it existed keep their fingerprint.
+    ...(Number(options.difficulty) ? {difficulty: Number(options.difficulty)} : {})}, checkIns
   }));
 }
 export function refreshSavedSession(session, {

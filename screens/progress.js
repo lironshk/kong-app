@@ -1,35 +1,35 @@
 import {
   renderProgressEvidence
 }
-from '../coach-progress.js?v=36';
+from '../coach-progress.js?v=37';
 import {
   exercises, nextAction, plan, recommendation
 }
-from '../engine.js?v=36';
+from '../engine.js?v=37';
 import {
   renderStartingPoint
 }
-from '../starting-point.js?v=36';
+from '../starting-point.js?v=37';
 import {
   dateKey, escapeHTML as esc, icon
 }
-from '../ui.js?v=36';
+from '../ui.js?v=37';
 import {
   bindCommon
 }
-from '../screens/coach.js?v=36';
+from '../screens/coach.js?v=37';
 import {
   exportProfile
 }
-from '../screens/profile.js?v=36';
+from '../screens/profile.js?v=37';
 import {
   $, change, he, nameOf, on, pageHead, t, user
 }
-from '../shared.js?v=36';
+from '../shared.js?v=37';
 import {
   shell
 }
-from '../shell.js?v=36';
+from '../shell.js?v=37';
 function history() {
   const u = user(), logs = [... u.logs].filter(l => Date.parse(l.completed_at) <= Date.now()).reverse(),
   allSets = logs.flatMap(l => l.sets || []).filter(s => s.actual > 0), totalMovements = new Set(allSets.map(s => s.performed_exercise_id)).size;

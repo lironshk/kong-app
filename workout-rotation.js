@@ -1,8 +1,8 @@
-import { workouts } from './data/workouts.js?v=36';
-import { buildWorkout } from './workout-engine.js?v=36';
-import { recoveryState, isBlocked } from './training-evidence.js?v=36';
-import { exercises } from './data/exercises.js?v=36';
-import {volumeFamily} from './training-volume.js?v=36';
+import { workouts } from './data/workouts.js?v=37';
+import { buildWorkout } from './workout-engine.js?v=37';
+import { recoveryState, isBlocked } from './training-evidence.js?v=37';
+import { exercises } from './data/exercises.js?v=37';
+import {volumeFamily} from './training-volume.js?v=37';
 const hash = s => [...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
 const templateId = log => log.templateId ?? log.plan?.templateId;
 export const workoutUserLevel = p => Number.isInteger(p.level) ? p.level :

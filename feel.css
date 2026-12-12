@@ -120,3 +120,10 @@ html:root body .welcome-art .welcome-caption{background:transparent;backdrop-fil
 html:root body .welcome-art .welcome-caption .chapter-label{color:#7a5a32;font-size:13px;letter-spacing:0}
 html:root body .welcome-art .welcome-caption>strong{color:#1f1a14;font-size:18px;font-weight:700}
 html:root body .welcome-art .welcome-caption>small:empty{display:none}
+/* Welcome photo: one warm real photograph, full bleed, no caption box. */
+html:root body .welcome-art.welcome-photo{position:relative;overflow:hidden;border-radius:20px;background:#17120d;aspect-ratio:3/2;padding:0}
+html:root body .welcome-art.welcome-photo img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:8% 50%;filter:none}
+html:root body .welcome-art.welcome-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(23,18,13,.55),transparent 38%)}
+@media(max-width:700px){html:root body .welcome-art.welcome-photo{aspect-ratio:4/3;border-radius:16px}}
+html:root body .welcome-step-number{display:none}

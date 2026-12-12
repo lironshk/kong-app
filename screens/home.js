@@ -1,47 +1,47 @@
 import {
   collections, lessons
 }
-from '../data/editorial.js?v=36';
+from '../data/editorial.js?v=37';
 import {
   skills
 }
-from '../data/skills.js?v=36';
+from '../data/skills.js?v=37';
 import {
   exercises
 }
-from '../engine.js?v=36';
+from '../engine.js?v=37';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=36';
+from '../exercise-visuals.js?v=37';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=36';
+from '../ui.js?v=37';
 import {
   go
 }
-from '../router.js?v=36';
+from '../router.js?v=37';
 import {
   bindCommon, dashboard
 }
-from '../screens/coach.js?v=36';
+from '../screens/coach.js?v=37';
 import {
   exerciseDetail
 }
-from '../screens/library.js?v=36';
+from '../screens/library.js?v=37';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=36';
+from '../screens/onboarding.js?v=37';
 import {
   $, $$, he, nameOf, on, t, user
 }
-from '../shared.js?v=36';
+from '../shared.js?v=37';
 import {
   modal, shell
 }
-from '../shell.js?v=36';
+from '../shell.js?v=37';
 const editorialText =(item, key) => he() ?(item[key + 'He'] || item[key] || ''):(item[key + 'En'] || item[key + 'He'] || item[key] || '');
 function destinations() {
   return(`<section class="explore-split"><div class="story-panel">` + (
@@ -157,15 +157,9 @@ function landing() {
     `${icon('check', 16)}`
   ) + ` ` + (
     `${t('הנתונים נשמרים במכשיר', 'Your data stays on device')}`
-  ) + `</span></div></div><div class="welcome-art"><img src="./assets/movements/squat-v1.webp" ` + `width="1536" height="1024" alt="` + (
-    `${t('איור סקוואט: עמידת התחלה וירידה בשליטה', 'Squat illustration: standing setup and controlled lowering')}`
-  ) + `" fetchpriority="high"><div class="welcome-caption"><span class="chapter-label">` + (
-    `${t('להבין. לתרגל. להתקדם.', 'UNDERSTAND. PRACTISE. PROGRESS.')}`
-  ) + `</span><strong>` + (
-    `${t('כל תנועה מתחילה בהבנה.', 'Every movement starts with understanding.')}`
-  ) + `</strong><small>` + (
-    `${t('', 'AI illustration · independent coach review pending')}`
-  ) + `</small></div></div><div class="welcome-feature-grid">` + (
+  ) + `</span></div></div><div class="welcome-art welcome-photo"><img src="./assets/ember-courtyard.webp" ` + `width="1200" height="800" alt="` + (
+    `${t('מתאמן מורח מגנזיום על הידיים ליד מקבילים בשקיעה', 'An athlete chalking up beside parallel bars at sunset')}`
+  ) + `" fetchpriority="high"></div><div class="welcome-feature-grid">` + (
     `${[ [t('אימון להיום, לא ניחוש', 'A session for today'), t('זמן, מקום ומוכנות הופכים לתוכנית ברורה עם חימום ומנוחות.',
     'Your time, space and readiness become a clear plan with warm-up and rests.')], [t('הביצוע שלך משנה',
     'Your work shapes the next step'), t('המשוב והסטים שיתועדו עוזרים לשמר, להפחית או להציע שינוי קטן בעומס.',

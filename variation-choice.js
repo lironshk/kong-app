@@ -1,13 +1,13 @@
-import {executionBlock} from './session-execution.js?v=36';
-import { exercises } from './data/exercises.js?v=36';
-import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=36';
-import { adaptTarget } from './engine.js?v=36';
-import { unresolvedPain, returnDecision } from './training-safety.js?v=36';
+import {executionBlock} from './session-execution.js?v=37';
+import { exercises } from './data/exercises.js?v=37';
+import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=37';
+import { adaptTarget } from './engine.js?v=37';
+import { unresolvedPain, returnDecision } from './training-safety.js?v=37';
 import {
   hasEquipment, reviewedClearance, recoveryState, isBlocked, lighterActive,
   variationEvidence, variationPrescription, prescriptionBand, conditionsKnown, evidenceKey, emomPrescription
-} from './training-evidence.js?v=36';
-import { escapeHTML as esc } from './ui.js?v=36';
+} from './training-evidence.js?v=37';
+import { escapeHTML as esc } from './ui.js?v=37';
 const tiers = ['easy', 'regular', 'hard'];
 const labels = {easy: 'קלה', regular: 'רגילה', hard: 'קשה'};
 const byId = id => exercises.find(e => e.id === id);

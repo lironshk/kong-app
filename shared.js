@@ -1,19 +1,19 @@
 import {
   localDateKey
 }
-from './calendar.js?v=36';
+from './calendar.js?v=37';
 import {
   glossary
 }
-from './data/glossary.js?v=36';
+from './data/glossary.js?v=37';
 import {
   skills
 }
-from './data/skills.js?v=36';
+from './data/skills.js?v=37';
 import {
   state
 }
-from './state.js?v=36';
+from './state.js?v=37';
 const $ = s => document.querySelector(s), $$ = s => [... document.querySelectorAll(s)];
 const he =() => true, t =(a, b) => he() ? a: b, user =() => state.db.users.find(u => u.id === state.db.active),
 nameOf = e => he() ? e.he: e.en;

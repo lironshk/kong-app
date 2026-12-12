@@ -1,35 +1,35 @@
 import {
   skills
 }
-from './data/skills.js?v=36';
+from './data/skills.js?v=37';
 import {
   skillSelections, skillState
 }
-from './skill-progress.js?v=36';
+from './skill-progress.js?v=37';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=36';
+from './ui.js?v=37';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=36';
+from './data/movement-atlas.js?v=37';
 import {
   homeSignals, tissueLabels, patternLabels, dayKey, proteinReferences
 }
-from './home-signals.js?v=36';
+from './home-signals.js?v=37';
 import {
   forecastWindows
 }
-from './home-weather.js?v=36';
+from './home-weather.js?v=37';
 import {
   selectLesson, lessonContexts
 }
-from './home-content.js?v=36';
+from './home-content.js?v=37';
 // Translate existing catalogue movement taxonomy without guessing muscle contributions.
 const patternMap = {
   support: 'vertical_push', straight_arm_pull: 'horizontal_pull', knee_flexion: 'hip', hip_abduction: 'hip',

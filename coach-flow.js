@@ -1,43 +1,45 @@
-import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=36';
-import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=36';
-import { variationSelectorHTML } from './variation-choice.js?v=36';
-import { effortText, painRule, doseText } from './training-safety.js?v=36';
+import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=37';
+import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=37';
+import { variationSelectorHTML } from './variation-choice.js?v=37';
+import { effortText, painRule, doseText } from './training-safety.js?v=37';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=36';
+from './phase-bar.js?v=37';
 import {
   captureView
 }
-from './view-state.js?v=36';
+from './view-state.js?v=37';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=36';
+from './session-settings.js?v=37';
 import {
   focusLabels
 }
-from './session-planner.js?v=36';
+from './session-planner.js?v=37';
 import {
   todayWorkout, progressionCheckpoint
 }
-from './coach-insights.js?v=36';
+from './coach-insights.js?v=37';
 import {
   buildWorkout
 }
-from './workout-engine.js?v=36';
+from './workout-engine.js?v=37';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=36';
+from './exercise-visuals.js?v=37';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=36';
+from './ui.js?v=37';
+import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=37';
+import {openSelfDeclaration} from './self-declaration-view.js?v=37';
 const equipmentLabels = {
   wall: ['קיר', 'Wall'], bar: ['מתח', 'Pull-up bar'], lowbar: ['מוט נמוך', 'Low bar'], band: ['גומייה',
   'Band'], parallel: ['מקבילים', 'Parallel bars'], parallettes: ['מקבילונים', 'Parallettes'], rings: ['טבעות',
@@ -63,6 +65,10 @@ export function openCoachPreview( {
   let equipmentOverride = Array.isArray(seed.equipment) ? seed.equipment: Array.isArray(defaults.equipment) ? defaults.equipment: null;
   let approvals = {
   };
+  // Without a self-declaration the engine ignores harder levels, so they never start above normal.
+  let difficulty = clampDifficulty(Number(seed.difficulty ?? defaults.difficulty ?? 0));
+  if (difficulty > 0 && !selfDeclared(profile)) difficulty = 0;
+  let difficultyUnlockShown = false;
   const dialog = modal( (
     `<div class="coach-preview"><span class="chapter-label">` +
     `${t('האימון שלך, עם הסבר', 'YOUR SESSION, EXPLAINED')}` +
@@ -122,7 +128,16 @@ export function openCoachPreview( {
       `${esc(l.name)}` +
       `</option>`
     )).join('')}` +
-    `</select></label></div><div class="session-structure-chips" role="group" aria-label="מבנה האימון">` +
+    `</select></label></div><div class="difficulty-control" id="difficulty-control">` +
+    `<span class="difficulty-title" id="difficulty-title">רמת קושי</span>` +
+    `<div class="difficulty-stepper" role="group" aria-labelledby="difficulty-title">` +
+    `<button type="button" class="secondary" data-difficulty-step="-1" aria-label="קל יותר" aria-controls="difficulty-value">−</button>` +
+    `<output id="difficulty-value" aria-live="polite">${esc(difficultyLabel(difficulty))}</output>` +
+    `<button type="button" class="secondary" data-difficulty-step="1" aria-label="קשה יותר" aria-controls="difficulty-value">+</button>` +
+    `</div><div class="difficulty-unlock" id="difficulty-unlock" hidden><p>רמות קשות יותר נפתחות אחרי הצהרה עצמית על ניסיון באימונים.</p>` +
+    `<button type="button" class="secondary" id="difficulty-unlock-open">לפתיחת רמה מתקדמת – הצהרה עצמית</button></div>` +
+    `<div class="difficulty-notes" id="difficulty-notes"></div></div>` +
+    `<div class="session-structure-chips" role="group" aria-label="מבנה האימון">` +
     `${[['sets', 'סטים'], ['rounds', 'סבבים']].map(([id, label]) =>
       `<button type="button" class="secondary" data-structure="${id}">${label}</button>`).join('')}` +
     `</div><div class="workout-filters" id="focus-chips">` +
@@ -170,7 +185,7 @@ export function openCoachPreview( {
   ));
   const $ = selector => dialog.querySelector(selector);
   if (previewOnly) {
-    for (const selector of['.skill-segments', '.preview-controls', '#focus-chips', '#skill-choice', '#skill-focus-override',
+    for (const selector of['.skill-segments', '.preview-controls', '#difficulty-control', '#focus-chips', '#skill-choice', '#skill-focus-override',
     '#preview-equipment']) {
       const element = $(selector);
       (element?.closest('label') || element)?.setAttribute('hidden', '');
@@ -191,7 +206,7 @@ export function openCoachPreview( {
     const options = {
       skillFocusOverride: $('#skill-focus-override').checked === true, minutes: Number($('#duration').value),
       readiness: $('#ready').value, structure: structureOverride, locationId, confirmedTargets: approvals, focus, skillChoice: ['lower',
-      'core'].includes(focus) && !skillChoiceExplicit ? 'none': skillChoice
+      'core'].includes(focus) && !skillChoiceExplicit ? 'none': skillChoice, difficulty
     };
     let result = todayWorkout(p, options);
     // Recovery decisions take precedence even when entering through a prepared session.
@@ -245,11 +260,22 @@ export function openCoachPreview( {
     };
     return result;
   }
+  function syncDifficulty(plan) {
+    $('#difficulty-value').textContent = difficultyLabel(difficulty);
+    dialog.querySelectorAll('[data-difficulty-step]').forEach(button => {
+      const step = Number(button.dataset.difficultyStep);
+      button.disabled = !!savedPlan || (step < 0 ? difficulty <= -2 : difficulty >= 2);
+    });
+    $('#difficulty-unlock').hidden = !difficultyUnlockShown || selfDeclared(profile);
+    const notes = plan?.difficulty?.notes || [];
+    $('#difficulty-notes').innerHTML = notes.map(n => `<p class="micro-note">${esc(n)}</p>`).join('');
+  }
   function render() {
     const restore = captureView(dialog);
     try {
       const generated = generate();
       const p = savedPlan || generated;
+      syncDifficulty(p);
       onPreferences?.( {
         ... current.options, equipment: [... current.equipment]
       });
@@ -546,6 +572,32 @@ export function openCoachPreview( {
     approvals = {
     };
     render()
+  });
+  dialog.querySelectorAll('[data-difficulty-step]').forEach(button => button.onclick = () => {
+    if (savedPlan) return;
+    const next = clampDifficulty(difficulty + Number(button.dataset.difficultyStep));
+    // Harder than normal needs the athlete's own declaration; say so instead of ignoring the press.
+    if (next > 0 && !selfDeclared(profile)) {
+      difficultyUnlockShown = true;
+      syncDifficulty(current?.plan);
+      $('#difficulty-unlock-open')?.focus?.();
+      return;
+    }
+    if (next === difficulty) return;
+    difficulty = next;
+    difficultyUnlockShown = false;
+    approvals = {
+    };
+    render()
+  });
+  $('#difficulty-unlock-open').onclick = () => openSelfDeclaration({
+    profile, onSigned: () => {
+      difficulty = Math.max(difficulty, 1);
+      difficultyUnlockShown = false;
+      approvals = {
+      };
+      render()
+    }
   });
   for (const id of['#duration', '#ready', '#session-location']) $(id).onchange =() => {
     approvals = {

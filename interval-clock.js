@@ -1,4 +1,4 @@
-import {workClockSeconds} from './training-safety.js?v=36';
+import {workClockSeconds} from './training-safety.js?v=37';
 /** Advance elapsed guided intervals without asserting any physical performance. */
 export function advanceIntervalClock(session, now = Date.now()) {
   const blocks = session.plan?.blocks || [], initial = session.index;

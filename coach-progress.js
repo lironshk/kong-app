@@ -1,23 +1,23 @@
 import {
   skills
 }
-from './data/skills.js?v=36';
+from './data/skills.js?v=37';
 import {
   skillSelections, skillState
 }
-from './skill-progress.js?v=36';
+from './skill-progress.js?v=37';
 import {
   weeklyMovementLedger, progressionCheckpoint
 }
-from './coach-insights.js?v=36';
+from './coach-insights.js?v=37';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=36';
+from './ui.js?v=37';
 export function renderProgressEvidence(profile, lang = 'he') {
   const t =(a, b) => lang === 'en' ? b: a;
   const ledger = weeklyMovementLedger(profile.logs);

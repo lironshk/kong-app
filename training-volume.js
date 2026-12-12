@@ -1,11 +1,11 @@
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 import {
   loadingExposure, conditionsKnown, evidenceKey
 }
-from './training-evidence.js?v=36';
+from './training-evidence.js?v=37';
 // Pattern budgets are an editorial distribution, not muscle hypertrophy bands.
 export const volumeFamily = e => e.group === 'pull' || e.movementPattern === 'straight_arm_pull' ? 'pull': e.group === 'push' ? 'push': ['squat',
 'single_leg'].includes(e.movementPattern) ? 'knee': ['hinge', 'hip_extension', 'knee_flexion'].includes(e.movementPattern) ? 'hip': e.group ===
@@ -30,7 +30,8 @@ export function weeklyVolume(logs, now) {
 export const experiencedProfile = p => ['advanced', 'intermediate', 'consistent'].includes(p.experience) || Object.values(p.movementExperience ||
 {
 }).includes('experienced');
-export const weeklyRange = p => experiencedProfile(p) ? [8, 12]: [4, 8];
+// Self-declared veterans (2026-12 decision) train a high-level split: skill holds count as exposures.
+export const weeklyRange = p => p?.selfDeclaration?.accepted === true ? [12, 30] : experiencedProfile(p) ? [8, 12]: [4, 8];
 export function fatigueDecision(logs = [], now = new Date()) {
   const recent = logs.filter(l => Date.parse(l.completed_at) <= +now && +now - Date.parse(l.completed_at) <= 14 * 864e5)
     .slice().sort((a, b) => Date.parse(a.completed_at) - Date.parse(b.completed_at)).slice(-2);

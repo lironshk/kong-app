@@ -1,55 +1,57 @@
+import {selfDeclared} from '../self-declaration.js?v=37';
+import {openSelfDeclaration} from '../self-declaration-view.js?v=37';
 import {
   LOGO_SVG
 }
-from '../brand.js?v=36';
+from '../brand.js?v=37';
 import {
   skills
 }
-from '../data/skills.js?v=36';
+from '../data/skills.js?v=37';
 import {
   exercises, plan
 }
-from '../engine.js?v=36';
+from '../engine.js?v=37';
 import {
   movementThumb
 }
-from '../exercise-visuals.js?v=36';
+from '../exercise-visuals.js?v=37';
 import {
   dayKey as homeDate
 }
-from '../home-signals.js?v=36';
+from '../home-signals.js?v=37';
 import {
   SESSION_DURATIONS
 }
-from '../session-settings.js?v=36';
+from '../session-settings.js?v=37';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=36';
+from '../skill-progress.js?v=37';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=36';
+from '../ui.js?v=37';
 import {
   go, render
 }
-from '../router.js?v=36';
+from '../router.js?v=37';
 import {
   skillPicker
 }
-from '../screens/skills.js?v=36';
+from '../screens/skills.js?v=37';
 import {
   $, $$, days, equipmentNames, goalLabel, he, on, shortDays, t, tx, user
 }
-from '../shared.js?v=36';
+from '../shared.js?v=37';
 import {
   shell, toast
 }
-from '../shell.js?v=36';
+from '../shell.js?v=37';
 import {
   save, state
 }
-from '../state.js?v=36';
+from '../state.js?v=37';
 function startOnboarding(edit = false) {
   state.journeyProfile = false;
   state.editing = edit;
@@ -118,7 +120,8 @@ function onboarding() {
     `${t('הניסיון שלי', 'My experience')}`
   ) + `<select id="ob-experience">` + (
     `${[ ['new', 'התחלה', 'Just starting'], ['returning', 'חזרה אחרי הפסקה', 'Returning after a break'],
-    ['consistent', 'אימון קבוע', 'Training consistently']].map(( [v, a, b]) =>(`<option value="` + (
+    ['consistent', 'אימון קבוע', 'Training consistently'],
+    ['advanced', 'ניסיון של שנתיים ומעלה באימון עקבי', 'Veteran: two or more years of consistent training']].map(( [v, a, b]) =>(`<option value="` + (
       `${v}`
     ) + `" ` + (
       `${state.onboard.experience === v ? 'selected': ''}`
@@ -407,6 +410,7 @@ function validateStep() {
 }
 function completeOnboard() {
   const previous = structuredClone(state.db);
+  const priorExperience = state.editing ? user()?.experience : null;
   if (state.editing) {
     const u = user(), reassessed = ['push', 'pull', 'legs', 'core'].some(k => u[k] !== state.onboard[k]);
     const priorTarget = new Set(u.days).size, priorHome = structuredClone(u.home || {
@@ -443,7 +447,15 @@ function completeOnboard() {
   state.editing = false;
   state.selectedDay = null;
   go('coach');
-  toast(t('המסלול שלך מוכן. מתחילים מהמקום שלך.', 'Your journey is ready. Start where you are.'))
+  toast(t('המסלול שלך מוכן. מתחילים מהמקום שלך.', 'Your journey is ready. Start where you are.'));
+  // Veterans may open advanced work by their own declaration; optional, offered once on choosing it.
+  const u = user();
+  if (u?.experience === 'advanced' && priorExperience !== 'advanced' && !selfDeclared(u)) openSelfDeclaration({
+    profile: u, onSigned: () => {
+      toast(t('רמה מתקדמת נפתחה. אפשר להעלות קושי במסך האימון.', 'Advanced level unlocked.'));
+      go('coach')
+    }
+  })
 }
 function equipmentTile(id) {
   const paths = {

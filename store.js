@@ -1,24 +1,24 @@
-import {trainingStyle, trainingDays} from './session-structure.js?v=36';
+import {trainingStyle, trainingDays} from './session-structure.js?v=37';
 import {
   conditionsKnown, equipmentSchema
 }
-from './training-evidence.js?v=36';
+from './training-evidence.js?v=37';
 import {
   skills
 }
-from './data/skills.js?v=36';
+from './data/skills.js?v=37';
 import {
   skillSelections
 }
-from './skill-progress.js?v=36';
+from './skill-progress.js?v=37';
 import {
   validateHome
 }
-from './home-storage.js?v=36';
+from './home-storage.js?v=37';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=36';
+from './session-settings.js?v=37';
 const KEY = 'form-coach-v1';
 const RECOVERY_KEY = 'form-coach-recovery-v1';
 const MAX_LENGTH = 8_000_000;

@@ -1,15 +1,15 @@
 import {
   lifestyleTips
 }
-from './data/lifestyle-tips.js?v=36';
+from './data/lifestyle-tips.js?v=37';
 import {
   weeklyMovementLedger
 }
-from './coach-insights.js?v=36';
+from './coach-insights.js?v=37';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 export const dailyDate =(now = new Date()) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit'
 }).format(now);

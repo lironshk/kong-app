@@ -1,5 +1,5 @@
-import {libraryDrills} from './library-drills.js?v=36';
-import {registerPose} from './poses.js?v=36';
+import {libraryDrills} from './library-drills.js?v=37';
+import {registerPose} from './poses.js?v=37';
 // Original Hebrew editorial coaching copy. Source links are references, not a medical review.
 const baseExercises = [
   {

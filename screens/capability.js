@@ -1,47 +1,47 @@
 import {
   capabilityChoices, capabilityPlan, capabilityStop
 }
-from '../capability-check.js?v=36';
+from '../capability-check.js?v=37';
 import {
   skills
 }
-from '../data/skills.js?v=36';
+from '../data/skills.js?v=37';
 import {
   exercises, plan
 }
-from '../engine.js?v=36';
+from '../engine.js?v=37';
 import {
   dayKey as homeDate
 }
-from '../home-signals.js?v=36';
+from '../home-signals.js?v=37';
 import {
   escapeHTML as esc
 }
-from '../ui.js?v=36';
+from '../ui.js?v=37';
 import {
   go
 }
-from '../router.js?v=36';
+from '../router.js?v=37';
 import {
   blocked, recipeDetail
 }
-from '../screens/coach.js?v=36';
+from '../screens/coach.js?v=37';
 import {
   parseTempo
 }
-from '../screens/player.js?v=36';
+from '../screens/player.js?v=37';
 import {
   $, $$, he, on, t, user
 }
-from '../shared.js?v=36';
+from '../shared.js?v=37';
 import {
   modal, toast
 }
-from '../shell.js?v=36';
+from '../shell.js?v=37';
 import {
   save, state
 }
-from '../state.js?v=36';
+from '../state.js?v=37';
 function painReview() {
   modal((`<h2>` + (
     `${t('חוזרים עם תשומת לב.', 'Return with care.')}`

@@ -1,12 +1,14 @@
-import { rotateWorkout } from './workout-rotation.js?v=36';
+import { rotateWorkout } from './workout-rotation.js?v=37';
+import { buildVeteranSession } from './veteran-session.js?v=37';
+import { selfDeclared, applySelfDeclaration, clampDifficulty } from './self-declaration.js?v=37';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=36';
+from './session-settings.js?v=37';
 import {
   buildSession, budgets
 }
-from './session-planner.js?v=36';
+from './session-planner.js?v=37';
 /**
  * Read-only coaching API for the home screen (all inputs remain unmodified).
  * weeklyMovementLedger(logs,{now,timeZone}) -> groups of actual sets/local dates.
@@ -24,15 +26,15 @@ from './session-planner.js?v=36';
 import {
   exercises
 }
-from './data/exercises.js?v=36';
+from './data/exercises.js?v=37';
 import {
   plan, weekPlan
 }
-from './engine.js?v=36';
+from './engine.js?v=37';
 export {
   progressionCheckpoint
 }
-from './engine.js?v=36';
+from './engine.js?v=37';
 const DAY = 86400000;
 const stamp = value => typeof value === 'string' && value.trim() ? Date.parse(value): NaN;
 const validLogs =(logs, now) =>(Array.isArray(logs) ? logs: []).filter(l => Number.isFinite(stamp(l?.completed_at)) && stamp(l.completed_at) <= +
@@ -92,6 +94,17 @@ export function todayWorkout(profile, options = {
   const p = {
     ... profile, equipment: location ? [... location.equipment]: profile?.equipment, logs
   };
+  const difficulty = clampDifficulty(options.difficulty ?? 0);
+  if (budgets[options.minutes ?? p.minutes] && selfDeclared(p, now)) {
+    const result = buildVeteranSession({
+      profile: applySelfDeclaration(p, now), logs, minutes: options.minutes ?? p.minutes, focus: options.focus ?? 'auto', equipment: p.equipment,
+      skillTrack: options.skillTrack, readiness: options.readiness ?? 'normal', difficulty, date: now, structure: options.structure
+    });
+    return {...result, dayIndex, today: {date: today, locationId: location?.id ?? null, recovery: false, reasonHe: result.rationaleHe,
+      reasonEn: result.rationaleEn}};
+  }
+  // Without a self-declaration, an easier request lowers readiness; a harder one needs the declaration.
+  if (difficulty < 0 && (options.readiness ?? 'normal') === 'normal') options = {...options, readiness: 'tired'};
   if (budgets[options.minutes ?? p.minutes]) {
     const result = buildSession( {
       profile: p, logs, minutes: options.minutes ?? p.minutes, focus: options.focus ?? 'auto', equipment: p.equipment,

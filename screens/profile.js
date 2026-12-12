@@ -1,62 +1,64 @@
-import {reviewer} from '../coach-review.js?v=36';
-import {replayTour} from '../tour.js?v=36';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=36';
+import {reviewer} from '../coach-review.js?v=37';
+import {replayTour} from '../tour.js?v=37';
+import {selfDeclared} from '../self-declaration.js?v=37';
+import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=37';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=37';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=36';
+from '../brand.js?v=37';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=36';
+from '../capability-check.js?v=37';
 import {
   skills
 }
-from '../data/skills.js?v=36';
+from '../data/skills.js?v=37';
 import {
   exercises
 }
-from '../engine.js?v=36';
+from '../engine.js?v=37';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=36';
+from '../store.js?v=37';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=36';
+from '../ui.js?v=37';
 import {
   go, render
 }
-from '../router.js?v=36';
+from '../router.js?v=37';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=36';
+from '../admin-inbox.js?v=37';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=36';
+from '../screens/capability.js?v=37';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=36';
+from '../screens/onboarding.js?v=37';
 import {
   captureDraft
 }
-from '../screens/player.js?v=36';
+from '../screens/player.js?v=37';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=36';
+from '../shared.js?v=37';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=36';
+from '../shell.js?v=37';
 import {
   save, state
 }
-from '../state.js?v=36';
+from '../state.js?v=37';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -75,6 +77,15 @@ function privacy() {
     `${t('ייצוא גיבוי', 'Export backup')}`
   ) + `</button>`));
   on('#privacy-export',() => user() && exportProfile())
+}
+function selfDeclarationRow() {
+  const u = user();
+  if (!u) return '';
+  const signed = selfDeclared(u);
+  return `<div class="self-declaration-row"><div><strong>רמה מתקדמת (הצהרה עצמית)</strong><small>${signed
+    ? 'נחתם ב־' + esc(selfDeclarationDate(u)) + (u.selfDeclaration?.name ? ' · ' + esc(u.selfDeclaration.name) : '')
+    : 'לא נחתם. תרגילים מתקדמים ורמות קושי גבוהות סגורים.'}</small></div>` +
+    `<button class="secondary" id="self-declaration-toggle">${signed ? 'לבטל הצהרה' : 'לחתום'}</button></div>`;
 }
 function profileMenu() {
   modal((`<h2>` + (
@@ -101,7 +112,7 @@ function profileMenu() {
   `ספורט או קלינאי חום לכאב, חזרה לפעילות והוראות חירום בעברית. טרם התקבל אישור מקצועי בשם ` +
   `ובתאריך. תרגילים מתקדמים מוגבלים עד בדיקה אישית מתועדת.</p></details><p id="menu-copyright">© ` + (
     `${new Date().getFullYear()}`
-  ) + ` KONG</p><div class="profile-menu-actions"><button class="secondary" id="menu-sources">מקורות ` +
+  ) + ` KONG</p>${selfDeclarationRow()}<div class="profile-menu-actions"><button class="secondary" id="menu-sources">מקורות ` +
   `ושקיפות</button><button class="secondary" id="menu-privacy">פרטיות והנתונים שלי</button>` +
   `${isAdmin() ? '<button class="secondary" id="menu-admin">כלי מנהל · בדיקת תרגילים</button>': ''}` +
   `${reviewer() ? '<button class="secondary" id="menu-review">מצב מאמנת · בדיקה ואישור</button>': ''}` +
@@ -145,6 +156,21 @@ function profileMenu() {
     go('settings')
   });
   on('#reviewed-execution',() => reviewedExecution());
+  on('#self-declaration-toggle', () => {
+    const u = user();
+    if (!u) return;
+    if (!selfDeclared(u)) {
+      openSelfDeclaration({profile: u, onSigned: () => {
+        toast('רמה מתקדמת נפתחה. אפשר להעלות קושי במסך האימון.');
+        profileMenu();
+      }});
+      return;
+    }
+    confirmAction('לבטל את ההצהרה העצמית?', 'תרגילים מתקדמים ורמות קושי גבוהות ייסגרו עד חתימה חדשה. ההיסטוריה שלך נשמרת.', async () => {
+      if (await revokeProfileDeclaration(u)) toast('ההצהרה בוטלה. האימונים חוזרים לרמה הרגילה.');
+      profileMenu();
+    }, 'לבטל הצהרה');
+  });
   on('#menu-review', () => ($('#modal').close(), go('review')));
   on('#menu-sources',() => {
     $('#modal').close();
@@ -359,7 +385,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=36');
+      } = await import('../media-store.js?v=37');
       await Promise.all(images.map(deleteImage))
     } catch {
     }

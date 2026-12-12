@@ -18,3 +18,27 @@
 .preview-circuit { padding: 16px; border: 1px solid var(--line, #bbb); border-radius: 16px; margin-block: 12px; }
 .training-style-option { display: block; width: 100%; text-align: start; margin-block: 8px; white-space: normal; }
 .training-style-option[aria-pressed="true"], .session-structure-chips [aria-pressed="true"] { outline: 2px solid currentColor; }
+.coach-preview .difficulty-control{margin:4px 0 12px}
+.coach-preview .difficulty-title{display:block;margin-bottom:7px}
+.coach-preview .difficulty-stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:stretch;border:1px solid var(--control-border);border-radius:var(--radius-control);overflow:hidden}
+.coach-preview .difficulty-stepper button{min-height:48px;min-width:48px;margin:0;padding:0;border:0;border-radius:0;font-size:22px;line-height:1}
+.coach-preview .difficulty-stepper button:disabled{opacity:.35;cursor:not-allowed}
+.coach-preview .difficulty-stepper button:focus-visible{outline-offset:-3px}
+.coach-preview .difficulty-stepper output{display:grid;place-items:center;padding:0 8px;border-inline:1px solid var(--divider);font-weight:700;text-align:center}
+.coach-preview .difficulty-unlock{margin-top:10px;padding:12px;border:1px solid var(--divider);border-radius:var(--radius-control)}
+.coach-preview .difficulty-unlock p{margin:0 0 10px;color:var(--text-secondary)}
+.coach-preview .difficulty-unlock button{width:100%;min-height:48px;white-space:normal}
+.coach-preview .difficulty-notes p{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.self-declaration-sheet{max-width:520px}
+.self-declaration-sheet h2{margin-top:0}
+.self-declaration-text{margin:16px 0;padding-inline-start:20px;line-height:1.6}
+.self-declaration-text li+li{margin-top:8px}
+.self-declaration-sheet input[type=text]{display:block;width:100%;min-height:48px;margin-top:7px}
+.self-declaration-sheet .check-label{display:flex;align-items:center;min-height:48px}
+.self-declaration-actions{justify-content:flex-start}
+.self-declaration-actions button{min-height:48px}
+@media(max-width:480px){.self-declaration-actions button{flex:1 1 100%}}
+.self-declaration-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 0;border-block:1px solid var(--divider)}
+.self-declaration-row small{display:block;margin-top:4px;color:var(--text-secondary)}
+.self-declaration-row button{flex-shrink:0;min-height:48px}
+.self-declaration-error{color:var(--danger);margin:8px 0}.self-declaration-error[hidden]{display:none}

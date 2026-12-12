@@ -1,64 +1,64 @@
-import {renderTourPage, offerTour, isTourActive} from './tour.js?v=36';
-import {exercises} from './data/exercises.js?v=36';
-import {skills} from './data/skills.js?v=36';
-import {shell} from './shell.js?v=36';
+import {renderTourPage, offerTour, isTourActive} from './tour.js?v=37';
+import {exercises} from './data/exercises.js?v=37';
+import {skills} from './data/skills.js?v=37';
+import {shell} from './shell.js?v=37';
 import {
   bindEditorial, destinations
 }
-from './screens/home.js?v=36';
+from './screens/home.js?v=37';
 import {
   state
 }
-from './state.js?v=36';
+from './state.js?v=37';
 import {
   $, user, pageHead, t
 }
-from './shared.js?v=36';
+from './shared.js?v=37';
 import {
   captureView
 }
-from './view-state.js?v=36';
+from './view-state.js?v=37';
 import {
   dashboard
 }
-from './screens/coach.js?v=36';
+from './screens/coach.js?v=37';
 import {
   landing, home
 }
-from './screens/home.js?v=36';
+from './screens/home.js?v=37';
 import {
   library, exerciseDetail
 }
-from './screens/library.js?v=36';
+from './screens/library.js?v=37';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=36';
+from './screens/onboarding.js?v=37';
 import {
   captureDraft, work
 }
-from './screens/player.js?v=36';
+from './screens/player.js?v=37';
 import {
   research, settings
 }
-from './screens/profile.js?v=36';
+from './screens/profile.js?v=37';
 import {
   history as progress
 }
-from './screens/progress.js?v=36';
+from './screens/progress.js?v=37';
 import {
   skillDetail
 }
-from './screens/skills.js?v=36';
+from './screens/skills.js?v=37';
 import {
   admin
 }
-from './screens/admin.js?v=36';
+from './screens/admin.js?v=37';
 import {
   relief
 }
-from './screens/relief.js?v=36';
-import {review} from './screens/review.js?v=36';
+from './screens/relief.js?v=37';
+import {review} from './screens/review.js?v=37';
 const aliases = {
   today: 'home', history: 'progress', workouts: 'library', program: 'coach', settings: 'profile', research: 'profile'
 };
