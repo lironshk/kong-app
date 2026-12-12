@@ -1,5 +1,5 @@
-import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=34';
-import {workClockSeconds} from './training-safety.js?v=34';
+import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=35';
+import {workClockSeconds} from './training-safety.js?v=35';
 // Logged prescriptions only change after explicit confirmation; completed steps remain immutable.
 const stable = value => Array.isArray(value) ? value.map(stable): value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort
 ().map(k => [k, stable(value[k])])): value;

@@ -1,36 +1,37 @@
-import {installTour, isTourActive} from './tour.js?v=34';
+import {installFeel} from './feel.js?v=35';
+import {installTour, isTourActive} from './tour.js?v=35';
 import {
   BRAND_NAME
 }
-from './brand.js?v=34';
+from './brand.js?v=35';
 import {
   initializeState, state
 }
-from './state.js?v=34';
+from './state.js?v=35';
 import {
   initializeRouter, render, go
 }
-from './router.js?v=34';
+from './router.js?v=35';
 import {
   sessionWakeLock, toast, shell, modal
 }
-from './shell.js?v=34';
+from './shell.js?v=35';
 import {
   $, $$, t, user
 }
-from './shared.js?v=34';
+from './shared.js?v=35';
 import {
   captureDraft, tick
 }
-from './screens/player.js?v=34';
+from './screens/player.js?v=35';
 import {
   save
 }
-from './state.js?v=34';
+from './state.js?v=35';
 import {
   dashboard
 }
-from './screens/coach.js?v=34';
+from './screens/coach.js?v=35';
 initializeState();
 installTour({state, user, save, go, render, shell, modal, schedule: setTimeout});
 initializeRouter();
@@ -57,6 +58,7 @@ window.addEventListener('appinstalled',() => {
   state.installPrompt = null;
   toast(t(BRAND_NAME + ' נוספה למסך הבית שלך.', BRAND_NAME + ' was added to your home screen.'))
 });
+installFeel();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('./sw.js', import.meta.url),
 {
   scope: new URL('./', import.meta.url).pathname, updateViaCache: 'none'

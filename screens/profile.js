@@ -1,62 +1,62 @@
-import {reviewer} from '../coach-review.js?v=34';
-import {replayTour} from '../tour.js?v=34';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=34';
+import {reviewer} from '../coach-review.js?v=35';
+import {replayTour} from '../tour.js?v=35';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=35';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=34';
+from '../brand.js?v=35';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=34';
+from '../capability-check.js?v=35';
 import {
   skills
 }
-from '../data/skills.js?v=34';
+from '../data/skills.js?v=35';
 import {
   exercises
 }
-from '../engine.js?v=34';
+from '../engine.js?v=35';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=34';
+from '../store.js?v=35';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=34';
+from '../ui.js?v=35';
 import {
   go, render
 }
-from '../router.js?v=34';
+from '../router.js?v=35';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=34';
+from '../admin-inbox.js?v=35';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=34';
+from '../screens/capability.js?v=35';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=34';
+from '../screens/onboarding.js?v=35';
 import {
   captureDraft
 }
-from '../screens/player.js?v=34';
+from '../screens/player.js?v=35';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=34';
+from '../shared.js?v=35';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=34';
+from '../shell.js?v=35';
 import {
   save, state
 }
-from '../state.js?v=34';
+from '../state.js?v=35';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -359,7 +359,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=34');
+      } = await import('../media-store.js?v=35');
       await Promise.all(images.map(deleteImage))
     } catch {
     }

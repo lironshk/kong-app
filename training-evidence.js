@@ -1,9 +1,9 @@
-import { returnDecision } from './training-safety.js?v=34';
+import { returnDecision } from './training-safety.js?v=35';
 // Editorial defaults pending qualified review. Intake doses stay provisional; the squat family has one explicit conservative step.
 import {
   exercises
 }
-from './data/exercises.js?v=34';
+from './data/exercises.js?v=35';
 const byId = id => exercises.find(e => e.id === id);
 export const equipmentSchema = ['wall', 'band', 'lowbar', 'bar', 'parallettes', 'rings', 'parallel',
 'box', 'anchor', 'pole', 'bench'];

@@ -1,43 +1,43 @@
-import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=34';
-import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=34';
-import { variationSelectorHTML } from './variation-choice.js?v=34';
-import { effortText, painRule, doseText } from './training-safety.js?v=34';
+import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=35';
+import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=35';
+import { variationSelectorHTML } from './variation-choice.js?v=35';
+import { effortText, painRule, doseText } from './training-safety.js?v=35';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=34';
+from './phase-bar.js?v=35';
 import {
   captureView
 }
-from './view-state.js?v=34';
+from './view-state.js?v=35';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=34';
+from './session-settings.js?v=35';
 import {
   focusLabels
 }
-from './session-planner.js?v=34';
+from './session-planner.js?v=35';
 import {
   todayWorkout, progressionCheckpoint
 }
-from './coach-insights.js?v=34';
+from './coach-insights.js?v=35';
 import {
   buildWorkout
 }
-from './workout-engine.js?v=34';
+from './workout-engine.js?v=35';
 import {
   exercises
 }
-from './data/exercises.js?v=34';
+from './data/exercises.js?v=35';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=34';
+from './exercise-visuals.js?v=35';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=34';
+from './ui.js?v=35';
 const equipmentLabels = {
   wall: ['קיר', 'Wall'], bar: ['מתח', 'Pull-up bar'], lowbar: ['מוט נמוך', 'Low bar'], band: ['גומייה',
   'Band'], parallel: ['מקבילים', 'Parallel bars'], parallettes: ['מקבילונים', 'Parallettes'], rings: ['טבעות',

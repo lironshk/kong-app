@@ -1,0 +1,113 @@
+/* Feel layer: how every control answers a touch, plus the library's muscle bar. Loaded last. */
+:root{--ease-glide:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.34,1.36,.5,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+html{-webkit-tap-highlight-color:transparent}
+html:root body :is(button,[role=tab],summary){touch-action:manipulation;-webkit-user-select:none;user-select:none}
+
+/* Press: everything tappable gives way under the thumb and springs back. */
+html:root body :is(button,.button,[role=tab],summary,a.lib-card,.lib-tier a,.relief-entry,a.card){
+  transition:transform 260ms var(--ease-spring),background-color 200ms var(--ease-glide),color 200ms var(--ease-glide),
+    border-color 200ms var(--ease-glide),box-shadow 200ms var(--ease-glide),opacity 200ms var(--ease-glide)}
+html:root body :is(button,.button,[role=tab],summary,a.lib-card,.lib-tier a,.relief-entry,a.card):active:not(:disabled){
+  transform:scale(.965);transition-duration:90ms}
+html:root body button:disabled{transform:none}
+
+/* Selected state: a filled bronze tint, never a typed check mark. */
+html:root body :is(button,[role=button])[aria-pressed]::before{content:none!important;display:none!important}
+html:root body button[aria-pressed=true]:where(:not(.lib-mtile,[data-quick-filter^="tier:"],.lib-xray-toggle,.icon-button)){
+  background:var(--accent-soft);border-color:var(--action);color:var(--text-primary)}
+
+/* Toast: rises from the bottom, leaves the same way. */
+html:root body .toast{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surface);color:var(--text-primary);
+  border:1px solid color-mix(in srgb,var(--action) 40%,var(--divider));box-shadow:var(--elevation);font-weight:600;
+  animation:feel-toast-in 420ms var(--ease-out) both}
+html:root body .toast.success::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--action);flex:none}
+html:root body .toast.error{border-color:var(--danger)}
+html:root body .toast.is-leaving{animation:feel-toast-out 240ms var(--ease-glide) both}
+@keyframes feel-toast-in{from{opacity:0;transform:translate(-50%,18px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes feel-toast-out{to{opacity:0;transform:translate(-50%,12px)}}
+
+/* Dialogs and sheets: open with a short rise instead of appearing. */
+html:root body dialog[open]{animation:feel-rise 380ms var(--ease-out) both}
+html:root body dialog[open]::backdrop{animation:feel-fade 300ms var(--ease-glide) both}
+@keyframes feel-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes feel-fade{from{opacity:0}}
+
+/* Library: muscle bar. One line shows the current choice; tapping it unfolds a strip of areas. */
+html:root body .lib-quick-filters{display:grid;gap:12px;margin-block:16px 6px}
+html:root body .lib-quick-filters>div{margin:0}
+.lib-mbar{border:1px solid var(--divider);border-radius:22px;background:var(--surface);overflow:hidden;
+  transition:border-color 300ms var(--ease-glide),box-shadow 300ms var(--ease-glide)}
+.lib-mbar[data-open=true]{border-color:color-mix(in srgb,var(--action) 50%,var(--divider));box-shadow:var(--elevation)}
+html:root body .lib-mbar-toggle{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 14px;margin:0;
+  background:transparent;border:0;border-radius:0;color:var(--text-primary);text-align:start;cursor:pointer;font-weight:400}
+html:root body .lib-mbar-toggle:active{transform:none;background:var(--surface-hover)}
+.lib-mbar-thumb{flex:none;width:52px;height:52px;border-radius:15px;overflow:hidden;background:var(--plate)}
+html:root body .lib-mbar-thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:none}
+.lib-mbar-text{flex:1;min-width:0;display:grid;gap:2px}
+.lib-mbar-value{font-family:var(--font-display);font-size:22px;line-height:1.2;animation:feel-value-in 420ms var(--ease-out) both}
+.lib-mbar-hint{font-size:13px;color:var(--text-secondary)}
+.lib-mbar-chev{flex:none;color:var(--action);transition:transform 420ms var(--ease-spring)}
+.lib-mbar[data-open=true] .lib-mbar-chev{transform:rotate(180deg)}
+@keyframes feel-value-in{from{transform:translateY(8px)}to{transform:none}}
+.lib-mbar-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 440ms var(--ease-glide)}
+.lib-mbar[data-open=true] .lib-mbar-panel{grid-template-rows:1fr}
+.lib-mbar-clip{overflow:hidden;min-height:0}
+.lib-mbar[data-open=false] .lib-mbar-clip{visibility:hidden;transition:visibility 0s 440ms}
+.lib-mbar-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;
+  padding:2px 14px 16px;scrollbar-width:none;overscroll-behavior-inline:contain}
+.lib-mbar-rail::-webkit-scrollbar{display:none}
+html:root body .lib-mtile{flex:0 0 112px;display:grid;gap:4px;align-content:start;padding:0;margin:0;min-height:0;background:transparent;
+  border:0;border-radius:16px;color:var(--text-primary);text-align:start;scroll-snap-align:start;font-weight:400;
+  opacity:0;transform:translateY(10px)}
+.lib-mbar[data-open=true] .lib-mtile{opacity:1;transform:none;
+  transition:opacity 320ms var(--ease-glide) calc(var(--i) * 28ms),transform 460ms var(--ease-spring) calc(var(--i) * 28ms)}
+html:root body .lib-mbar[data-open=true] .lib-mtile:active{transform:scale(.95);transition-duration:90ms;transition-delay:0s}
+.lib-mtile-img{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--plate);margin-block-end:4px;
+  outline:2px solid transparent;outline-offset:2px;transition:outline-color 220ms var(--ease-glide)}
+html:root body .lib-mtile-img img{display:block;width:100%;height:100%;object-fit:cover;filter:none}
+html:root body .lib-mtile[aria-pressed=true]{background:transparent;border:0}
+.lib-mtile[aria-pressed=true] .lib-mtile-img{outline-color:var(--action)}
+.lib-mtile-name{font-weight:700;font-size:15px;line-height:1.3}
+.lib-mtile[aria-pressed=true] .lib-mtile-name{color:var(--action)}
+.lib-mtile-count{font-size:12.5px;color:var(--text-secondary);justify-self:start}
+
+/* Difficulty: a segment whose bronze thumb slides to the choice. */
+.lib-tierseg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:4px;border-radius:999px;
+  background:var(--surface-recessed);border:1px solid var(--divider)}
+.lib-tierseg-thumb{position:absolute;inset-block:4px;inset-inline-start:4px;width:calc((100% - 8px) / var(--n));border-radius:999px;
+  background:var(--action);transform:translateX(calc(var(--i) * -100%));transition:transform 460ms var(--ease-spring)}
+[dir=ltr] .lib-tierseg-thumb{transform:translateX(calc(var(--i) * 100%))}
+html:root body .lib-tierseg button{position:relative;z-index:1;margin:0;min-height:44px;padding:0 6px;background:transparent;border:0;
+  border-radius:999px;color:var(--text-secondary);font-weight:600;font-size:15px;white-space:nowrap}
+html:root body .lib-tierseg button[aria-pressed=true]{background:transparent;color:var(--on-action)}
+html:root body .lib-tierseg button:active{transform:none}
+
+/* Exercise detail: the plate shows working muscles; a small round button switches to the plain photo. */
+html:root body .lib-xray{position:relative;display:grid}
+html:root body .lib-xray>:is(.lib-xray-plate,.lib-xray-photo){display:block;grid-area:1/1;
+  transition:opacity 360ms var(--ease-glide),visibility 0s linear 0s}
+html:root body .lib-xray[data-view=xray]>.lib-xray-photo,html:root body .lib-xray[data-view=photo]>.lib-xray-plate{opacity:0;visibility:hidden;
+  position:absolute;inset:0 0 auto;max-height:100%;overflow:hidden;
+  transition:opacity 360ms var(--ease-glide),visibility 0s linear 360ms}
+html:root body .lib-xray-toggle{position:absolute;inset-block-start:10px;inset-inline-start:10px;z-index:2;display:grid;place-items:center;
+  width:44px;height:44px;min-height:44px;padding:0;margin:0;border-radius:50%;background:#14110Ed9;color:var(--action);
+  border:1px solid #C9A26666;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html:root body .lib-xray-toggle[aria-pressed=true]{background:#14110Ed9;color:#AA9E90;border-color:#AA9E9055}
+
+@media (prefers-reduced-motion:reduce){
+  html:root body *,html:root body *::before,html:root body *::after{transition-duration:1ms!important;animation-duration:1ms!important;
+    transition-delay:0s!important}
+  html:root body :is(button,.button,[role=tab],summary,a):active{transform:none!important}
+}
+/* Library discovery tabs: the choice is an underline, not a box. */
+html:root body .lib-discovery button[aria-pressed=true]{background:transparent;border:0;border-radius:0;color:var(--text-primary);
+  box-shadow:inset 0 -2px var(--action)}
+/* Disclosures: one quiet chevron that turns, in place of the browser triangle and the plus/minus signs. */
+html:root body details>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+html:root body details>summary::-webkit-details-marker{display:none}
+html:root body details>summary::before{content:none}
+html:root body details>summary::after{content:"";flex:none;width:7px;height:7px;margin-inline-start:auto;border:solid currentColor;
+  border-width:0 0 1.6px 1.6px;transform:translateY(-2px) rotate(-45deg);opacity:.7;transition:transform 320ms var(--ease-spring)}
+html:root body details[open]>summary::after{transform:translateY(2px) rotate(135deg)}
+html:root body details[open]>summary~*{animation:feel-unfold 320ms var(--ease-out) both}
+@keyframes feel-unfold{from{opacity:0;transform:translateY(-4px)}}

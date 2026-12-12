@@ -1,17 +1,17 @@
-import {mainSeconds} from './session-extras.js?v=34';
-import {finishExecution} from './session-execution.js?v=34';
-import { unresolvedPain, reportedPain, returnDecision, painRule } from './training-safety.js?v=34';
-import { volumeBudget, fatigueDecision } from './training-volume.js?v=34';
-import { chooseVariation, variationBlock } from './variation-choice.js?v=34';
+import {mainSeconds} from './session-extras.js?v=35';
+import {finishExecution} from './session-execution.js?v=35';
+import { unresolvedPain, reportedPain, returnDecision, painRule } from './training-safety.js?v=35';
+import { volumeBudget, fatigueDecision } from './training-volume.js?v=35';
+import { chooseVariation, variationBlock } from './variation-choice.js?v=35';
 import {
   equipmentSchema, hasEquipment, workSeconds, lighterActive
 }
-from './training-evidence.js?v=34';
+from './training-evidence.js?v=35';
 export const RULE_VERSION = 'foundation-0.3.0';
 import {
   exercises
 }
-from './data/exercises.js?v=34';
+from './data/exercises.js?v=35';
 export {
   exercises
 };

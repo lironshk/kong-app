@@ -1,64 +1,64 @@
-import {renderTourPage, offerTour, isTourActive} from './tour.js?v=34';
-import {exercises} from './data/exercises.js?v=34';
-import {skills} from './data/skills.js?v=34';
-import {shell} from './shell.js?v=34';
+import {renderTourPage, offerTour, isTourActive} from './tour.js?v=35';
+import {exercises} from './data/exercises.js?v=35';
+import {skills} from './data/skills.js?v=35';
+import {shell} from './shell.js?v=35';
 import {
   bindEditorial, destinations
 }
-from './screens/home.js?v=34';
+from './screens/home.js?v=35';
 import {
   state
 }
-from './state.js?v=34';
+from './state.js?v=35';
 import {
   $, user, pageHead, t
 }
-from './shared.js?v=34';
+from './shared.js?v=35';
 import {
   captureView
 }
-from './view-state.js?v=34';
+from './view-state.js?v=35';
 import {
   dashboard
 }
-from './screens/coach.js?v=34';
+from './screens/coach.js?v=35';
 import {
   landing, home
 }
-from './screens/home.js?v=34';
+from './screens/home.js?v=35';
 import {
   library, exerciseDetail
 }
-from './screens/library.js?v=34';
+from './screens/library.js?v=35';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=34';
+from './screens/onboarding.js?v=35';
 import {
   captureDraft, work
 }
-from './screens/player.js?v=34';
+from './screens/player.js?v=35';
 import {
   research, settings
 }
-from './screens/profile.js?v=34';
+from './screens/profile.js?v=35';
 import {
   history as progress
 }
-from './screens/progress.js?v=34';
+from './screens/progress.js?v=35';
 import {
   skillDetail
 }
-from './screens/skills.js?v=34';
+from './screens/skills.js?v=35';
 import {
   admin
 }
-from './screens/admin.js?v=34';
+from './screens/admin.js?v=35';
 import {
   relief
 }
-from './screens/relief.js?v=34';
-import {review} from './screens/review.js?v=34';
+from './screens/relief.js?v=35';
+import {review} from './screens/review.js?v=35';
 const aliases = {
   today: 'home', history: 'progress', workouts: 'library', program: 'coach', settings: 'profile', research: 'profile'
 };
@@ -127,6 +127,7 @@ export function createHistoryRouter( {
       canonicalize(route);
       render();
       focusMain();
+      enterScreen();
       win.scrollTo( {
         top: scrollY, behavior: 'instant'
       });
@@ -244,6 +245,13 @@ export function renderPage() {
     home, coach: dashboard, work, history: progress, settings
   }
   [state.page] || dashboard)();
+}
+// Navigation: the new screen settles in with a short rise instead of snapping (skipped under reduced motion).
+function enterScreen() {
+  const main = globalThis.document?.querySelector?.('main');
+  if (!main?.animate || globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  main.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}],
+    {duration: 280, easing: 'cubic-bezier(.16,1,.3,1)'});
 }
 export function render() {
   const restore = state.page === 'onboarding' ? captureView(document):() => {

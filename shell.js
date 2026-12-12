@@ -1,48 +1,48 @@
-import {isTourActive} from './tour.js?v=34';
+import {isTourActive} from './tour.js?v=35';
 import {
   captureView
 }
-from './view-state.js?v=34';
+from './view-state.js?v=35';
 import {
   BRAND_NAME, WORDMARK_SVG
 }
-from './brand.js?v=34';
+from './brand.js?v=35';
 import {
   createWakeLock
 }
-from './focus-player.js?v=34';
+from './focus-player.js?v=35';
 import {
   exportRecovery
 }
-from './store.js?v=34';
+from './store.js?v=35';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=34';
+from './ui.js?v=35';
 import {
   go, render
 }
-from './router.js?v=34';
+from './router.js?v=35';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=34';
+from './screens/onboarding.js?v=35';
 import {
   captureDraft
 }
-from './screens/player.js?v=34';
+from './screens/player.js?v=35';
 import {
   privacy, profileMenu, showInstall
 }
-from './screens/profile.js?v=34';
+from './screens/profile.js?v=35';
 import {
   $, $$, he, on, t, user
 }
-from './shared.js?v=34';
+from './shared.js?v=35';
 import {
   save, state
 }
-from './state.js?v=34';
+from './state.js?v=35';
 const sessionWakeLock = createWakeLock();
 const navItems = [ ['home', 'home', 'בית', 'Home'], ['coach', 'clock', 'מאמן', 'Coach'], ['library',
 'library', 'ספרייה', 'Library'], ['progress', 'chart', 'התקדמות', 'Progress']];
@@ -218,7 +218,7 @@ function toast(message, type = 'success') {
   el.className = 'toast ' + type;
   el.textContent = message;
   clearTimeout(toast.timeout);
-  toast.timeout = setTimeout(() => el.remove(), 4500)
+  toast.timeout = setTimeout(() => { el.classList.add('is-leaving'); setTimeout(() => el.remove(), 240); }, 4200)
 }
 export {
   sessionWakeLock, navItems, shell, recoveryBanner, modal, confirmAction, toast

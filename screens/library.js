@@ -1,68 +1,68 @@
 import {
   reliefEntry
 }
-from '../screens/relief.js?v=34';
+from '../screens/relief.js?v=35';
 import {
   localDateKey
 }
-from '../calendar.js?v=34';
+from '../calendar.js?v=35';
 import {
   workouts
 }
-from '../data/workouts.js?v=34';
+from '../data/workouts.js?v=35';
 import {
   exercises
 }
-from '../engine.js?v=34';
+from '../engine.js?v=35';
 import {
   activeFilterChips, activeFilterCount, emptyFilters, exerciseDetailHTML, exerciseResults, filterExercises,
   filterPanel, libraryHeader, quickFilters, skillsArea, sortExercises, workoutsArea
 }
-from '../library-view.js?v=34';
+from '../library-view.js?v=35';
 import {
   bindMedia, mediaPanel
 }
-from '../media.js?v=34';
+from '../media.js?v=35';
 import {
   skillSummary
 }
-from '../skill-progress.js?v=34';
+from '../skill-progress.js?v=35';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=34';
+from '../ui.js?v=35';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=34';
+from '../workout-engine.js?v=35';
 import {
   go
 }
-from '../router.js?v=34';
+from '../router.js?v=35';
 import {
   bindCommon, blocked, recipeDetail, sessionSetup
 }
-from '../screens/coach.js?v=34';
+from '../screens/coach.js?v=35';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=34';
+from '../screens/onboarding.js?v=35';
 import {
   restoreSkillPickerSelections, skillPicker
 }
-from '../screens/skills.js?v=34';
+from '../screens/skills.js?v=35';
 import {
   $, $$, change, dayIndex, he, on, t, user
 }
-from '../shared.js?v=34';
+from '../shared.js?v=35';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=34';
+from '../shell.js?v=35';
 import {
   save, state
 }
-from '../state.js?v=34';
+from '../state.js?v=35';
 function exerciseDetail(id) {
   const e = exercises.find(e => e.id === id);
   if (!e) return;
@@ -77,10 +77,11 @@ function exerciseDetail(id) {
     wide: true
   });
   bindMedia($('#modal'));
-  $$('#modal [data-xray-view]').forEach(b => b.onclick = () => {
-    const box = b.closest('.lib-xray');
-    box.dataset.view = b.dataset.xrayView;
-    box.querySelectorAll('[data-xray-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $$('#modal [data-xray-toggle]').forEach(b => b.onclick = () => {
+    const box = b.closest('.lib-xray'), photo = box.dataset.view !== 'photo';
+    box.dataset.view = photo ? 'photo' : 'xray';
+    b.setAttribute('aria-pressed', String(photo));
+    b.setAttribute('aria-label', photo ? 'הדגשת השרירים העובדים' : 'הצגת התמונה בלי סימון השרירים');
   });
   $$('#modal [data-page]').forEach(b => b.onclick =() => {
     $('#modal').close();
@@ -289,12 +290,30 @@ function renderLibraryResults() {
   $('#lib-active').innerHTML = activeFilterChips(state.libraryFilterSet, {
     saved: state.librarySaved, lang
   });
-  body.innerHTML = quickFilters(state.libraryFilterSet, lang) + exerciseResults(list, {lang, profile: user()});
+  const reopen = state.libraryBarOpen, prevTier = state.libraryTierIndex;
+  state.libraryBarOpen = false;
+  body.innerHTML = quickFilters(state.libraryFilterSet, lang, {open: reopen}) + exerciseResults(list, {lang, profile: user()});
+  const bar = body.querySelector('.lib-mbar'), seg = body.querySelector('.lib-tierseg');
+  const later = (fn, ms = 40) => (globalThis.setTimeout ? setTimeout(fn, ms) : fn());
+  // The bar was open when a muscle was picked: render it open, then let it fold shut so the choice is seen landing.
+  if (reopen && bar) later(() => { bar.dataset.open = 'false'; bar.querySelector('[data-mbar-toggle]')?.setAttribute('aria-expanded', 'false'); }, 260);
+  if (seg) {
+    const now = seg.getAttribute('data-i'), setI = v => seg.style?.setProperty?.('--i', v);
+    state.libraryTierIndex = now;
+    if (prevTier != null && prevTier !== now) { setI(prevTier); later(() => setI(now)); }
+  }
+  bar?.querySelector('[data-mbar-toggle]')?.addEventListener('click', () => {
+    const open = bar.dataset.open !== 'true';
+    bar.dataset.open = String(open);
+    bar.querySelector('[data-mbar-toggle]').setAttribute('aria-expanded', String(open));
+    if (open) bar.querySelector('.lib-mtile[aria-pressed=true]')?.scrollIntoView?.({inline: 'center', block: 'nearest'});
+  });
   $$('[data-quick-filter]').forEach(b => b.onclick = () => {
     const [key, value] = b.dataset.quickFilter.split(':'), values = state.libraryFilterSet[key] || [];
-    state.libraryFilterSet = {...state.libraryFilterSet, [key]: values.includes(value) ? values.filter(v => v !== value) : [...values, value]};
+    state.libraryFilterSet = {...state.libraryFilterSet, [key]: value === 'all' || (values.length === 1 && values[0] === value) ? [] : [value]};
+    if (key === 'area') state.libraryBarOpen = true;
     renderLibraryResults();
-    document.querySelector(`[data-quick-filter="${key}:${value}"]`)?.focus({preventScroll: true});
+    document.querySelector(key === 'area' ? '[data-mbar-toggle]' : `[data-quick-filter="${key}:${value}"]`)?.focus({preventScroll: true});
   });
   $$('[data-area-jump]').forEach(b => b.onclick = event => {
     event.preventDefault();
@@ -478,7 +497,7 @@ function importBoard() {
       if (image) {
         const {
           putImage
-        } = await import('../media-store.js?v=34');
+        } = await import('../media-store.js?v=35');
         await putImage(u.id + ':' + id, image)
       }(u.imports ??= []).push( {
         id, name: $('#board-name').value.trim(), transcription: $('#board-text').value.trim(), notes: $('#board-notes').value.trim(),
@@ -500,7 +519,7 @@ async function viewBoard(r) {
   try {
     const {
       getImage
-    } = await import('../media-store.js?v=34'), blob = await getImage(r.image_key);
+    } = await import('../media-store.js?v=35'), blob = await getImage(r.image_key);
     if (!blob) return toast(t('התמונה לא נמצאת במכשיר הזה. גיבוי נתונים אינו כולל תמונות.',
     'Image unavailable on this device. JSON backups do not include images.'));
     if (state.boardUrl) URL.revokeObjectURL(state.boardUrl);

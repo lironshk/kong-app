@@ -1,45 +1,45 @@
-import {variationEvidence} from './training-evidence.js?v=34';
-import {xrayPlates, muscleRoles} from './data/xray.js?v=34';
-import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=34';
-import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=34';
-import {recommendTier} from './variation-choice.js?v=34';
+import {variationEvidence} from './training-evidence.js?v=35';
+import {xrayPlates, muscleRoles} from './data/xray.js?v=35';
+import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=35';
+import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=35';
+import {recommendTier} from './variation-choice.js?v=35';
 import {
   skillTarget
 }
-from './journey-view.js?v=34';
+from './journey-view.js?v=35';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=34';
+from './phase-bar.js?v=35';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=34';
+from './data/glossary.js?v=35';
 // Library (ספרייה): pure render + filter helpers. No DOM access, so Node tests can render every area.
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=34';
+from './data/movement-atlas.js?v=35';
 import {
   exercises
 }
-from './data/exercises.js?v=34';
+from './data/exercises.js?v=35';
 import {
   skills
 }
-from './data/skills.js?v=34';
+from './data/skills.js?v=35';
 import {
   workouts
 }
-from './data/workouts.js?v=34';
+from './data/workouts.js?v=35';
 import {
   exerciseVisual, movementThumb
 }
-from './exercise-visuals.js?v=34';
+from './exercise-visuals.js?v=35';
 import {
   skillState, skillSelections
 }
-from './skill-progress.js?v=34';
+from './skill-progress.js?v=35';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }
@@ -62,16 +62,17 @@ export const MUSCLE_LABELS_EN = {
   'תנועתיות עמוד שדרה': 'Spine mobility', 'תנועתיות בית חזה': 'Thoracic mobility', 'תנועתיות קרסול': 'Ankle mobility'
 };
 // X-ray toggle: the photo stays, a second plate shows the main muscles as an X-ray window.
+const XRAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="5.2" r="2.2"/><path d="M12 8.5v6.5M7 10.5l5-1.5 5 1.5M9.5 21l2.5-6 2.5 6"/></svg>';
 export function xrayDemoHTML(e, visual, lang = 'he') {
   const x = xrayPlates[e?.id];
   if (!x) return visual;
   const he = lang !== 'en', name = esc(he ? e.he : e.en);
-  return `<div class="lib-xray" data-view="xray"><div class="lib-xray-seg" role="group" aria-label="${he ? 'תצוגת התמונה' : 'Image view'}">` +
-    `<button type="button" data-xray-view="xray" aria-pressed="true">${he ? 'רנטגן על השרירים' : 'Muscle X-ray'}</button>` +
-    `<button type="button" data-xray-view="photo" aria-pressed="false">${he ? 'תמונה' : 'Photo'}</button></div>` +
-    `<figure class="lib-xray-plate"><img src="${x.src}" width="${x.width}" height="${x.height}" decoding="async" ` +
-    `alt="${name}: ${he ? 'השרירים העיקריים מסומנים כחלון רנטגן' : 'main muscles shown as an X-ray window'}"></figure>` +
-    `<div class="lib-xray-photo">${visual}</div></div>`;
+  const show = he ? 'הצגת התמונה בלי סימון השרירים' : 'Show the photo without muscle highlight';
+  return `<div class="lib-xray" data-view="xray"><figure class="lib-xray-plate"><img src="${x.src}" width="${x.width}" ` +
+    `height="${x.height}" decoding="async" alt="${name}: ${he ? 'השרירים העיקריים מודגשים בברונזה' : 'main muscles highlighted in bronze'}">` +
+    `</figure><div class="lib-xray-photo">${visual}</div><button type="button" class="lib-xray-toggle" data-xray-toggle ` +
+    `aria-pressed="false" aria-label="${show}">${XRAY_ICON}</button></div>`;
 }
 export function approvalHTML(e, lang = 'he', reviewer = coachReviewer, reviews = coachReviews) {
   const x = reviews?.exercises?.[e?.id];
@@ -132,6 +133,10 @@ export const MUSCLE_AREAS = {
   legs: ['רגליים', 'Legs'], glutes: ['ישבן', 'Glutes'], core: ['ליבה', 'Core'],
   fullbody: ['כל הגוף', 'Full body'], mobility: ['תנועתיות', 'Mobility']
 };
+// Arm focus is muscle-based (exercise.muscles), not a family area, so it filters but adds no section.
+export const ARM_AREAS = {biceps: ['יד קדמית', 'Biceps'], triceps: ['יד אחורית', 'Triceps']};
+const ARM_MUSCLE = {biceps: 'יד קדמית', triceps: 'יד אחורית'};
+const areaOrder = () => { const k = Object.keys(MUSCLE_AREAS); return [...k.slice(0, 3), ...Object.keys(ARM_AREAS), ...k.slice(3)]; };
 export const TIER_LABELS = {easy: ['קלה', 'Easy'], regular: ['רגילה', 'Regular'], hard: ['קשה', 'Hard']};
 export const FACETS = ['area', 'tier', 'equipment', 'pattern', 'level', 'skill'];
 const FACET_TITLES = {
@@ -154,14 +159,14 @@ export function activeFilterCount(f) {
 }
 export function facetOptions() {
   return {
-    area: Object.keys(MUSCLE_AREAS), tier: Object.keys(TIER_LABELS),
+    area: areaOrder(), tier: Object.keys(TIER_LABELS),
     equipment: ['none', ... Object.keys(EQUIPMENT_LABELS).filter(id => id !== 'none' && exercises.some(e => e.equipment.includes(id)))],
     pattern: Object.keys(PATTERN_LABELS).filter(id => exercises.some(e => e.pattern === id)), level: [1,
     2, 3, 4, 5].filter(n => exercises.some(e => e.level === n)).map(String), skill: skills.map(s => s.id)
   };
 }
 export function facetValueLabel(facet, value, lang = 'he') {
-  if (facet === 'area') return pick(MUSCLE_AREAS[value], lang);
+  if (facet === 'area') return pick(MUSCLE_AREAS[value] || ARM_AREAS[value], lang);
   if (facet === 'tier') return pick(TIER_LABELS[value], lang);
   if (facet === 'equipment') return equipmentLabel(value, lang);
   if (facet === 'pattern') return patternLabel(value, lang);
@@ -186,7 +191,8 @@ export function filterExercises( {
   const q = query.trim().toLowerCase(), f = {
     ... emptyFilters(), ... filters
   };
-  return list.filter(e => (!f.area.length || f.area.includes(familyOf(e.id)?.family.area)) &&
+  return list.filter(e => (!f.area.length || f.area.some(a => ARM_MUSCLE[a] ? (e.muscles || []).includes(ARM_MUSCLE[a]) :
+    familyOf(e.id)?.family.area === a)) &&
     (!f.tier.length || f.tier.includes(familyOf(e.id)?.tier)) &&
     (!saved || saved.includes(e.id)) &&(!f.equipment.length ||(e.equipment.length ? e.equipment.every(x => f.equipment.
   includes(x)): f.equipment.includes('none'))) &&(!f.pattern.length || f.pattern.includes(e.pattern)) &&(!f.level.length || f.level.includes(
@@ -398,11 +404,40 @@ export function familyCard(family, {lang = 'he', matches = null, currentId = nul
         key === 'easierFamily' ? t('הכנה: ', 'Preparation: ') : t('ההמשך: ', 'Continue: ')}${esc(nameOf(next, lang))}</a>` : '';
     }).join('')}</article>`;
 }
-export function quickFilters(filters = emptyFilters(), lang = 'he') {
-  return `<div class="lib-quick-filters">${['area', 'tier'].map(key => `
-    <div role="group" aria-label="${pick(FACET_TITLES[key], lang)}">${facetOptions()[key].map(v => `
-    <button class="lib-option" data-quick-filter="${key}:${v}" aria-pressed="${(filters[key] || []).includes(v)}">
-    ${esc(facetValueLabel(key, v, lang))}</button>`).join('')}</div>`).join('')}</div>`;
+// One movement per area gives each tile in the muscle bar its picture (X-ray plate when there is one).
+const AREA_COVER = {all: 'straddle-planche', chest: 'push', back: 'pull', shoulders: 'elevated-pike-push', biceps: 'chin', triceps: 'dip',
+  legs: 'squat', glutes: 'bridge', core: 'hollow', fullbody: 'burpee', mobility: 'ankle-rock'};
+const coverSrc = id => xrayPlates[id]?.src || movementAtlas[id]?.src || '';
+// Two-phase plates crop to the finishing pose (right half); single poses stay centred.
+const coverPos = id => (movementAtlas[id]?.phases?.he?.length || 2) > 1 ? '88% 50%' : '50% 50%';
+const CHEVRON = '<svg class="lib-mbar-chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" ' +
+  'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+/** The muscle bar (tap to open a scrolling strip of areas) and the difficulty segment. Single choice in each. */
+export function quickFilters(filters = emptyFilters(), lang = 'he', {open = false} = {}) {
+  const t = (a, b) => lang === 'en' ? b : a, area = (filters.area || [])[0] || 'all', tier = (filters.tier || [])[0] || 'all';
+  const count = v => filterExercises({filters: {...filters, area: v === 'all' ? [] : [v]}}).length;
+  const label = v => v === 'all' ? t('כל השרירים', 'All muscles') : facetValueLabel('area', v, lang);
+  const tile = (v, i) => {
+    const src = coverSrc(AREA_COVER[v]);
+    return `<button type="button" class="lib-mtile" style="--i:${i}" data-quick-filter="area:${v}" aria-pressed="${v === area}">` +
+      `<span class="lib-mtile-img">${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" ` +
+      `style="object-position:${coverPos(AREA_COVER[v])}">` : ''}</span>` +
+      `<span class="lib-mtile-name">${esc(label(v))}</span><span class="lib-mtile-count" dir="ltr">${count(v)}</span></button>`;
+  };
+  const tiers = ['all', ...Object.keys(TIER_LABELS)], ti = tiers.indexOf(tier);
+  return `<div class="lib-quick-filters"><div class="lib-mbar" data-open="${open}">` +
+    `<button type="button" class="lib-mbar-toggle" data-mbar-toggle aria-expanded="${open}" aria-controls="lib-mbar-panel">` +
+    `<span class="lib-mbar-thumb">${coverSrc(AREA_COVER[area]) ? `<img src="${coverSrc(AREA_COVER[area])}" alt="" ` +
+    `style="object-position:${coverPos(AREA_COVER[area])}">` : ''}</span>` +
+    `<span class="lib-mbar-text"><span class="lib-mbar-value">${esc(label(area))}</span>` +
+    `<span class="lib-mbar-hint">${t('לבחירת שריר', 'Choose a muscle')}</span></span>${CHEVRON}</button>` +
+    `<div class="lib-mbar-panel" id="lib-mbar-panel"><div class="lib-mbar-clip"><div class="lib-mbar-rail" role="group" ` +
+    `aria-label="${t('אזור בגוף', 'Muscle area')}">${['all', ...facetOptions().area].map(tile).join('')}</div></div></div></div>` +
+    `<div class="lib-tierseg" role="group" aria-label="${t('קושי', 'Difficulty')}" data-i="${ti}" ` +
+    `style="--n:${tiers.length};--i:${ti}">` +
+    `<span class="lib-tierseg-thumb" aria-hidden="true"></span>${tiers.map(v => `<button type="button" data-quick-filter="tier:${v}" ` +
+    `aria-pressed="${v === tier}">${v === 'all' ? t('כל הרמות', 'All levels') : esc(facetValueLabel('tier', v, lang))}</button>`).join('')}` +
+    `</div></div>`;
 }
 export function exerciseResults(list, {lang = 'he', profile = null} = {}) {
   const t = (a, b) => lang === 'en' ? b : a, matches = new Set(list.map(e => e.id));
