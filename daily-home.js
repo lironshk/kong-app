@@ -1,28 +1,28 @@
-import {extraTimeText} from './session-extras.js?v=35';
+import {extraTimeText} from './session-extras.js?v=36';
 import {
   glossary
 }
-from './data/glossary.js?v=35';
+from './data/glossary.js?v=36';
 import {
   renderHome
 }
-from './home-view.js?v=35';
+from './home-view.js?v=36';
 import {
   exercises
 }
-from './data/exercises.js?v=35';
+from './data/exercises.js?v=36';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=35';
+from './data/movement-atlas.js?v=36';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=35';
+from './ui.js?v=36';
 import {
   dailyDate, dailyProgress
 }
-from './daily-insights.js?v=35';
+from './daily-insights.js?v=36';
 export const checkInFields = [ ['sleepHours', 'שעות שינה', 0, 24, .5], ['sleepQuality', 'איכות שינה · 1 נמוכה, 5 גבוהה',
 1, 5, 1], ['energy', 'אנרגיה ומוכנות · 1 נמוכה, 5 גבוהה', 1, 5, 1], ['soreness', 'כאבי שרירים · 1 מעט, 5 הרבה',
 1, 5, 1], ['weightKg', 'משקל גוף (ק״ג)', 20, 400, .1], ['steps', 'צעדים', 0, 100000, 1], ['waterGlasses',

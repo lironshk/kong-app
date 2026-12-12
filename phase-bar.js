@@ -1,15 +1,15 @@
 import {
   displayPhases
 }
-from './session-settings.js?v=35';
+from './session-settings.js?v=36';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=35';
+from './data/glossary.js?v=36';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=35';
+from './ui.js?v=36';
 // Labels never participate in segment sizing: flex weights represent exact seconds.
 export function renderPhaseBar(phases, {
   className = '', label = p => p.label || phaseLabel(p.id)

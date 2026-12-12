@@ -1,15 +1,15 @@
 import {
   exercises
 }
-from './data/exercises.js?v=35';
+from './data/exercises.js?v=36';
 import {
   conditionsKnown, evidenceKey, variationEvidence
 }
-from './training-evidence.js?v=35';
+from './training-evidence.js?v=36';
 import {
   skills
 }
-from './data/skills.js?v=35';
+from './data/skills.js?v=36';
 const aliases = {
   'first-pullup': 'first-pull', 'first-pushup': 'first-push'
 };

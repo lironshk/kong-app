@@ -1,12 +1,12 @@
-import {mainSeconds} from './session-extras.js?v=35';
-import {coachExecution} from './data/coach-execution.js?v=35';
-import {executionBlock,finishExecution,movementRole,orderExecution} from './session-execution.js?v=35';
-import { chooseVariation, variationBlock } from './variation-choice.js?v=35';
-import { exercises } from './data/exercises.js?v=35';
-import { volumeBudget } from './training-volume.js?v=35';
+import {mainSeconds} from './session-extras.js?v=36';
+import {coachExecution} from './data/coach-execution.js?v=36';
+import {executionBlock,finishExecution,movementRole,orderExecution} from './session-execution.js?v=36';
+import { chooseVariation, variationBlock } from './variation-choice.js?v=36';
+import { exercises } from './data/exercises.js?v=36';
+import { volumeBudget } from './training-volume.js?v=36';
 import {
   workSeconds, recoveryBefore
-} from './training-evidence.js?v=35';
+} from './training-evidence.js?v=36';
 const byId = id => exercises.find(e => e.id === id);
 const pause = (id, seconds, section) => ({
   id, he: 'מנוחה והכנה', en: 'Rest and prepare', phase: 'rest', section, seconds, target: null,

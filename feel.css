@@ -72,14 +72,16 @@ html:root body .lib-mtile[aria-pressed=true]{background:transparent;border:0}
 .lib-mtile-count{font-size:12.5px;color:var(--text-secondary);justify-self:start}
 
 /* Difficulty: a segment whose bronze thumb slides to the choice. */
-.lib-tierseg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:4px;border-radius:999px;
+html:root body .lib-tierseg{position:relative;display:grid;gap:0;max-inline-size:460px;grid-template-columns:repeat(var(--n),minmax(0,1fr));
+  padding:4px;border-radius:999px;
   background:var(--surface-recessed);border:1px solid var(--divider)}
 .lib-tierseg-thumb{position:absolute;inset-block:4px;inset-inline-start:4px;width:calc((100% - 8px) / var(--n));border-radius:999px;
   background:var(--action);transform:translateX(calc(var(--i) * -100%));transition:transform 460ms var(--ease-spring)}
 [dir=ltr] .lib-tierseg-thumb{transform:translateX(calc(var(--i) * 100%))}
 html:root body .lib-tierseg button{position:relative;z-index:1;margin:0;min-height:44px;padding:0 6px;background:transparent;border:0;
   border-radius:999px;color:var(--text-secondary);font-weight:600;font-size:15px;white-space:nowrap}
-html:root body .lib-tierseg button[aria-pressed=true]{background:transparent;color:var(--on-action)}
+html:root body .lib-tierseg button[aria-pressed=true]{background:transparent;color:var(--on-action);transition:color 240ms var(--ease-out)}
+html:root body .lib-tierseg button:not([aria-pressed=true]):hover{color:var(--text-primary,var(--text))}
 html:root body .lib-tierseg button:active{transform:none}
 
 /* Exercise detail: the plate shows working muscles; a small round button switches to the plain photo. */
@@ -111,3 +113,10 @@ html:root body details>summary::after{content:"";flex:none;width:7px;height:7px;
 html:root body details[open]>summary::after{transform:translateY(2px) rotate(135deg)}
 html:root body details[open]>summary~*{animation:feel-unfold 320ms var(--ease-out) both}
 @keyframes feel-unfold{from{opacity:0;transform:translateY(-4px)}}
+
+/* Welcome art caption: ink on the cream plate instead of a framed light-on-light box. */
+html:root body .welcome-art .welcome-caption{background:transparent;backdrop-filter:none;border:0;border-top:1px solid rgba(40,30,20,.14);
+  border-radius:0;padding:14px 4px 2px}
+html:root body .welcome-art .welcome-caption .chapter-label{color:#7a5a32;font-size:13px;letter-spacing:0}
+html:root body .welcome-art .welcome-caption>strong{color:#1f1a14;font-size:18px;font-weight:700}
+html:root body .welcome-art .welcome-caption>small:empty{display:none}

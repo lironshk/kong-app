@@ -1,47 +1,47 @@
 import {
   collections, lessons
 }
-from '../data/editorial.js?v=35';
+from '../data/editorial.js?v=36';
 import {
   skills
 }
-from '../data/skills.js?v=35';
+from '../data/skills.js?v=36';
 import {
   exercises
 }
-from '../engine.js?v=35';
+from '../engine.js?v=36';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=35';
+from '../exercise-visuals.js?v=36';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=35';
+from '../ui.js?v=36';
 import {
   go
 }
-from '../router.js?v=35';
+from '../router.js?v=36';
 import {
   bindCommon, dashboard
 }
-from '../screens/coach.js?v=35';
+from '../screens/coach.js?v=36';
 import {
   exerciseDetail
 }
-from '../screens/library.js?v=35';
+from '../screens/library.js?v=36';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=35';
+from '../screens/onboarding.js?v=36';
 import {
   $, $$, he, nameOf, on, t, user
 }
-from '../shared.js?v=35';
+from '../shared.js?v=36';
 import {
   modal, shell
 }
-from '../shell.js?v=35';
+from '../shell.js?v=36';
 const editorialText =(item, key) => he() ?(item[key + 'He'] || item[key] || ''):(item[key + 'En'] || item[key + 'He'] || item[key] || '');
 function destinations() {
   return(`<section class="explore-split"><div class="story-panel">` + (

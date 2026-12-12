@@ -1,6 +1,6 @@
-import {exercises} from './data/exercises.js?v=35';
-import {escapeHTML as esc} from './ui.js?v=35';
-import {reserveMinimum} from './training-evidence.js?v=35';
+import {exercises} from './data/exercises.js?v=36';
+import {escapeHTML as esc} from './ui.js?v=36';
+import {reserveMinimum} from './training-evidence.js?v=36';
 export const trainingDays = p => Math.max(1, Math.min(7, new Set(p.days || []).size || Number(p.daysPerWeek) || 3));
 export function trainingStyles(p = {}) {
   const days = trainingDays(p), dedicated = p.dedicatedLegDay === true;

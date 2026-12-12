@@ -1,55 +1,55 @@
 import {
   LOGO_SVG
 }
-from '../brand.js?v=35';
+from '../brand.js?v=36';
 import {
   skills
 }
-from '../data/skills.js?v=35';
+from '../data/skills.js?v=36';
 import {
   exercises, plan
 }
-from '../engine.js?v=35';
+from '../engine.js?v=36';
 import {
   movementThumb
 }
-from '../exercise-visuals.js?v=35';
+from '../exercise-visuals.js?v=36';
 import {
   dayKey as homeDate
 }
-from '../home-signals.js?v=35';
+from '../home-signals.js?v=36';
 import {
   SESSION_DURATIONS
 }
-from '../session-settings.js?v=35';
+from '../session-settings.js?v=36';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=35';
+from '../skill-progress.js?v=36';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=35';
+from '../ui.js?v=36';
 import {
   go, render
 }
-from '../router.js?v=35';
+from '../router.js?v=36';
 import {
   skillPicker
 }
-from '../screens/skills.js?v=35';
+from '../screens/skills.js?v=36';
 import {
   $, $$, days, equipmentNames, goalLabel, he, on, shortDays, t, tx, user
 }
-from '../shared.js?v=35';
+from '../shared.js?v=36';
 import {
   shell, toast
 }
-from '../shell.js?v=35';
+from '../shell.js?v=36';
 import {
   save, state
 }
-from '../state.js?v=35';
+from '../state.js?v=36';
 function startOnboarding(edit = false) {
   state.journeyProfile = false;
   state.editing = edit;

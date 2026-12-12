@@ -1,6 +1,6 @@
 // Original schematic body art for the relief guide: shows where a sensation sits, not anatomy for diagnosis.
-import {reliefRegions} from './data/relief.js?v=35';
-import {escapeHTML as esc} from './ui.js?v=35';
+import {reliefRegions} from './data/relief.js?v=36';
+import {escapeHTML as esc} from './ui.js?v=36';
 
 const MIRROR = 'translate(200 0) scale(-1 1)';
 // Muscle zones per view; paired zones are drawn once and mirrored.

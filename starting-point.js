@@ -1,15 +1,15 @@
 import {
   skills
 }
-from './data/skills.js?v=35';
+from './data/skills.js?v=36';
 import {
   skillSelections, skillState
 }
-from './skill-progress.js?v=35';
+from './skill-progress.js?v=36';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=35';
+from './ui.js?v=36';
 export function renderStartingPoint(profile) {
   const metrics = [ ['push', 'שכיבות סמיכה', 'חזרות'], ['pull', 'מתח', 'חזרות'], ['legs', 'סקוואט',
   'חזרות'], ['core', 'פלאנק', 'שניות']];

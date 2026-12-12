@@ -1,45 +1,45 @@
-import {variationEvidence} from './training-evidence.js?v=35';
-import {xrayPlates, muscleRoles} from './data/xray.js?v=35';
-import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=35';
-import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=35';
-import {recommendTier} from './variation-choice.js?v=35';
+import {variationEvidence} from './training-evidence.js?v=36';
+import {xrayPlates, muscleRoles} from './data/xray.js?v=36';
+import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=36';
+import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=36';
+import {recommendTier} from './variation-choice.js?v=36';
 import {
   skillTarget
 }
-from './journey-view.js?v=35';
+from './journey-view.js?v=36';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=35';
+from './phase-bar.js?v=36';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=35';
+from './data/glossary.js?v=36';
 // Library (ספרייה): pure render + filter helpers. No DOM access, so Node tests can render every area.
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=35';
+from './data/movement-atlas.js?v=36';
 import {
   exercises
 }
-from './data/exercises.js?v=35';
+from './data/exercises.js?v=36';
 import {
   skills
 }
-from './data/skills.js?v=35';
+from './data/skills.js?v=36';
 import {
   workouts
 }
-from './data/workouts.js?v=35';
+from './data/workouts.js?v=36';
 import {
   exerciseVisual, movementThumb
 }
-from './exercise-visuals.js?v=35';
+from './exercise-visuals.js?v=36';
 import {
   skillState, skillSelections
 }
-from './skill-progress.js?v=35';
+from './skill-progress.js?v=36';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }

@@ -1,23 +1,23 @@
 import {
   skills
 }
-from './data/skills.js?v=35';
+from './data/skills.js?v=36';
 import {
   exercises
 }
-from './data/exercises.js?v=35';
+from './data/exercises.js?v=36';
 import {
   skillState
 }
-from './skill-progress.js?v=35';
+from './skill-progress.js?v=36';
 import {
   movementThumb
 }
-from './exercise-visuals.js?v=35';
+from './exercise-visuals.js?v=36';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=35';
+from './ui.js?v=36';
 export const TARGET_SKILLS = {
   'first-push': 'push', 'first-pull': 'pull', 'front-lever': 'front-lever', 'muscle-up': 'muscle-up-strict',
   handstand: 'handstand-free', planche: 'full-planche', lsit: 'lsit', 'human-flag': 'human-flag', hspu: 'wall-hspu',

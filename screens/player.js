@@ -1,97 +1,97 @@
-import {validateExecution, loadedStep} from '../execution-validation.js?v=35';
+import {validateExecution, loadedStep} from '../execution-validation.js?v=36';
 import {effortRating, effortChoicesHTML, difficultyOption, previousPerformanceHTML, sessionDebrief, adjustRest}
-from '../player-coach.js?v=35';
-import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=35';
-import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=35';
-import {circuitCompatible, sessionHeader} from '../session-structure.js?v=35';
-import {executionBlock} from '../session-execution.js?v=35';
-import { variationBlock, chooseVariation } from '../variation-choice.js?v=35';
-import { familyOf } from '../data/exercise-families.js?v=35';
-import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=35';
+from '../player-coach.js?v=36';
+import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=36';
+import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=36';
+import {circuitCompatible, sessionHeader} from '../session-structure.js?v=36';
+import {executionBlock} from '../session-execution.js?v=36';
+import { variationBlock, chooseVariation } from '../variation-choice.js?v=36';
+import { familyOf } from '../data/exercise-families.js?v=36';
+import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=36';
 import {
   applyCapabilityResults, capabilityResultsHTML
 }
-from '../capability-check.js?v=35';
+from '../capability-check.js?v=36';
 import {
   dailyDate
 }
-from '../daily-insights.js?v=35';
+from '../daily-insights.js?v=36';
 import {
   exercises, plan, remaining
 }
-from '../engine.js?v=35';
+from '../engine.js?v=36';
 import {
   focusPlayerHTML
 }
-from '../focus-player.js?v=35';
+from '../focus-player.js?v=36';
 import {
   dayKey as homeDate, painStatus
 }
-from '../home-signals.js?v=35';
+from '../home-signals.js?v=36';
 import {
   forecastWindows
 }
-from '../home-weather.js?v=35';
+from '../home-weather.js?v=36';
 import {
   advanceIntervalClock
 }
-from '../interval-clock.js?v=35';
+from '../interval-clock.js?v=36';
 import {
   substitutionCandidates
 }
-from '../movement-options.js?v=35';
+from '../movement-options.js?v=36';
 import {
   skillSelections, skillState, stageProposal
 }
-from '../skill-progress.js?v=35';
+from '../skill-progress.js?v=36';
 import {
   load, setDailyCheckIn
 }
-from '../store.js?v=35';
+from '../store.js?v=36';
 import {
   conditionsKnown, doseAuthorized, hasEquipment, isBlocked, recoveryState, unresolvedDoses
 }
-from '../training-evidence.js?v=35';
+from '../training-evidence.js?v=36';
 import {
   escapeHTML as esc, formatTime, icon
 }
-from '../ui.js?v=35';
+from '../ui.js?v=36';
 import {
   go
 }
-from '../router.js?v=35';
+from '../router.js?v=36';
 import {
   reviewedExecution
 }
-from '../screens/capability.js?v=35';
+from '../screens/capability.js?v=36';
 import {
   bindCommon, blocked, savedPlanState
 }
-from '../screens/coach.js?v=35';
+from '../screens/coach.js?v=36';
 import {
   history
 }
-from '../screens/progress.js?v=35';
+from '../screens/progress.js?v=36';
 import {
   skillDetail
 }
-from '../screens/skills.js?v=35';
+from '../screens/skills.js?v=36';
 import {
   openReliefModal
 }
-from '../screens/relief.js?v=35';
+from '../screens/relief.js?v=36';
 import {
   $, $$, change, nameOf, on, t, user
 }
-from '../shared.js?v=35';
+from '../shared.js?v=36';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=35';
+from '../shell.js?v=36';
 import {
   save, state
 }
-from '../state.js?v=35';
+from '../state.js?v=36';
 function captureDraft() {
   const u = user(), s = u?.session;
   if (state.page !== 'work' || !s) return;
