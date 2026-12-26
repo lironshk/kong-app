@@ -1,11 +1,11 @@
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=39';
+from './ui.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 // Pure view. app.js owns actions and the generation/confirmation lifecycle.
 export function renderCoachHome( {
   profile, lang = 'he', todayPlan = null, weeklyLedger = [], weekDays = [], checkpoints = [], checkpoint = null,
@@ -171,9 +171,7 @@ export function renderCoachHome( {
       ` ` +
       `${t('דקות', 'min')}` +
       `</span><span>` +
-      `${movements.length}` +
-      ` ` +
-      `${t('תרגילים', 'movements')}` +
+      `${movements.length === 1 ? t('תרגיל אחד', '1 movement') : movements.length + ' ' + t('תרגילים', 'movements')}` +
       `</span><span>` +
       `${p.sets || p.blocks?.filter(b => b.phase === 'work').length || 0}` +
       ` ` +

@@ -1,68 +1,68 @@
 import {
   reliefEntry
 }
-from '../screens/relief.js?v=39';
+from '../screens/relief.js?v=40';
 import {
   localDateKey
 }
-from '../calendar.js?v=39';
+from '../calendar.js?v=40';
 import {
   workouts
 }
-from '../data/workouts.js?v=39';
+from '../data/workouts.js?v=40';
 import {
   exercises
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   activeFilterChips, activeFilterCount, emptyFilters, exerciseDetailHTML, exerciseResults, filterExercises,
   filterPanel, libraryHeader, quickFilters, skillsArea, sortExercises, workoutsArea
 }
-from '../library-view.js?v=39';
+from '../library-view.js?v=40';
 import {
   bindMedia, mediaPanel
 }
-from '../media.js?v=39';
+from '../media.js?v=40';
 import {
   skillSummary
 }
-from '../skill-progress.js?v=39';
+from '../skill-progress.js?v=40';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=39';
+from '../workout-engine.js?v=40';
 import {
   go
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   bindCommon, blocked, recipeDetail, sessionSetup
 }
-from '../screens/coach.js?v=39';
+from '../screens/coach.js?v=40';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=39';
+from '../screens/onboarding.js?v=40';
 import {
   restoreSkillPickerSelections, skillPicker
 }
-from '../screens/skills.js?v=39';
+from '../screens/skills.js?v=40';
 import {
   $, $$, change, dayIndex, he, on, t, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   save, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function exerciseDetail(id) {
   const e = exercises.find(e => e.id === id);
   if (!e) return;
@@ -497,7 +497,7 @@ function importBoard() {
       if (image) {
         const {
           putImage
-        } = await import('../media-store.js?v=39');
+        } = await import('../media-store.js?v=40');
         await putImage(u.id + ':' + id, image)
       }(u.imports ??= []).push( {
         id, name: $('#board-name').value.trim(), transcription: $('#board-text').value.trim(), notes: $('#board-notes').value.trim(),
@@ -519,7 +519,7 @@ async function viewBoard(r) {
   try {
     const {
       getImage
-    } = await import('../media-store.js?v=39'), blob = await getImage(r.image_key);
+    } = await import('../media-store.js?v=40'), blob = await getImage(r.image_key);
     if (!blob) return toast(t('התמונה לא נמצאת במכשיר הזה. גיבוי נתונים אינו כולל תמונות.',
     'Image unavailable on this device. JSON backups do not include images.'));
     if (state.boardUrl) URL.revokeObjectURL(state.boardUrl);

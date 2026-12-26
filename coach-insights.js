@@ -1,15 +1,15 @@
-import { rotateWorkout } from './workout-rotation.js?v=39';
-import { buildVeteranSession } from './veteran-session.js?v=39';
-import { styleSession } from './session-styles.js?v=39';
-import { selfDeclared, applySelfDeclaration, clampDifficulty } from './self-declaration.js?v=39';
+import { rotateWorkout } from './workout-rotation.js?v=40';
+import { buildVeteranSession } from './veteran-session.js?v=40';
+import { styleSession } from './session-styles.js?v=40';
+import { selfDeclared, applySelfDeclaration, clampDifficulty } from './self-declaration.js?v=40';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=39';
+from './session-settings.js?v=40';
 import {
   buildSession, budgets
 }
-from './session-planner.js?v=39';
+from './session-planner.js?v=40';
 /**
  * Read-only coaching API for the home screen (all inputs remain unmodified).
  * weeklyMovementLedger(logs,{now,timeZone}) -> groups of actual sets/local dates.
@@ -27,15 +27,15 @@ from './session-planner.js?v=39';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   plan, weekPlan
 }
-from './engine.js?v=39';
+from './engine.js?v=40';
 export {
   progressionCheckpoint
 }
-from './engine.js?v=39';
+from './engine.js?v=40';
 const DAY = 86400000;
 const stamp = value => typeof value === 'string' && value.trim() ? Date.parse(value): NaN;
 const validLogs =(logs, now) =>(Array.isArray(logs) ? logs: []).filter(l => Number.isFinite(stamp(l?.completed_at)) && stamp(l.completed_at) <= +

@@ -1,28 +1,28 @@
-import {extraTimeText} from './session-extras.js?v=39';
+import {extraTimeText} from './session-extras.js?v=40';
 import {
   glossary
 }
-from './data/glossary.js?v=39';
+from './data/glossary.js?v=40';
 import {
   renderHome
 }
-from './home-view.js?v=39';
+from './home-view.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=39';
+from './data/movement-atlas.js?v=40';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=39';
+from './ui.js?v=40';
 import {
   dailyDate, dailyProgress
 }
-from './daily-insights.js?v=39';
+from './daily-insights.js?v=40';
 export const checkInFields = [ ['sleepHours', 'שעות שינה', 0, 24, .5], ['sleepQuality', 'איכות שינה · 1 נמוכה, 5 גבוהה',
 1, 5, 1], ['energy', 'אנרגיה ומוכנות · 1 נמוכה, 5 גבוהה', 1, 5, 1], ['soreness', 'כאבי שרירים · 1 מעט, 5 הרבה',
 1, 5, 1], ['weightKg', 'משקל גוף (ק״ג)', 20, 400, .1], ['steps', 'צעדים', 0, 100000, 1], ['waterGlasses',
@@ -51,9 +51,7 @@ export function renderDailyHome( {
     ` · ` +
     `${esc(location?.name || t('המקום שלי', 'My space'))}` +
     ` · ` +
-    `${movements.length}` +
-    ` ` +
-    `${t('תרגילים', 'movements')}` +
+    `${movements.length === 1 ? t('תרגיל אחד', '1 movement') : movements.length + ' ' + t('תרגילים', 'movements')}` +
     `</p><div class="today-thumbnails" aria-label="` +
     `${t('התרגילים באימון', 'Session movements')}` +
     `">` +

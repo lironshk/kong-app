@@ -1,27 +1,27 @@
 import {
   evidenceLabels, myths, redFlags, regionSensations, reliefRegion, reliefRegions, reliefReview, reliefSources, sensations, sharpSteps
 }
-from '../data/relief.js?v=39';
+from '../data/relief.js?v=40';
 import {
   bodyMap, regionCloseup
 }
-from '../relief-visuals.js?v=39';
+from '../relief-visuals.js?v=40';
 import {
   escapeHTML as esc, safeUrl
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   pageHead
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   modal, shell
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 let ticking = null;
 const stopTimer = () => {
   clearInterval(ticking);

@@ -1,9 +1,9 @@
-import { workouts } from './data/workouts.js?v=39';
-import { buildWorkout } from './workout-engine.js?v=39';
-import { recoveryState, isBlocked } from './training-evidence.js?v=39';
-import { exercises } from './data/exercises.js?v=39';
-import {mainSeconds} from './session-extras.js?v=39';
-import {volumeFamily} from './training-volume.js?v=39';
+import { workouts } from './data/workouts.js?v=40';
+import { buildWorkout } from './workout-engine.js?v=40';
+import { recoveryState, isBlocked } from './training-evidence.js?v=40';
+import { exercises } from './data/exercises.js?v=40';
+import {mainSeconds} from './session-extras.js?v=40';
+import {volumeFamily} from './training-volume.js?v=40';
 const hash = s => [...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
 const templateId = log => log.templateId ?? log.plan?.templateId;
 export const workoutUserLevel = p => Number.isInteger(p.level) ? p.level :

@@ -1,16 +1,16 @@
 // First-run tabs: before a profile exists, each tab shows its own subject instead of repeating the landing page.
-import {todayWorkout} from '../coach-insights.js?v=39';
-import {exercises} from '../data/exercises.js?v=39';
-import {skills} from '../data/skills.js?v=39';
-import {movementThumb} from '../exercise-visuals.js?v=39';
-import {TARGET_SKILLS} from '../journey-view.js?v=39';
-import {extraTimeText} from '../session-extras.js?v=39';
-import {SESSION_DURATIONS} from '../session-settings.js?v=39';
-import {escapeHTML as esc} from '../ui.js?v=39';
-import {go} from '../router.js?v=39';
-import {startOnboarding} from './onboarding.js?v=39';
-import {$, $$, he, nameOf, on, t} from '../shared.js?v=39';
-import {shell} from '../shell.js?v=39';
+import {todayWorkout} from '../coach-insights.js?v=40';
+import {exercises} from '../data/exercises.js?v=40';
+import {skills} from '../data/skills.js?v=40';
+import {movementThumb} from '../exercise-visuals.js?v=40';
+import {TARGET_SKILLS} from '../journey-view.js?v=40';
+import {extraTimeText} from '../session-extras.js?v=40';
+import {SESSION_DURATIONS} from '../session-settings.js?v=40';
+import {escapeHTML as esc} from '../ui.js?v=40';
+import {go} from '../router.js?v=40';
+import {startOnboarding} from './onboarding.js?v=40';
+import {$, $$, he, nameOf, on, t} from '../shared.js?v=40';
+import {shell} from '../shell.js?v=40';
 
 const PLACES = {
   home: {he: 'בבית, בלי ציוד', en: 'Home, no equipment', equipment: ['wall']},

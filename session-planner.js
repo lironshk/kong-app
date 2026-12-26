@@ -1,40 +1,40 @@
-import {restoreDose} from './log-archive.js?v=39';
-import {trainingQueue, legPatterns} from './session-structure.js?v=39';
-import {finishExecution,executionBlock} from './session-execution.js?v=39';
-import { chooseVariation } from './variation-choice.js?v=39';
+import {restoreDose} from './log-archive.js?v=40';
+import {trainingQueue, legPatterns} from './session-structure.js?v=40';
+import {finishExecution,executionBlock} from './session-execution.js?v=40';
+import { chooseVariation } from './variation-choice.js?v=40';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=39';
+from './data/glossary.js?v=40';
 import {
   volumeFamily, volumeBudget, fatigueDecision, experiencedProfile
 }
-from './training-volume.js?v=39';
+from './training-volume.js?v=40';
 import {
-  unresolvedDoses, doseAuthorized, evidenceKey, conditionsKnown, recoveryState, isBlocked, hasEquipment,
+  unresolvedDoses, doseComplete, doseAuthorized, evidenceKey, conditionsKnown, recoveryState, isBlocked, hasEquipment,
   reviewedClearance, variationEvidence, variationPrescription, workSeconds, squatReportStep, recoveryBefore
 }
-from './training-evidence.js?v=39';
+from './training-evidence.js?v=40';
 import {
   focusSkills, skillState
 }
-from './skill-progress.js?v=39';
+from './skill-progress.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   skills
 }
-from './data/skills.js?v=39';
+from './data/skills.js?v=40';
 import {
   plan as safetyPlan
 }
-from './engine.js?v=39';
+from './engine.js?v=40';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=39';
+from './session-settings.js?v=40';
 const phaseBudgets = [[300, 300, 1500, 0, 180], [360, 600, 2100, 0, 180],
   [420, 720, 2880, 0, 240], [480, 1080, 3420, 0, 300]];
 export const budgets = Object.fromEntries(SESSION_DURATIONS.map((minutes, i) => [minutes, phaseBudgets[i]]));
@@ -91,8 +91,13 @@ export function buildSession( {
   const lighter = p.lighterPeriod;
   const deload = !!(lighter?.reviewer && lighter?.reviewedAt && Date.parse(lighter.start) <= + now && Date.parse(lighter.end) >= + now);
   const completed = logs.filter(l => l.completed && l.plan?.planner === 'personal-coach-1' && l.plan.queueItem != null && l.plan.essentialIds?.
-  length && !unresolvedDoses(l.plan, l.sets).length);
-  const queueIndex = new Set(completed.map(l => l.plan.queueItem)).size;
+  length && (l.plan.closed ?? !unresolvedDoses(l.plan, l.sets).length));
+  // A missed dose is owed once more, then the program moves on. A visit that had to hold a dose back for recovery or
+  // equipment does not use up that chance, but four visits always close the item, so nothing holds the program in place.
+  const visits = new Map();
+  for (const l of logs) if (l.plan?.planner === 'personal-coach-1' && l.plan.queueItem != null) visits.set(l.plan.queueItem,
+    (visits.get(l.plan.queueItem) || 0) + (l.plan.unpackedDoses?.length ? .5 : 1));
+  const queueIndex = new Set([...completed.map(l => l.plan.queueItem), ...[...visits].filter(([, n]) => n >= 2).map(([item]) => item)]).size;
   const queue = trainingQueue(p);
   const requestedFocus = focus;
   focus = focus === 'auto' ? queue[queueIndex % queue.length]: focus;
@@ -105,7 +110,16 @@ export function buildSession( {
   // A longer reviewed rest is never shortened to fit the regular-work cap. Defer that variation instead.
   const restFits = e => !reviewedClearance(p, e, now) || e.demandingStraightArm || p.exerciseClearances[e.id].added_load > 0 || p.
   exerciseClearances[e.id].restSeconds <= 180;
-  const eligible = e => !!e && restFits(e) &&(!deload || !(e.advancedOnly || e.novelEccentric || e.demandingStraightArm)) &&(!e.advancedOnly ||
+  // Two careful attempts that ended without control are an answer. The movement rests for four weeks instead of returning daily.
+  const attempts = {};
+  for (const l of logs) if (+now - Date.parse(l.completed_at) < 28 * 864e5) for (const s of l.sets || []) {
+    if (s.target === null && !doseComplete({...s, id: s.performed_exercise_id, assessment: true}, s)) {
+      attempts[s.performed_exercise_id] = (attempts[s.performed_exercise_id] || 0) + 1;
+    }
+  }
+  const parked = e => attempts[e.id] >= 2 && !variationEvidence(p, e, logs);
+  const eligible = e => !!e && !parked(e) && restFits(e) &&
+  (!deload || !(e.advancedOnly || e.novelEccentric || e.demandingStraightArm)) &&(!e.advancedOnly ||
   reviewedClearance(p, e, now)) &&(!e.novelEccentric || reviewedClearance(p, e, now)) && hasEquipment(e,
   equipment) && !isBlocked(e, recovery);
   const catalog = exercises.filter(eligible), salt = hash(seed ?? now.toISOString().slice(0, 10));
@@ -175,8 +189,12 @@ export function buildSession( {
   }
   const volume = volumeBudget(p, logs, now), volumeRange = volume.range, previousVolume = volume.previous, plannedVolume = volume.planned;
   const volumeRoom = volume.room, countVolume = volume.count;
-  const pendingPartial = logs.filter(l => l.plan?.queueItem === queueIndex && l.plan?.planner === 'personal-coach-1' && unresolvedDoses(l.plan,
-  l.sets).length).at(- 1);
+  // Leftovers become the next workout only when they are a real part of one; otherwise the trainee gets a full session.
+  const pendingPartial = logs.filter(l => {
+    if (l.plan?.queueItem !== queueIndex || l.plan?.planner !== 'personal-coach-1') return false;
+    const planned = (l.plan.blocks || []).filter(b => ['work', 'skill'].includes(b.phase)).length;
+    return l.plan.unpackedDoses?.length || unresolvedDoses(l.plan, l.sets).length >= Math.max(4, planned / 2);
+  }).at(- 1);
   let remainingDoses = [], unpackedDoses = [];
   if (requestedFocus === 'auto' && pendingPartial) {
     // A resumed dose keeps its target, not the clock or pairing of the style it was first arranged in.

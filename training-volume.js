@@ -1,11 +1,11 @@
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   loadingExposure, conditionsKnown, evidenceKey
 }
-from './training-evidence.js?v=39';
+from './training-evidence.js?v=40';
 // Pattern budgets are an editorial distribution, not muscle hypertrophy bands.
 export const volumeFamily = e => e.group === 'pull' || e.movementPattern === 'straight_arm_pull' ? 'pull': e.group === 'push' ? 'push': ['squat',
 'single_leg'].includes(e.movementPattern) ? 'knee': ['hinge', 'hip_extension', 'knee_flexion'].includes(e.movementPattern) ? 'hip': e.group ===
@@ -36,8 +36,13 @@ export function fatigueDecision(logs = [], now = new Date()) {
   const recent = logs.filter(l => Date.parse(l.completed_at) <= +now && +now - Date.parse(l.completed_at) <= 14 * 864e5)
     .slice().sort((a, b) => Date.parse(a.completed_at) - Date.parse(b.completed_at)).slice(-2);
   const sets = l => (l.sets || []).filter(s => s.actual > 0 && conditionsKnown(s));
-  return recent.length === 2 && recent.every(l => sets(l).some(s => l.effort === 'hard' || s.effort === 'hard' ||
-    s.quality === 'uncertain' || s.actual < s.target)) && sets(recent[0]).some(a => sets(recent[1]).some(b => evidenceKey(a) === evidenceKey(b)));
+  // The same exercise has to be a strain twice. One attempt at a new movement that felt hard says nothing about the
+  // rest of the session, so it no longer halves the volume of everything else.
+  const strained = l => sets(l).filter(s => s.target !== null && (l.effort === 'hard' || s.effort === 'hard' || s.quality === 'uncertain' ||
+    s.actual < s.target)).map(evidenceKey);
+  if (recent.length < 2) return false;
+  const before = new Set(strained(recent[0]));
+  return strained(recent[1]).some(key => before.has(key));
 }
 // Shared allocator: count the chosen execution, including unknown-effort work conservatively.
 export function volumeBudget(profile, logs, now) {

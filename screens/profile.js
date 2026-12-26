@@ -1,64 +1,64 @@
-import {reviewer} from '../coach-review.js?v=39';
-import {replayTour} from '../tour.js?v=39';
-import {selfDeclared} from '../self-declaration.js?v=39';
-import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=39';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=39';
+import {reviewer} from '../coach-review.js?v=40';
+import {replayTour} from '../tour.js?v=40';
+import {selfDeclared} from '../self-declaration.js?v=40';
+import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=40';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=40';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=39';
+from '../brand.js?v=40';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=39';
+from '../capability-check.js?v=40';
 import {
   skills
 }
-from '../data/skills.js?v=39';
+from '../data/skills.js?v=40';
 import {
   exercises
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=39';
+from '../store.js?v=40';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   go, render
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=39';
+from '../admin-inbox.js?v=40';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=39';
+from '../screens/capability.js?v=40';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=39';
+from '../screens/onboarding.js?v=40';
 import {
   captureDraft
 }
-from '../screens/player.js?v=39';
+from '../screens/player.js?v=40';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
-  save, state
+  save, settingsWin, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -329,6 +329,7 @@ function settings() {
     const l = u.locations.find(l => l.id === b.dataset.useLocation);
     u.activeLocation = l.id;
     u.equipment = [... l.equipment];
+    settingsWin(u);
     save();
     settings();
     toast(t('הציוד עודכן לתוכניות חדשות.', 'Equipment updated for new plans.'))
@@ -385,7 +386,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=39');
+      } = await import('../media-store.js?v=40');
       await Promise.all(images.map(deleteImage))
     } catch {
     }
@@ -463,6 +464,7 @@ function locationEditor(id) {
         id: crypto.randomUUID(), name, equipment: eq
       })
     }
+    settingsWin(u);
     save();
     $('#modal').close();
     settings()

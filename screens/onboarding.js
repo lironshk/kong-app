@@ -1,57 +1,57 @@
-import {selfDeclared} from '../self-declaration.js?v=39';
-import {openSelfDeclaration} from '../self-declaration-view.js?v=39';
+import {selfDeclared} from '../self-declaration.js?v=40';
+import {openSelfDeclaration} from '../self-declaration-view.js?v=40';
 import {
   LOGO_SVG
 }
-from '../brand.js?v=39';
+from '../brand.js?v=40';
 import {
   skills
 }
-from '../data/skills.js?v=39';
+from '../data/skills.js?v=40';
 import {
   exercises, plan
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   movementThumb
 }
-from '../exercise-visuals.js?v=39';
+from '../exercise-visuals.js?v=40';
 import {
   dayKey as homeDate
 }
-from '../home-signals.js?v=39';
+from '../home-signals.js?v=40';
 import {
   SESSION_DURATIONS
 }
-from '../session-settings.js?v=39';
+from '../session-settings.js?v=40';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=39';
+from '../skill-progress.js?v=40';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   go, render
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   skillPicker
 }
-from '../screens/skills.js?v=39';
+from '../screens/skills.js?v=40';
 import {
   $, $$, days, equipmentNames, goalLabel, he, on, shortDays, t, tx, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
-  save, state
+  save, settingsWin, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function startOnboarding(edit = false) {
   state.journeyProfile = false;
   state.editing = edit;
@@ -428,6 +428,7 @@ function completeOnboard() {
     if (reassessed) u.assessmentAt = new Date().toISOString();
     const activeSpace = u.locations?.find(l => l.id === u.activeLocation);
     if (activeSpace) activeSpace.equipment = [... u.equipment];
+    settingsWin(u);
     u.planRevision =(u.planRevision || 0) + 1
   } else {
     const u = {

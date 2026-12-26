@@ -1,8 +1,8 @@
-import {exercises} from './data/exercises.js?v=39';
-import {familyOf} from './data/exercise-families.js?v=39';
-import {recommendTier, variationReady} from './variation-choice.js?v=39';
-import {conditionsKnown, evidenceKey} from './training-evidence.js?v=39';
-import {escapeHTML as esc} from './ui.js?v=39';
+import {exercises} from './data/exercises.js?v=40';
+import {familyOf} from './data/exercise-families.js?v=40';
+import {recommendTier, variationReady} from './variation-choice.js?v=40';
+import {conditionsKnown, evidenceKey} from './training-evidence.js?v=40';
+import {escapeHTML as esc} from './ui.js?v=40';
 
 const tiers = ['easy', 'regular', 'hard'];
 const byId = id => exercises.find(e => e.id === id);

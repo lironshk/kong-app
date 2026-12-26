@@ -1,24 +1,24 @@
-import {trainingStyle, trainingDays} from './session-structure.js?v=39';
+import {trainingStyle, trainingDays} from './session-structure.js?v=40';
 import {
   conditionsKnown, equipmentSchema
 }
-from './training-evidence.js?v=39';
+from './training-evidence.js?v=40';
 import {
   skills
 }
-from './data/skills.js?v=39';
+from './data/skills.js?v=40';
 import {
   skillSelections
 }
-from './skill-progress.js?v=39';
+from './skill-progress.js?v=40';
 import {
   validateHome
 }
-from './home-storage.js?v=39';
+from './home-storage.js?v=40';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=39';
+from './session-settings.js?v=40';
 const KEY = 'form-coach-v1';
 const RECOVERY_KEY = 'form-coach-recovery-v1';
 const MAX_LENGTH = 8_000_000;
@@ -109,6 +109,14 @@ function checkLog(log) {
   if (log.pain !== undefined && typeof log.pain !== 'boolean') fail();
   checkSets(log.sets);
 }
+export function loadableLog(log) {
+  try {
+    checkLog(copyJSON(JSON.parse(JSON.stringify(log))));
+    return true
+  } catch {
+    return false
+  }
+}
 // Daily entries are optional and keyed by the profile's local calendar date.
 export function validateCheckIn(input) {
   const value = copyJSON(input);
@@ -198,6 +206,8 @@ function profile(input, {
   u.sessionExtras = {warmup: true, cooldown: true, ...u.sessionExtras};
   u.minutes = sessionMinutes(u.minutes);
   if (u.dayMinutes) for (const d of Object.keys(u.dayMinutes)) u.dayMinutes[d] = sessionMinutes(u.dayMinutes[d]);
+  // Equipment belongs to a place or to one workout. A copy kept here used to override every later change to the place.
+  delete u.coachPreferences?.equipment;
   if (u.coachPreferences?.minutes != null) u.coachPreferences.minutes = sessionMinutes(u.coachPreferences.minutes);
   u.logs.forEach(checkLog);
   if (u.capabilityCheck !== undefined) {

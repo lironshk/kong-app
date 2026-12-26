@@ -1,6 +1,6 @@
 // A finished workout is kept forever, so its log holds what planning, progress and export read, not a copy of the library.
-import {exercises} from './data/exercises.js?v=39';
-import {unresolvedDoses} from './training-evidence.js?v=39';
+import {exercises} from './data/exercises.js?v=40';
+import {unresolvedDoses} from './training-evidence.js?v=40';
 
 const library = new Map(exercises.map(e => [e.id, e]));
 const BLOCK = ['id', 'he', 'en', 'phase', 'section', 'seconds', 'unit', 'target', 'attemptTarget', 'assessment', 'provisional', 'calibration',
@@ -30,4 +30,27 @@ export function archivePlan(plan, sets = []) {
   if (next.remainingDoses?.length) next.remainingDoses = next.remainingDoses.map(b => b?.id ? pick(b, BLOCK) : b);
   next.blocks = plan.blocks.map(b => open.has(b) ? compactDose(b) : pick(b, ['work', 'skill'].includes(b.phase) ? BLOCK : PAUSE));
   return next;
+}
+
+/** Empty answers are the same as missing ones to every reader; a null target is not, it marks a trial without a goal. */
+export const compactSet = s => Object.fromEntries(Object.entries(s).filter(([k, v]) => k === 'target' || v != null && v !== false && v !== ''));
+const OLD_BLOCK = ['id', 'phase', 'seconds', 'assessment', 'target', 'unit', 'round', 'perSide', 'countsAsStrength',
+  'substitutionIntent', 'movementPattern', 'submaximal'];
+const OLD_PLAN = ['remainingDoses', 'unpackedDoses', 'weeklyWork', 'exposureTotals', 'strengthPatterns', 'volume', 'circuits', 'sessionExtras'];
+/** Twelve weeks on, a log keeps every performed set and what was planned for it. Planning notes of that day go,
+ *  so years of training fit in the browser. A result that could not be loaded again is never used. */
+export function ageLogs(logs, now = Date.now(), loadable = () => true) {
+  return logs.map(l => {
+    if (l.aged || !l.plan?.blocks || l.plan.capability || !(now - Date.parse(l.completed_at) > 84 * 864e5)) return l;
+    const {planningOptions, unresolvedDoses: open, skipped, draft, timer, ...log} = l;
+    const plan = Object.fromEntries(Object.entries(l.plan).filter(([k]) => !OLD_PLAN.includes(k)));
+    const approved = plan.adaptation?.approvedProgressions;
+    delete plan.adaptation;
+    if (approved?.length) plan.adaptation = {approvedProgressions: approved};
+    plan.closed = !unresolvedDoses(l.plan, l.sets).length;
+    plan.blocks = l.plan.blocks.filter(b => ['work', 'skill'].includes(b.phase)).map(b => pick(b, OLD_BLOCK));
+    const sets = (l.sets || []).map(({reserve_estimate_source, prescribed_reserve, ...s}) => compactSet(s));
+    const aged = {...log, aged: true, plan, sets};
+    return loadable(aged) ? aged : l;
+  });
 }

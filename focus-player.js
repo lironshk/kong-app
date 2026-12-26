@@ -1,24 +1,24 @@
-import {instructionRouteHTML} from './movement-instructions.js?v=39';
-import {sessionHeaderHTML} from './session-structure.js?v=39';
-import {extraTimeText} from './session-extras.js?v=39';
-import { variationSelectorHTML } from './variation-choice.js?v=39';
-import { effortText, painRule, doseText } from './training-safety.js?v=39';
+import {instructionRouteHTML} from './movement-instructions.js?v=40';
+import {sessionHeaderHTML} from './session-structure.js?v=40';
+import {extraTimeText} from './session-extras.js?v=40';
+import { variationSelectorHTML } from './variation-choice.js?v=40';
+import { effortText, painRule, doseText } from './training-safety.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=39';
+from './data/movement-atlas.js?v=40';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=39';
+from './ui.js?v=40';
 import {
   infographicSVG, siblingOptionsHTML
 }
-from './exercise-visuals.js?v=39';
+from './exercise-visuals.js?v=40';
 // Short doses are the screen's numeral; sentence-length doses read as instructions, not a poster.
 const targetHTML = text => `<div class="focus-target${String(text).length > 16 ? ' is-long' : ''}">${esc(text)}</div>`;
 const work = b => ['work', 'skill'].includes(b?.phase);

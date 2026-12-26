@@ -1,111 +1,111 @@
-import {styleCardHTML} from '../session-styles.js?v=39';
-import {extraTimeText} from '../session-extras.js?v=39';
-import {clampDifficulty} from '../self-declaration.js?v=39';
-import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=39';
+import {styleCardHTML} from '../session-styles.js?v=40';
+import {extraTimeText} from '../session-extras.js?v=40';
+import {clampDifficulty} from '../self-declaration.js?v=40';
+import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=40';
 import {
   localDateKey
 }
-from '../calendar.js?v=39';
+from '../calendar.js?v=40';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=39';
+from '../capability-check.js?v=40';
 import {
   openCoachPreview
 }
-from '../coach-flow.js?v=39';
+from '../coach-flow.js?v=40';
 import {
   todayWorkout
 }
-from '../coach-insights.js?v=39';
+from '../coach-insights.js?v=40';
 import {
   renderDailyHome
 }
-from '../daily-home.js?v=39';
+from '../daily-home.js?v=40';
 import {
   checkInReadiness, dailyDate
 }
-from '../daily-insights.js?v=39';
+from '../daily-insights.js?v=40';
 import {
   workouts
 }
-from '../data/workouts.js?v=39';
+from '../data/workouts.js?v=40';
 import {
   exercises, plan
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=39';
+from '../exercise-visuals.js?v=40';
 import {
   bindHome
 }
-from '../home-controller.js?v=39';
+from '../home-controller.js?v=40';
 import {
   bindMedia
 }
-from '../media.js?v=39';
+from '../media.js?v=40';
 import {
   renderPhaseBar
 }
-from '../phase-bar.js?v=39';
+from '../phase-bar.js?v=40';
 import {
   currentSessionOptions, refreshSavedSession, sessionInputs as baseSessionInputs
 }
-from '../session-refresh.js?v=39';
+from '../session-refresh.js?v=40';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from '../session-settings.js?v=39';
+from '../session-settings.js?v=40';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=39';
+from '../skill-progress.js?v=40';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=39';
+from '../workout-engine.js?v=40';
 import {
   go, render
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   capabilityIntro, painReview
 }
-from '../screens/capability.js?v=39';
+from '../screens/capability.js?v=40';
 import {
   openLesson
 }
-from '../screens/home.js?v=39';
+from '../screens/home.js?v=40';
 import {
   renderLibraryResults
 }
-from '../screens/library.js?v=39';
+from '../screens/library.js?v=40';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=39';
+from '../screens/onboarding.js?v=40';
 import {
   bindNextSkill
 }
-from '../screens/skills.js?v=39';
+from '../screens/skills.js?v=40';
 import {
   $, $$, dayIndex, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   save, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function planUpdateNotice() {
   return('<aside id="saved-plan-notice" class="plan-update-notice" role="status"><p>התוכנית עודכנה — ' +
   'להחיל על האימון הבא</p><button type="button" class="secondary" id="apply-plan-now">להחיל עכשיו' + '</button></aside>');
@@ -160,7 +160,7 @@ function savedPlanState(u, options, applyNow = false) {
   if (result.changed) {
     const priorPreferences = u.coachPreferences;
     u.coachPreferences = {
-      ... priorPreferences, ... effective
+      ... priorPreferences, ... effective, equipment: undefined
     };
     if (!save()) {
       u.session = previous;
@@ -353,7 +353,7 @@ function coachPreviewOptions(u, seed = {
     lang: 'he', previewOnly: seed.previewOnly === true, seed,
     onPainReview: painReview, onPreferences: preferences => {
       u.coachPreferences = {
-        ... preferences, difficulty: clampDifficulty(Number(preferences.difficulty ?? 0))
+        ... preferences, equipment: undefined, difficulty: clampDifficulty(Number(preferences.difficulty ?? 0))
       };
       Object.assign(state.coachDraft || {
       }, preferences);
@@ -368,7 +368,7 @@ function coachPreviewOptions(u, seed = {
       const previous = structuredClone(u.coachPreferences || {
       }), previousSession = u.session;
       u.coachPreferences = {
-        ... options, equipment: [... equipment]
+        ... options, equipment: undefined
       };
       u.session = {
         id: crypto.randomUUID(), plan: structuredClone(pp), index: 0, sets: [], skipped: [], extrasSkipped: {...pp.extrasSkipped}, timer: {
@@ -376,7 +376,7 @@ function coachPreviewOptions(u, seed = {
         }, started_at: new Date().toISOString(), scheduled_date: localDateKey(), planned_date: plannedDate || localDateKey(),
         location_id: options.locationId, equipment: [... equipment], readiness: options.readiness, draft: {
         }, notifications: false, planningOptions: {
-          ... options, difficulty: clampDifficulty(Number(options.difficulty ?? 0))
+          ... options, equipment: [... equipment], difficulty: clampDifficulty(Number(options.difficulty ?? 0))
         }, inputFingerprint: sessionInputs(u, {
           ... options, equipment
         })

@@ -1,35 +1,35 @@
 import {
   skills
 }
-from './data/skills.js?v=39';
+from './data/skills.js?v=40';
 import {
   skillSelections, skillState
 }
-from './skill-progress.js?v=39';
+from './skill-progress.js?v=40';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=39';
+from './ui.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=39';
+from './data/movement-atlas.js?v=40';
 import {
   homeSignals, tissueLabels, patternLabels, dayKey, proteinReferences
 }
-from './home-signals.js?v=39';
+from './home-signals.js?v=40';
 import {
   forecastWindows
 }
-from './home-weather.js?v=39';
+from './home-weather.js?v=40';
 import {
   selectLesson, lessonContexts
 }
-from './home-content.js?v=39';
+from './home-content.js?v=40';
 // Translate existing catalogue movement taxonomy without guessing muscle contributions.
 const patternMap = {
   support: 'vertical_push', straight_arm_pull: 'horizontal_pull', knee_flexion: 'hip', hip_abduction: 'hip',
@@ -261,8 +261,7 @@ export function renderHome( {
       `<p>` +
       `${label}` +
       `: ` +
-      `${s.patterns.sets[key]}` +
-      ` סטים` +
+      `${s.patterns.sets[key] === 1 ? 'סט אחד' : s.patterns.sets[key] + ' סטים'}` +
       `${s.patterns.unknown[key] ? (
         ` · ` +
         `${s.patterns.unknown[key]}` +

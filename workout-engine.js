@@ -1,18 +1,18 @@
-import {mainSeconds} from './session-extras.js?v=39';
-import {finishExecution} from './session-execution.js?v=39';
-import { volumeBudget } from './training-volume.js?v=39';
-import { chooseVariation, variationBlock } from './variation-choice.js?v=39';
-import { exercises } from './data/exercises.js?v=39';
-import { workSeconds, emomPrescription } from './training-evidence.js?v=39';
-import { buildCoachSections } from './coach-workout-builder.js?v=39';
+import {mainSeconds} from './session-extras.js?v=40';
+import {finishExecution} from './session-execution.js?v=40';
+import { volumeBudget } from './training-volume.js?v=40';
+import { chooseVariation, variationBlock } from './variation-choice.js?v=40';
+import { exercises } from './data/exercises.js?v=40';
+import { workSeconds, emomPrescription } from './training-evidence.js?v=40';
+import { buildCoachSections } from './coach-workout-builder.js?v=40';
 import {
   plan, adaptTarget
 }
-from './engine.js?v=39';
+from './engine.js?v=40';
 import {
   workouts
 }
-from './data/workouts.js?v=39';
+from './data/workouts.js?v=40';
 const phase =(id, he, en, phase, seconds, cue) =>( {
   id, he, en, phase, seconds, target: null, cue
 });

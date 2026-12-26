@@ -3,7 +3,7 @@
 import {
   SESSION_DURATIONS
 }
-from './session-settings.js?v=39';
+from './session-settings.js?v=40';
 export function parseSessionIntent(input, lang = 'he') {
   const text = String(input ?? '').slice(0, 500).trim().toLowerCase();
   const result = {

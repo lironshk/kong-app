@@ -1,4 +1,4 @@
-import {workClockSeconds} from './training-safety.js?v=39';
+import {workClockSeconds} from './training-safety.js?v=40';
 /** Segments that start by themselves: guided intervals, and the working part of an EMOM minute. */
 export const autoStarts = b => !!(b?.guided || b?.emomMinute);
 /** What is left of the current minute once an EMOM set is done; a long pause falls back to the planned rest. */

@@ -1,16 +1,16 @@
-import {executionBlock} from './session-execution.js?v=39';
-import { exercises } from './data/exercises.js?v=39';
-import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=39';
-import { adaptTarget } from './engine.js?v=39';
-import { unresolvedPain, returnDecision } from './training-safety.js?v=39';
+import {executionBlock} from './session-execution.js?v=40';
+import { exercises } from './data/exercises.js?v=40';
+import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=40';
+import { adaptTarget } from './engine.js?v=40';
+import { unresolvedPain, returnDecision } from './training-safety.js?v=40';
 import {
   hasEquipment, reviewedClearance, recoveryState, isBlocked, lighterActive,
   variationEvidence, variationPrescription, prescriptionBand, conditionsKnown, evidenceKey, emomPrescription
-} from './training-evidence.js?v=39';
-import { escapeHTML as esc } from './ui.js?v=39';
+} from './training-evidence.js?v=40';
+import { escapeHTML as esc } from './ui.js?v=40';
 const tiers = ['easy', 'regular', 'hard'];
 const labels = {easy: 'קלה', regular: 'רגילה', hard: 'קשה'};
-const byId = id => exercises.find(e => e.id === id);
+const library = new Map(exercises.map(e => [e.id, e])), byId = id => library.get(id);
 const clearanceReason = 'נדרשת הצהרה עצמית על ניסיון כדי לפתוח את התרגילים המתקדמים באימון.';
 const datedLogs = (logs, now) => logs.filter(l => Date.parse(l.completed_at) <= +now).slice()
   .sort((a, b) => Date.parse(a.completed_at) - Date.parse(b.completed_at));

@@ -2,16 +2,16 @@
 // Spec: per-slot tiers from reported maxes, variation ladders of catalogue ids, ~2 RIR dosing,
 // antagonist supersets, a straight-arm skill block first, and a difficulty control -2..+2.
 // Safety still applies: pain gate, tired readiness, fatigue and return after a break lower difficulty.
-import { exercises } from './data/exercises.js?v=39';
-import { skills } from './data/skills.js?v=39';
-import { skillState } from './skill-progress.js?v=39';
-import { hasEquipment, recoveryState, isBlocked, workSeconds } from './training-evidence.js?v=39';
-import { volumeBudget, fatigueDecision } from './training-volume.js?v=39';
-import { returnDecision } from './training-safety.js?v=39';
-import { plan as safetyPlan } from './engine.js?v=39';
-import { finishExecution } from './session-execution.js?v=39';
-import { VETERAN_DAYS, finisherBlocks, pickedStyle } from './session-styles.js?v=39';
-import { applySelfDeclaration, selfConditions, clampDifficulty, difficultyLabel } from './self-declaration.js?v=39';
+import { exercises } from './data/exercises.js?v=40';
+import { skills } from './data/skills.js?v=40';
+import { skillState } from './skill-progress.js?v=40';
+import { hasEquipment, recoveryState, isBlocked, workSeconds } from './training-evidence.js?v=40';
+import { volumeBudget, fatigueDecision } from './training-volume.js?v=40';
+import { returnDecision } from './training-safety.js?v=40';
+import { plan as safetyPlan } from './engine.js?v=40';
+import { finishExecution } from './session-execution.js?v=40';
+import { VETERAN_DAYS, finisherBlocks, pickedStyle } from './session-styles.js?v=40';
+import { applySelfDeclaration, selfConditions, clampDifficulty, difficultyLabel } from './self-declaration.js?v=40';
 
 export const VETERAN_PLANNER = 'veteran-1';
 const byId = id => exercises.find(e => e.id === id);
@@ -98,6 +98,25 @@ function doseFor(p, ladder, index, e, start, volumeDay = false) {
   let perSide = est != null ? Math.min(top, Math.round(est * 0.75), Math.floor(est) - 1) : Math.max(3, Math.min(10, 6 - above + (volumeDay ? 2 : 0)));
   if (e.novelEccentric) perSide = Math.min(5, perSide);
   return {target: Math.max(3, perSide) * (e.perSide ? 2 : 1), tooHard: est != null && perSide < 3};
+}
+
+/** What the log says about one veteran dose: the level already earned, and a raise to offer. The athlete decides. */
+export function veteranProgress(logs, e, base, {volumeDay = false, cap}) {
+  const step = e.unit === 'seconds' ? 5 : e.perSide ? 2 : 1;
+  const rows = logs.filter(l => l.plan?.veteran && (l.plan.veteranDay === 'volume') === volumeDay && !(l.plan.difficulty?.applied < 0))
+    .map(l => ({l, sets: (l.sets || []).filter(s => s.performed_exercise_id === e.id && s.phase === 'work' && !s.submaximal)}))
+    .filter(r => r.sets.length);
+  const met = r => !r.l.pain && r.l.effort !== 'hard' && r.sets.every(s => s.quality === 'good' && !s.pain && s.actual >= s.target);
+  const last = rows.at(-1);
+  let target = base;
+  if (last) {
+    const done = Math.max(...last.sets.map(s => s.target));
+    target = Math.min(cap, Math.max(base, met(last) ? done : done - step));
+  }
+  const spare = s => (e.unit === 'seconds' ? s.technical_reserve_seconds : s.rir) >= 3;
+  const recent = rows.slice(-3), ready = recent.length === 3 && recent.every(r => met(r) && r.sets.every(s => s.target === target && spare(s)));
+  return {target, atCeiling: ready && target + step > cap,
+    proposal: ready && target + step <= cap ? {key: 'veteran', from: target, target: target + step} : null};
 }
 
 function pickRung(p, key, tier, shift, available, declared, volumeDay) {
@@ -202,6 +221,7 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
     return slot && {...slot, tier, compound: COMPOUND.has(key)};
   }).filter(Boolean)).filter(pair => pair.length);
 
+  const ceilings = [];
   // Sets per slot; difficulty and the skill's family interaction adjust them.
   for (const pair of pairs) for (const s of pair) {
     let sets = s.compound ? (s.tier >= 4 ? 5 : 4) : 3;
@@ -214,6 +234,14 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
     const step = s.e.perSide ? 2 : 1, advanced = s.e.advancedOnly || s.e.novelEccentric;
     s.target = Math.max(step, Math.round(s.dose.target * repScale / step) * step);
     if (s.e.unit !== 'seconds') s.target = Math.min(s.target, (volumeDay && !advanced ? 12 : 8) * step);
+    if (level >= 0) {
+      const cap = p.exerciseClearances?.[s.e.id]?.target ?? (s.e.unit === 'seconds' ? 60 : (volumeDay ? 15 : 12) * step);
+      const progress = veteranProgress(logs, s.e, s.target, {volumeDay, cap: Math.max(cap, s.target)});
+      const approved = p.variationApprovals?.[s.e.id];
+      s.target = progress.proposal && approved?.key === 'veteran' && approved.target === progress.proposal.target ? approved.target : progress.target;
+      s.proposal = progress.proposal;
+      if (progress.atCeiling && s.compound) ceilings.push(s.e.he);
+    }
     const baseRest = s.compound ? 150 : 75;
     s.rest = Math.max(advanced ? 180 : 45, baseRest + restShift);
     s.pairRest = s.compound ? Math.max(60, 75 + restShift) : Math.max(30, 30 + restShift);
@@ -350,7 +378,7 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
       const dose = hold ? `החזקה של ${s.target} שניות, לסיים עם שליטה מלאה` :
         `${s.target}${s.e.perSide ? ' (סה״כ לשני הצדדים)' : ''} חזרות, להשאיר ${rir} חזרות ביד`;
       add(block(s.e, {phase: 'work', section: 'strength', target: s.target, round: r, set: r, restSeconds: Math.max(s.rest, reviewedRest),
-        essential: s.compound, accessory: !s.compound, pairId: label, pairLabel: label + (si + 1),
+        essential: s.compound, accessory: !s.compound, ...(s.proposal ? {progressionProposal: s.proposal} : {}), pairId: label, pairLabel: label + (si + 1),
         cue: `${label}${si + 1} · ${s.ladder.he}. ${dose}.`}));
       volume.count(s.e);
       const last = r === rounds && si === pair.length - 1;
@@ -372,6 +400,7 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
     `${notes.join(' ')} לעצור בכאב או בירידת שליטה; אפשר להוריד רמה בכל רגע.`;
   return finishExecution({
     ...gate, planner: VETERAN_PLANNER, veteran: true, veteranDay: day, focus: fk, requestedFocus: focus, queueItem: null, essentialIds, accessoryIds,
+    ...(ceilings.length && level < 2 ? {ceilingHe: `${ceilings.join(', ')}: שלושה אימונים בראש הטווח. "קשה יותר" ברמת הקושי מעלה גרסה.`} : {}),
     skillTracks, easyPractice: false, deload: false, sessionVolumeReduction: false, remainingDoses: [], unpackedDoses: [],
     tiers, difficulty: {requested: clampDifficulty(difficulty), applied: level, notes},
     volume: {range: volume.range, previous: volume.previous, planned: volume.planned}, blocks, requested_minutes: minutes,

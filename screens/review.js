@@ -1,16 +1,16 @@
-import {exercises} from '../data/exercises.js?v=39';
-import {movementAtlas} from '../data/movement-atlas.js?v=39';
-import {xrayPlates} from '../data/xray.js?v=39';
-import {prescription, muscleIndexHTML} from '../library-view.js?v=39';
+import {exercises} from '../data/exercises.js?v=40';
+import {movementAtlas} from '../data/movement-atlas.js?v=40';
+import {xrayPlates} from '../data/xray.js?v=40';
+import {prescription, muscleIndexHTML} from '../library-view.js?v=40';
 import {
   PRIORITY, SAFETY_RULES, STATUSES, clearDecision, decide, decisions, reviewExport, reviewText, reviewer, saveReviewer
-} from '../coach-review.js?v=39';
-import {exportFile} from '../store.js?v=39';
-import {escapeHTML as esc} from '../ui.js?v=39';
-import {go} from '../router.js?v=39';
-import {$, $$, on} from '../shared.js?v=39';
-import {modal, shell, toast} from '../shell.js?v=39';
-import {state} from '../state.js?v=39';
+} from '../coach-review.js?v=40';
+import {exportFile} from '../store.js?v=40';
+import {escapeHTML as esc} from '../ui.js?v=40';
+import {go} from '../router.js?v=40';
+import {$, $$, on} from '../shared.js?v=40';
+import {modal, shell, toast} from '../shell.js?v=40';
+import {state} from '../state.js?v=40';
 
 const GROUPS = {push: 'דחיקה', pull: 'משיכה', legs: 'רגליים', core: 'ליבה', skill: 'סקיל', mobility: 'תנועתיות'};
 const FILTERS = [['todo', 'לבדיקה'], ['approved', 'מאושרים'], ['changes', 'עם תיקונים'], ['rejected', 'לא מאושרים'], ['all', 'הכול']];

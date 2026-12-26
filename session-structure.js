@@ -1,6 +1,6 @@
-import {exercises} from './data/exercises.js?v=39';
-import {escapeHTML as esc} from './ui.js?v=39';
-import {reserveMinimum} from './training-evidence.js?v=39';
+import {exercises} from './data/exercises.js?v=40';
+import {escapeHTML as esc} from './ui.js?v=40';
+import {reserveMinimum} from './training-evidence.js?v=40';
 export const trainingDays = p => Math.max(1, Math.min(7, new Set(p.days || []).size || Number(p.daysPerWeek) || 3));
 export function trainingStyles(p = {}) {
   const days = trainingDays(p), dedicated = p.dedicatedLegDay === true;
@@ -12,7 +12,9 @@ export function trainingStyles(p = {}) {
       consequence: 'דחיקה, משיכה וכל הגוף; רגליים משולבות לאורך השבוע.', recommended: false}] : [])
   ];
 }
-export const trainingStyle = p => trainingStyles(p).some(s => s.id === p.trainingStyle) ? p.trainingStyle : 'full';
+// Until a trainee chooses, the recommended split applies: from four days a week, full body daily leaves the next day empty.
+export const trainingStyle = p => trainingStyles(p).some(s => s.id === p.trainingStyle) ? p.trainingStyle :
+  p.trainingStyle === undefined ? trainingStyles(p).find(s => s.recommended).id : 'full';
 export function trainingQueue(p = {}) {
   const days = trainingDays(p), style = trainingStyle(p), dedicated = p.dedicatedLegDay === true && days >= 3;
   // These are focus cycles. Actual recovery gates still apply when a requested leg day extends the cycle.

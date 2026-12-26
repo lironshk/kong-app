@@ -1,35 +1,35 @@
 import {
   renderProgressEvidence
 }
-from '../coach-progress.js?v=39';
+from '../coach-progress.js?v=40';
 import {
   exercises, nextAction, plan, recommendation
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   renderStartingPoint
 }
-from '../starting-point.js?v=39';
+from '../starting-point.js?v=40';
 import {
   dateKey, escapeHTML as esc, icon
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   bindCommon
 }
-from '../screens/coach.js?v=39';
+from '../screens/coach.js?v=40';
 import {
   exportProfile
 }
-from '../screens/profile.js?v=39';
+from '../screens/profile.js?v=40';
 import {
   $, change, he, nameOf, on, pageHead, t, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   shell
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 function history() {
   const u = user(), logs = [... u.logs].filter(l => Date.parse(l.completed_at) <= Date.now()).reverse(),
   allSets = logs.flatMap(l => l.sets || []).filter(s => s.actual > 0), totalMovements = new Set(allSets.map(s => s.performed_exercise_id)).size;
@@ -233,8 +233,8 @@ function logCard(l) {
         `${s.planned_exercise_id !== s.performed_exercise_id ? ' · ' + t('חלופה לתרגיל המתוכנן', 'Alternative to planned movement'): ''}`
       ) + `</small></div><span>` + (
         `${s.actual}`
-      ) + ` / ` + (
-        `${s.target}`
+      ) + (
+        `${s.target > 0 ? ' / ' + s.target : ''}`
       ) + ` ` + (
         `${s.unit === 'seconds' ? t('שניות', 'sec'): t('חזרות', 'reps')}`
       ) + (

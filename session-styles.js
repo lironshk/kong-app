@@ -1,13 +1,13 @@
 // Training styles: the same authorized doses, arranged the way a coach would vary a week.
 // Main lifts stay comparable; order, density, tempo and the finish change from session to session.
 // Every candidate is rebuilt, re-validated and dose-checked. A style that does not fit is never offered.
-import {exercises} from './data/exercises.js?v=39';
-import {applyExtras, mainSeconds} from './session-extras.js?v=39';
-import {buildRounds, circuitCompatible, sessionHeader} from './session-structure.js?v=39';
-import {doseAuthorized, emomPrescription, hasEquipment, lighterActive, workSeconds} from './training-evidence.js?v=39';
-import {returnDecision} from './training-safety.js?v=39';
-import {volumeBudget, volumeFamily} from './training-volume.js?v=39';
-import {escapeHTML as esc} from './ui.js?v=39';
+import {exercises} from './data/exercises.js?v=40';
+import {applyExtras, mainSeconds} from './session-extras.js?v=40';
+import {buildRounds, circuitCompatible, sessionHeader} from './session-structure.js?v=40';
+import {doseAuthorized, emomPrescription, hasEquipment, lighterActive, workSeconds} from './training-evidence.js?v=40';
+import {returnDecision} from './training-safety.js?v=40';
+import {volumeBudget, volumeFamily} from './training-volume.js?v=40';
+import {escapeHTML as esc} from './ui.js?v=40';
 
 const by = id => exercises.find(e => e.id === id);
 const active = b => ['work', 'skill'].includes(b.phase);
@@ -191,7 +191,7 @@ const BUILD = {
     const segment = [], minutes = rounds * 3;
     for (let r = 0; r < rounds; r++) best.set.forEach((x, i) => {
       const minute = r * 3 + i + 1, light = x.dose.target < x.b.target;
-      segment.push({...x.dose, round: r + 1, set: r + 1, requiredRecoverySeconds: x.dose.restSeconds, submaximal: light,
+      segment.push({...x.dose, round: r + 1, set: r + 1, requiredRecoverySeconds: x.dose.restSeconds, submaximal: light || !!x.b.submaximal,
         calibration: !light && !!x.b.provisional && r === rounds - 1, styleCue: `דקה ${minute} מתוך ${minutes}`});
       if (minute < minutes) segment.push(rest(x.dose.id + '-rest', 'מה שנשאר מהדקה', x.dose.restSeconds,
         'הדקה הבאה מתחילה לבד. צריך יותר זמן? אפשר להוסיף מנוחה.', {guided: true}));
@@ -283,6 +283,7 @@ function whyText(plan, profile, logs, id) {
     if (b.target === best && best > 1) held ||= `${b.he}: נשארים על ${best} ${unit}, כמו באימון האחרון.`;
   }
   if (held) lines.push(held);
+  if (plan.ceilingHe) lines.push(plan.ceilingHe);
   return lines.join(' ');
 }
 
@@ -290,13 +291,17 @@ function whyText(plan, profile, logs, id) {
 export function styleSession(plan, profile, {logs = profile.logs || [], now = new Date(), readiness = 'normal', structure, styleChoice} = {}) {
   now = new Date(now);
   if (plan.blocked || !plan.blocks?.length || plan.templateId) return plan;
-  if (plan.planner && !plan.veteran && (plan.recovery || plan.focus === 'skill') && mainSeconds(plan.blocks) < 600) {
+  if (plan.planner && !plan.veteran && (plan.recovery || plan.focus === 'skill' || plan.remainingDoses?.length || plan.sessionVolumeReduction ||
+    returnDecision(profile, logs, now).returnAfterBreak) &&
+    mainSeconds(plan.blocks) < Math.max(600, (plan.requested_minutes ?? plan.minutes) * 36)) {
     const room = Math.min(900, (plan.requested_minutes ?? plan.minutes) * 60 - mainSeconds(plan.blocks)), flow = flowBlocks(profile, room);
     const cool = plan.blocks.findIndex(b => b.phase === 'cool'), blocks = plan.blocks.slice();
     blocks.splice(cool < 0 ? blocks.length : cool, 0, ...flow);
     const result = flow.length && finalize(plan, blocks, {profile, logs: dated(logs, now), now, limit: (plan.requested_minutes ?? plan.minutes) * 60});
     return result ? {...result, style: {id: 'flow', he: STYLES.flow.he, how: STYLES.flow.how, alternatives: [],
-      whyHe: 'הגוף עוד מתאושש מהאימונים האחרונים, והתנועה הקלה מכינה אותך לאימון הבא.'}} : plan;
+      whyHe: returnDecision(profile, logs, now).returnAfterBreak ? 'חוזרים אחרי הפסקה: מעט סטים, והשאר תנועה קלה שמחזירה את הגוף לקצב.' :
+        plan.remainingDoses?.length ? 'משלימים את מה שנשאר מהאימון הקודם, ומוסיפים תנועה קלה.' :
+        'הגוף עוד מתאושש מהאימונים האחרונים, והתנועה הקלה מכינה אותך לאימון הבא.'}} : plan;
   }
   if (plan.recovery || plan.easyPractice || plan.deload || plan.sessionVolumeReduction || plan.origin === 'coach' ||
     plan.focus === 'skill' || plan.remainingDoses?.length || readiness !== 'normal' || lighterActive(profile, now) ||

@@ -1,98 +1,99 @@
-import {archivePlan, compactDose} from '../log-archive.js?v=39';
-import {validateExecution, loadedStep} from '../execution-validation.js?v=39';
+import {archivePlan, compactDose, compactSet, ageLogs} from '../log-archive.js?v=40';
+import {loadableLog} from '../store.js?v=40';
+import {validateExecution, loadedStep} from '../execution-validation.js?v=40';
 import {effortRating, effortChoicesHTML, difficultyOption, previousPerformanceHTML, sessionDebrief, adjustRest}
-from '../player-coach.js?v=39';
-import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=39';
-import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=39';
-import {circuitCompatible, sessionHeader} from '../session-structure.js?v=39';
-import {executionBlock} from '../session-execution.js?v=39';
-import { variationBlock, chooseVariation } from '../variation-choice.js?v=39';
-import { familyOf } from '../data/exercise-families.js?v=39';
-import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=39';
+from '../player-coach.js?v=40';
+import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=40';
+import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=40';
+import {circuitCompatible, sessionHeader} from '../session-structure.js?v=40';
+import {executionBlock} from '../session-execution.js?v=40';
+import { variationBlock, chooseVariation } from '../variation-choice.js?v=40';
+import { familyOf } from '../data/exercise-families.js?v=40';
+import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=40';
 import {
   applyCapabilityResults, capabilityResultsHTML
 }
-from '../capability-check.js?v=39';
+from '../capability-check.js?v=40';
 import {
   dailyDate
 }
-from '../daily-insights.js?v=39';
+from '../daily-insights.js?v=40';
 import {
   exercises, plan, remaining
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   focusPlayerHTML
 }
-from '../focus-player.js?v=39';
+from '../focus-player.js?v=40';
 import {
   dayKey as homeDate, painStatus
 }
-from '../home-signals.js?v=39';
+from '../home-signals.js?v=40';
 import {
   forecastWindows
 }
-from '../home-weather.js?v=39';
+from '../home-weather.js?v=40';
 import {
   advanceIntervalClock, autoStarts, minuteRest
 }
-from '../interval-clock.js?v=39';
+from '../interval-clock.js?v=40';
 import {
   substitutionCandidates
 }
-from '../movement-options.js?v=39';
+from '../movement-options.js?v=40';
 import {
   skillSelections, skillState, stageProposal
 }
-from '../skill-progress.js?v=39';
+from '../skill-progress.js?v=40';
 import {
   load, setDailyCheckIn
 }
-from '../store.js?v=39';
+from '../store.js?v=40';
 import {
   conditionsKnown, doseAuthorized, hasEquipment, isBlocked, recoveryState, unresolvedDoses
 }
-from '../training-evidence.js?v=39';
+from '../training-evidence.js?v=40';
 import {
   escapeHTML as esc, formatTime, icon
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   go
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   reviewedExecution
 }
-from '../screens/capability.js?v=39';
+from '../screens/capability.js?v=40';
 import {
   bindCommon, blocked, savedPlanState
 }
-from '../screens/coach.js?v=39';
+from '../screens/coach.js?v=40';
 import {
   history
 }
-from '../screens/progress.js?v=39';
+from '../screens/progress.js?v=40';
 import {
   skillDetail
 }
-from '../screens/skills.js?v=39';
+from '../screens/skills.js?v=40';
 import {
   openReliefModal
 }
-from '../screens/relief.js?v=39';
+from '../screens/relief.js?v=40';
 import {
   $, $$, change, nameOf, on, t, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   save, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function captureDraft() {
   const u = user(), s = u?.session;
   if (state.page !== 'work' || !s) return;
@@ -789,13 +790,15 @@ function finish() {
     // The planning fingerprint belongs to a live session only; in a log it would nest every earlier log.
     delete log.inputFingerprint;
     log.plan = archivePlan(log.plan, log.sets);
+    log.sets = log.sets.map(compactSet);
     const alreadySaved = u.logs.some(l => l.id === s.id);
-    if (!alreadySaved) u.logs.push(log);
+    const priorLogs = u.logs;
+    u.logs = ageLogs(alreadySaved ? u.logs : [...u.logs, log], Date.now(), loadableLog);
     u.session = null;
     if (!save()) {
       s.sets = priorSets;
       u.session = s;
-      if (!alreadySaved) u.logs = u.logs.filter(l => l.id !== s.id);
+      u.logs = priorLogs;
       return
     }
     state.finishMode = false;
@@ -821,7 +824,7 @@ function parseTempo(value) {
 }
 function resumeEligible(u, s) {
   if (reportedPain({pain: s.painReported, sets: s.sets}) || unresolvedPain(u)) return false;
-  if (painStatus(u) || u.checkIns?.[homeDate()]?.pain || plan(u, s.plan.minutes || u.minutes, 'normal',
+  if (painStatus(u) || u.checkIns?.[homeDate()]?.pain || plan(u, u.minutes, 'normal',
   {
     now: new Date(), history: u.logs || []
   }).blocked) return false;

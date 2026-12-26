@@ -1,48 +1,48 @@
-import {isTourActive} from './tour.js?v=39';
+import {isTourActive} from './tour.js?v=40';
 import {
   captureView
 }
-from './view-state.js?v=39';
+from './view-state.js?v=40';
 import {
   BRAND_NAME, WORDMARK_SVG
 }
-from './brand.js?v=39';
+from './brand.js?v=40';
 import {
   createWakeLock
 }
-from './focus-player.js?v=39';
+from './focus-player.js?v=40';
 import {
   exportRecovery
 }
-from './store.js?v=39';
+from './store.js?v=40';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=39';
+from './ui.js?v=40';
 import {
   go, render
 }
-from './router.js?v=39';
+from './router.js?v=40';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=39';
+from './screens/onboarding.js?v=40';
 import {
   captureDraft
 }
-from './screens/player.js?v=39';
+from './screens/player.js?v=40';
 import {
   privacy, profileMenu, showInstall
 }
-from './screens/profile.js?v=39';
+from './screens/profile.js?v=40';
 import {
   $, $$, he, on, t, user
 }
-from './shared.js?v=39';
+from './shared.js?v=40';
 import {
   save, state
 }
-from './state.js?v=39';
+from './state.js?v=40';
 const sessionWakeLock = createWakeLock();
 const navItems = [ ['home', 'home', 'בית', 'Home'], ['coach', 'clock', 'מאמן', 'Coach'], ['library',
 'library', 'ספרייה', 'Library'], ['progress', 'chart', 'התקדמות', 'Progress']];

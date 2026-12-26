@@ -1,21 +1,21 @@
-import {isTourActive} from './tour.js?v=39';
-import {trainingStyle, trainingDays} from './session-structure.js?v=39';
+import {isTourActive} from './tour.js?v=40';
+import {trainingStyle, trainingDays} from './session-structure.js?v=40';
 import {
   emptyFilters
 }
-from './library-view.js?v=39';
+from './library-view.js?v=40';
 import {
   load, persist
 }
-from './store.js?v=39';
+from './store.js?v=40';
 import {
   t
 }
-from './shared.js?v=39';
+from './shared.js?v=40';
 import {
   toast
 }
-from './shell.js?v=39';
+from './shell.js?v=40';
 const state = {
   db: null, page: 'home', selectedDay: null, weekOffset: 0, libraryTab: 'exercises', libraryQuery: '',
   archive: null, onboard: null, onboardStep: 0,
@@ -27,6 +27,11 @@ const state = {
 function initializeState() {
   state.db = load();
   return state;
+}
+/** What was just changed in settings beats what the last workout happened to use. */
+function settingsWin(profile) {
+  for (const key of ['minutes', 'locationId', 'equipment']) delete profile.coachPreferences?.[key];
+  state.coachDraft = null;
 }
 function save() {
   if (isTourActive()) return true;
@@ -44,5 +49,5 @@ function save() {
   return true
 }
 export {
-  state, initializeState, save
+  state, initializeState, save, settingsWin
 };

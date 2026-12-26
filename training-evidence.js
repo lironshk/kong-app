@@ -1,10 +1,10 @@
-import { returnDecision } from './training-safety.js?v=39';
+import {localDay, returnDecision} from './training-safety.js?v=40';
 // Editorial defaults pending qualified review. Intake doses stay provisional; the squat family has one explicit conservative step.
 import {
   exercises
 }
-from './data/exercises.js?v=39';
-const byId = id => exercises.find(e => e.id === id);
+from './data/exercises.js?v=40';
+const library = new Map(exercises.map(e => [e.id, e])), byId = id => library.get(id);
 export const equipmentSchema = ['wall', 'band', 'lowbar', 'bar', 'parallettes', 'rings', 'parallel',
 'box', 'anchor', 'pole', 'bench'];
 export const hasEquipment =(e, equipment = []) => !!e &&(e.equipmentRequirements || [e.equipment]).some(option => option.every(x => equipment.
@@ -30,23 +30,34 @@ export function loadingExposure(e, s = {
     movementPattern]), e.movementSubtype, ...(e.loadingTags || [])]
   };
 }
+const dayNumber = ms => Date.parse(localDay(ms)) / 864e5;
+/** Recovery is planned in training days: Sunday and Tuesday evening are two days apart even when the first workout
+ *  ended 47 hours ago. Two thirds of the hours must still pass, so late night to early morning is not enough. */
+export function stillRecovering(completedAt, hours, now) {
+  const then = Date.parse(completedAt), elapsed = +now - then;
+  return elapsed < hours * 24e5 || elapsed < hours * 36e5 && dayNumber(+now) - dayNumber(then) < hours / 24;
+}
 export function recoveryState(logs = [], now = new Date()) {
-  const blocked = new Set(), last = {
-  };
-  for (const log of logs) {
-    const elapsed = + now - Date.parse(log.completed_at);
-    if (!Number.isFinite(elapsed) || elapsed < 0) continue;
+  const blocked = new Set();
+  const exposures = (log, visit) => {
     for (const s of log.sets || []) {
       const x = loadingExposure(byId(s.performed_exercise_id), s, log);
-      if (!x.loaded) continue;
-      for (const key of x.keys) {
-        if (!last[key] || Date.parse(last[key]) < Date.parse(log.completed_at)) last[key] = log.completed_at;
-        if (elapsed < x.hours * 36e5) blocked.add(key);
-      }
+      if (x.loaded) for (const key of x.keys) visit(key, x.hours);
     }
-  }
+  };
+  const past = logs.filter(log => +now - Date.parse(log.completed_at) >= 0);
+  // Only the last days can still be recovering; months of older logs never need a second look here.
+  for (const log of past) if (stillRecovering(log.completed_at, 72, now)) exposures(log, (key, hours) => {
+    if (stillRecovering(log.completed_at, hours, now)) blocked.add(key);
+  });
   return {
-    blocked, last
+    blocked, get last() {
+      const last = {};
+      for (const log of past) exposures(log, key => {
+        if (!last[key] || Date.parse(last[key]) < Date.parse(log.completed_at)) last[key] = log.completed_at;
+      });
+      return last;
+    }
   };
 }
 export const isBlocked =(e, state) => [...(e.movementPattern === 'scapular_control' ? []: [e.movementPattern]),
@@ -91,6 +102,8 @@ export function calibratedTarget(e, actual, reserve, goal = 'strength') {
   // Preserve at least four reps/seconds of reserve, and retain the 25% repeat-set discount.
   return Math.floor(Math.min(actual * .85,(actual + reserve - 4) * .75, upper) / step) * step;
 }
+/** A dose made lighter on purpose says nothing about a lower ability, unless even that dose was missed. */
+const lightByPlan = s => !!s.submaximal && s.quality === 'good' && !(s.actual < s.target);
 export function variationEvidence(profile, e, logs = profile.logs || []) {
   const records = [];
   for (const r of profile.capabilityCheck?.results || []) {
@@ -108,8 +121,10 @@ export function variationEvidence(profile, e, logs = profile.logs || []) {
     if (!Number.isFinite(reserve) || reserve < 2 || e.perSide &&(!Number.isFinite(s.left_actual) || !Number.isFinite(s.right_actual) || Math.min(
     s.left_actual, s.right_actual) <= 0)) continue;
     if (s.provisional && !s.calibration) continue;
-    const actual = s.calibration ? calibratedTarget(e, e.perSide ? 2 * Math.min(s.left_actual, s.right_actual): s.actual,
-    reserve, profile.goal): s.actual;
+    const performed = e.perSide ? 2 * Math.min(s.left_actual || 0, s.right_actual || 0): s.actual;
+    // The discount guards a jump from one test set. A prescribed dose that was completed with three in reserve is simply kept.
+    const kept = s.target > 0 && performed >= s.target && reserve >= 3 ? s.target: 0;
+    const actual = s.calibration ? Math.max(kept, calibratedTarget(e, performed, reserve, profile.goal)): s.actual;
     if (actual <= 0) continue;
     records.push( {
       ... s, actual, left_actual: e.perSide && s.calibration ? actual / 2: s.left_actual, right_actual: e.perSide && s.calibration ? actual / 2:
@@ -280,29 +295,32 @@ export function variationPrescription(profile, e, logs, {
     s, l
   }))).filter(( {
     s, l
-  }) => !l.pain && !s.pain && !s.calibration && !s.submaximal && Date.parse(l.completed_at) >= Date.parse(last.date) && s.performed_exercise_id === e.id &&
+  }) => !l.pain && !s.pain && !s.calibration && !lightByPlan(s) && Date.parse(l.completed_at) >= Date.parse(last.date) &&
+  s.performed_exercise_id === e.id &&
   conditionsKnown(s) && evidenceKey(s) === evidenceKey(last)).at(- 1);
   const reduced = !!later &&(later.s.quality !== 'good' || later.l.effort === 'hard' || later.s.actual < later.s.target);
-  if (reduced) target = Math.max(0, Math.min(target -(e.perSide ? 2: 1), later.s.actual));
+  if (reduced) target = Math.max(0, Math.min(target -(e.perSide ? 2: 1), later.s.submaximal ? Infinity : later.s.actual));
   const proposedTarget = target +(e.perSide ? 2: 1);
   const recent = evidence.matching.slice(- 3), proposal = !reduced && evidence.sessions >= 3 && recent.length === 3 && recent.every(s => s.actual
   >= target &&(e.unit === 'seconds' ? s.technical_reserve_seconds: s.rir) >= 3);
   const approved = profile.variationApprovals?.[e.id];
   if (!easy && proposal && approved?.key === evidenceKey(last) && approved.target === proposedTarget) target = approved.target;
-  if (easy) target = Math.max(0, target -(e.perSide ? 2: 1));
+  // An easy day lowers this dose only. Without the mark, each easy day became the new ability and the target sank to one.
+  const lightened = easy && !returning && target > (e.perSide ? 2: 1);
+  if (easy && (returning || lightened)) target = Math.max(0, target -(e.perSide ? 2: 1));
   if (!target) return {
     ... base, assessment: true, target: null, seconds: 60, assessmentCause: 'insufficient-capacity',
       rir: e.unit === 'reps' ? 'לפחות 3' : null, technicalReserve: e.unit === 'seconds' ? 'לפחות 3 שניות של שליטה' : null,
       cue: 'הכנה קלה והערכה חוזרת ללא יעד ביצוע.'
   };
   return {
-    ... base, target, added_load: last.added_load ?? 0, setup: last.setup, assistance: last.assistance,
+    ... base, target, ...(easy && !returning ? {submaximal: true} : {}), added_load: last.added_load ?? 0, setup: last.setup, assistance: last.assistance,
     range_of_motion: last.range_of_motion, execution_standard: last.execution_standard, tempo: last.tempo,
     seconds: workSeconds( {
       ... e, tempo: last.tempo
     }, target), rir: e.unit === 'reps' ?(easy ? '4–5': '3–4'): null, technicalReserve: e.unit === 'seconds' ? '3–5 שניות ושליטה ביציאה': null,
     progressionProposal: proposal ? {
-      key: evidenceKey(last), target: proposedTarget
+      key: evidenceKey(last), from: proposedTarget - (e.perSide ? 2: 1), target: proposedTarget
     }: null
   };
 }

@@ -1,51 +1,51 @@
 import {
   todayWorkout
 }
-from '../coach-insights.js?v=39';
+from '../coach-insights.js?v=40';
 import {
   skills
 }
-from '../data/skills.js?v=39';
+from '../data/skills.js?v=40';
 import {
   exercises, plan
 }
-from '../engine.js?v=39';
+from '../engine.js?v=40';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=39';
+from '../exercise-visuals.js?v=40';
 import {
   onboardingSkillChoices, skillStepsHTML
 }
-from '../journey-view.js?v=39';
+from '../journey-view.js?v=40';
 import {
   confirmStage, selectSkill, skillSelections, skillState, stageProposal
 }
-from '../skill-progress.js?v=39';
+from '../skill-progress.js?v=40';
 import {
   escapeHTML as esc
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   go
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   parseTempo
 }
-from '../screens/player.js?v=39';
+from '../screens/player.js?v=40';
 import {
   $, $$, he, nameOf, on, t, user
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   modal
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   save, state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 function weeklySkillPractice(u, s) {
   if (!u) return '';
   const p = todayWorkout( {

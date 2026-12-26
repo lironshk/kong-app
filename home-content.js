@@ -1,11 +1,11 @@
 import {
   homeContent
 }
-from './data/home-content.js?v=39';
+from './data/home-content.js?v=40';
 import {
   shiftDay
 }
-from './home-signals.js?v=39';
+from './home-signals.js?v=40';
 export function lessonContexts(profile, signals) {
   const ids = [4, 46];
   if (profile.goal === 'strength') ids.unshift(3);

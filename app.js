@@ -1,37 +1,37 @@
-import {installFeel} from './feel.js?v=39';
-import {installTour, isTourActive} from './tour.js?v=39';
+import {installFeel} from './feel.js?v=40';
+import {installTour, isTourActive} from './tour.js?v=40';
 import {
   BRAND_NAME
 }
-from './brand.js?v=39';
+from './brand.js?v=40';
 import {
   initializeState, state
 }
-from './state.js?v=39';
+from './state.js?v=40';
 import {
   initializeRouter, render, go
 }
-from './router.js?v=39';
+from './router.js?v=40';
 import {
   sessionWakeLock, toast, shell, modal
 }
-from './shell.js?v=39';
+from './shell.js?v=40';
 import {
   $, $$, t, user
 }
-from './shared.js?v=39';
+from './shared.js?v=40';
 import {
   captureDraft, tick
 }
-from './screens/player.js?v=39';
+from './screens/player.js?v=40';
 import {
   save
 }
-from './state.js?v=39';
+from './state.js?v=40';
 import {
   dashboard
 }
-from './screens/coach.js?v=39';
+from './screens/coach.js?v=40';
 initializeState();
 installTour({state, user, save, go, render, shell, modal, schedule: setTimeout});
 initializeRouter();

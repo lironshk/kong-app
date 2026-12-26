@@ -1,5 +1,14 @@
 const day = 864e5;
-const localDay = date => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Jerusalem'}).format(new Date(date));
+// Building a formatter is slow and every plan asks for the same few days, so both are kept.
+const dayFormat = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Jerusalem'}), days = new Map();
+export function localDay(date) {
+  const at = +new Date(date);
+  if (!days.has(at)) {
+    if (days.size > 5000) days.clear();
+    days.set(at, dayFormat.format(at));
+  }
+  return days.get(at);
+}
 export const reportedPain = log => log?.pain === true || log?.sets?.some(s => s.pain === true) === true;
 export const painRule = 'כאב בזמן תרגיל? לעצור מיד. אין להמשיך או להחליף תרגיל עד לבדיקת מוכנות; אם הכאב נמשך, לפנות לבדיקה מקצועית.';
 export function effortText(b) {
@@ -37,7 +46,8 @@ export function doseText(b) {
   const unit=b.unit==='seconds'?'שניות':'חזרות';
   if(b.target==null) return `ניסיון אחד, עד ${(b.attemptTarget|| (b.unit==='seconds'?5:3))/(b.perSide?2:1)} ` +
     `${unit}${b.perSide?' לכל צד':''}; חלון היכרות, כולל מנוחה`;
-  return `${b.target/(b.perSide?2:1)} ${unit}${b.perSide?' לכל צד':''}`;
+  const amount=b.target/(b.perSide?2:1);
+  return `${amount===1?b.unit==='seconds'?'שנייה אחת':'חזרה אחת':`${amount} ${unit}`}${b.perSide?' לכל צד':''}`;
 }
 export function workClockSeconds(b) {
   return ['work','skill'].includes(b?.phase)&&b.unit==='seconds'&&b.target>0?b.target:b?.seconds||0;

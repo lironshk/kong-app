@@ -1,35 +1,35 @@
 import {
   addRequest, clearInbox, inboxText, loadInbox, removeRequest, setAdmin
 }
-from '../admin-inbox.js?v=39';
+from '../admin-inbox.js?v=40';
 import {
   matchExercise
 }
-from '../exercise-matcher.js?v=39';
+from '../exercise-matcher.js?v=40';
 import {
   exportFile
 }
-from '../store.js?v=39';
+from '../store.js?v=40';
 import {
   escapeHTML as esc
 }
-from '../ui.js?v=39';
+from '../ui.js?v=40';
 import {
   go
 }
-from '../router.js?v=39';
+from '../router.js?v=40';
 import {
   $, $$, on, pageHead
 }
-from '../shared.js?v=39';
+from '../shared.js?v=40';
 import {
   confirmAction, shell, toast
 }
-from '../shell.js?v=39';
+from '../shell.js?v=40';
 import {
   state
 }
-from '../state.js?v=39';
+from '../state.js?v=40';
 const STATUS = {
   exists: ['קיים באפליקציה', 'is-exists'], similar: ['יש וריאציה קרובה', 'is-similar'], missing: ['לא קיים', 'is-missing']
 };

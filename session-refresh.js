@@ -1,11 +1,12 @@
-import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=39';
-import {workClockSeconds} from './training-safety.js?v=39';
+import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=40';
+import {workClockSeconds} from './training-safety.js?v=40';
 // Logged prescriptions only change after explicit confirmation; completed steps remain immutable.
 const stable = value => Array.isArray(value) ? value.map(stable): value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort
 ().map(k => [k, stable(value[k])])): value;
 // Logs and clearances grow for years; only a digest is needed to notice that they changed. Small values stay readable.
 function digest(value) {
-  const text = JSON.stringify(stable(value));
+  // Key order survives saving and loading, so the native serializer is enough and stays fast after years of logs.
+  const text = JSON.stringify(value);
   if (text === undefined || text.length <= 2000) return value;
   let a = 0xdeadbeef, b = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {

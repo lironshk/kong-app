@@ -1,46 +1,46 @@
-import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=39';
-import {styleCardHTML, setTargetsText, styleToken} from './session-styles.js?v=39';
-import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=39';
-import { variationSelectorHTML } from './variation-choice.js?v=39';
-import { effortText, painRule, doseText } from './training-safety.js?v=39';
+import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=40';
+import {styleCardHTML, setTargetsText, styleToken} from './session-styles.js?v=40';
+import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=40';
+import { variationSelectorHTML } from './variation-choice.js?v=40';
+import { effortText, painRule, doseText } from './training-safety.js?v=40';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=39';
+from './phase-bar.js?v=40';
 import {
   captureView
 }
-from './view-state.js?v=39';
+from './view-state.js?v=40';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=39';
+from './session-settings.js?v=40';
 import {
   focusLabels
 }
-from './session-planner.js?v=39';
+from './session-planner.js?v=40';
 import {
   todayWorkout, progressionCheckpoint
 }
-from './coach-insights.js?v=39';
+from './coach-insights.js?v=40';
 import {
   buildWorkout
 }
-from './workout-engine.js?v=39';
+from './workout-engine.js?v=40';
 import {
   exercises
 }
-from './data/exercises.js?v=39';
+from './data/exercises.js?v=40';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=39';
+from './exercise-visuals.js?v=40';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=39';
-import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=39';
-import {openSelfDeclaration} from './self-declaration-view.js?v=39';
+from './ui.js?v=40';
+import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=40';
+import {openSelfDeclaration} from './self-declaration-view.js?v=40';
 const equipmentLabels = {
   wall: ['קיר', 'Wall'], bar: ['מתח', 'Pull-up bar'], lowbar: ['מוט נמוך', 'Low bar'], band: ['גומייה',
   'Band'], parallel: ['מקבילים', 'Parallel bars'], parallettes: ['מקבילונים', 'Parallettes'], rings: ['טבעות',
@@ -278,7 +278,7 @@ export function openCoachPreview( {
       const p = savedPlan || generated;
       syncDifficulty(p);
       onPreferences?.( {
-        ... current.options, equipment: [... current.equipment]
+        ... current.options, equipment: equipmentOverride ? [... current.equipment]: undefined
       });
       onPlanChange?.(generated);
       $('#start-now').disabled = !savedPlan && !!p.blocked;
@@ -440,24 +440,28 @@ export function openCoachPreview( {
         `</section>`
       ): '';
       if (p.planner) {
-        const proposals = unique.filter(e => e.progressionProposal);
-        $('#preview-approvals').innerHTML = proposals.map(e => (
-          `<label><input type="checkbox" data-approve-variation="` +
-          `${e.id}` +
-          `" ` +
-          `${approvals[e.id] ? 'checked': ''}` +
-          `>אישור שינוי באותה וריאציה ותנאים בלבד: ` +
-          `${esc(e.he)}` +
-          ` · יעד ` +
-          `${e.progressionProposal.target}` +
-          `. כלל עריכתי, לא אישור טכניקה.</label>`
-        )).join('');
-        dialog.querySelectorAll('[data-approve-variation]').forEach(input => input.onchange =() => {
-          const e = proposals.find(e => e.id === input.dataset.approveVariation);
-          if (input.checked) approvals[e.id] = e.progressionProposal;
+        const proposals = unique.filter(e => e.progressionProposal), all = proposals.every(e => approvals[e.id]);
+        const amount = (e, total) => doseText({...e, target: total});
+        $('#preview-approvals').innerHTML = proposals.length ? (
+          `<section class="progression-proposals"><h3>מוכנים לעלות?</h3>` +
+          `<p>שלושה אימונים מלאים, עם עתודה, באותם תנאים. היעד עולה רק אם אישרת.</p>` +
+          proposals.map(e => `<label class="check-label"><input type="checkbox" data-approve-variation="${e.id}" ` +
+            `${approvals[e.id] ? 'checked' : ''}><span>${esc(e.he)}: מ־` +
+            `${amount(e, e.progressionProposal.from)} ל־${amount(e, e.progressionProposal.target)}</span></label>`).join('') +
+          (proposals.length > 1 && !all ? `<button type="button" class="secondary" id="approve-all">לעלות בכולם</button>` : '') +
+          `</section>`) : '';
+        const approve = (e, on) => {
+          if (on) approvals[e.id] = {key: e.progressionProposal.key, target: e.progressionProposal.target};
           else delete approvals[e.id];
+        };
+        dialog.querySelectorAll('[data-approve-variation]').forEach(input => input.onchange =() => {
+          approve(proposals.find(e => e.id === input.dataset.approveVariation), input.checked);
           render()
         });
+        if ($('#approve-all')) $('#approve-all').onclick = () => {
+          proposals.forEach(e => approve(e, true));
+          render()
+        };
       }
       dialog.querySelectorAll('[data-approve-target]').forEach(input => input.onchange =() => {
         const c = checkpoints.find(c => c.exerciseId === input.dataset.approveTarget);
