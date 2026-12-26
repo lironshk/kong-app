@@ -1,7 +1,7 @@
 // Athlete self-declaration (product decision 2026-12): an experienced athlete signs for
 // themselves instead of a coach sign-off. Signing writes per-exercise clearances marked
 // selfDeclared, so every existing gate (doseAuthorized, player, execution) stays one model.
-import { exercises } from './data/exercises.js?v=38';
+import { exercises } from './data/exercises.js?v=39';
 
 export const SELF_DECLARATION_VERSION = 1;
 export const SELF_REVIEWER = 'הצהרה עצמית';

@@ -1,97 +1,98 @@
-import {validateExecution, loadedStep} from '../execution-validation.js?v=38';
+import {archivePlan, compactDose} from '../log-archive.js?v=39';
+import {validateExecution, loadedStep} from '../execution-validation.js?v=39';
 import {effortRating, effortChoicesHTML, difficultyOption, previousPerformanceHTML, sessionDebrief, adjustRest}
-from '../player-coach.js?v=38';
-import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=38';
-import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=38';
-import {circuitCompatible, sessionHeader} from '../session-structure.js?v=38';
-import {executionBlock} from '../session-execution.js?v=38';
-import { variationBlock, chooseVariation } from '../variation-choice.js?v=38';
-import { familyOf } from '../data/exercise-families.js?v=38';
-import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=38';
+from '../player-coach.js?v=39';
+import {createPlayerSignals, holdCueEvents} from '../player-signals.js?v=39';
+import {skipSessionExtra, mainSeconds} from '../session-extras.js?v=39';
+import {circuitCompatible, sessionHeader} from '../session-structure.js?v=39';
+import {executionBlock} from '../session-execution.js?v=39';
+import { variationBlock, chooseVariation } from '../variation-choice.js?v=39';
+import { familyOf } from '../data/exercise-families.js?v=39';
+import { effortText, unresolvedPain, reportedPain, workClockSeconds } from '../training-safety.js?v=39';
 import {
   applyCapabilityResults, capabilityResultsHTML
 }
-from '../capability-check.js?v=38';
+from '../capability-check.js?v=39';
 import {
   dailyDate
 }
-from '../daily-insights.js?v=38';
+from '../daily-insights.js?v=39';
 import {
   exercises, plan, remaining
 }
-from '../engine.js?v=38';
+from '../engine.js?v=39';
 import {
   focusPlayerHTML
 }
-from '../focus-player.js?v=38';
+from '../focus-player.js?v=39';
 import {
   dayKey as homeDate, painStatus
 }
-from '../home-signals.js?v=38';
+from '../home-signals.js?v=39';
 import {
   forecastWindows
 }
-from '../home-weather.js?v=38';
+from '../home-weather.js?v=39';
 import {
-  advanceIntervalClock
+  advanceIntervalClock, autoStarts, minuteRest
 }
-from '../interval-clock.js?v=38';
+from '../interval-clock.js?v=39';
 import {
   substitutionCandidates
 }
-from '../movement-options.js?v=38';
+from '../movement-options.js?v=39';
 import {
   skillSelections, skillState, stageProposal
 }
-from '../skill-progress.js?v=38';
+from '../skill-progress.js?v=39';
 import {
   load, setDailyCheckIn
 }
-from '../store.js?v=38';
+from '../store.js?v=39';
 import {
   conditionsKnown, doseAuthorized, hasEquipment, isBlocked, recoveryState, unresolvedDoses
 }
-from '../training-evidence.js?v=38';
+from '../training-evidence.js?v=39';
 import {
   escapeHTML as esc, formatTime, icon
 }
-from '../ui.js?v=38';
+from '../ui.js?v=39';
 import {
   go
 }
-from '../router.js?v=38';
+from '../router.js?v=39';
 import {
   reviewedExecution
 }
-from '../screens/capability.js?v=38';
+from '../screens/capability.js?v=39';
 import {
   bindCommon, blocked, savedPlanState
 }
-from '../screens/coach.js?v=38';
+from '../screens/coach.js?v=39';
 import {
   history
 }
-from '../screens/progress.js?v=38';
+from '../screens/progress.js?v=39';
 import {
   skillDetail
 }
-from '../screens/skills.js?v=38';
+from '../screens/skills.js?v=39';
 import {
   openReliefModal
 }
-from '../screens/relief.js?v=38';
+from '../screens/relief.js?v=39';
 import {
   $, $$, change, nameOf, on, t, user
 }
-from '../shared.js?v=38';
+from '../shared.js?v=39';
 import {
   modal, shell, toast
 }
-from '../shell.js?v=38';
+from '../shell.js?v=39';
 import {
   save, state
 }
-from '../state.js?v=38';
+from '../state.js?v=39';
 function captureDraft() {
   const u = user(), s = u?.session;
   if (state.page !== 'work' || !s) return;
@@ -450,7 +451,9 @@ function work() {
         }: {
         }), round: b.round, ...(b.circuitId ? {circuitId: b.circuitId, exerciseInRound: b.exerciseInRound} : {}),
         target: b.target, unit: b.unit, phase: b.phase, assessment: !!b.assessment, provisional: !!b.provisional,
-        source: b.source || 'evidence', calibration: !!b.calibration, technical_reserve_seconds: s.draft.technical_reserve_seconds !== '' ?
+        source: b.source || 'evidence', calibration: !!b.calibration, 
+        ...(b.submaximal && (s.draft.performed || b.id) === b.id ? {submaximal: true} : {}),
+        technical_reserve_seconds: s.draft.technical_reserve_seconds !== '' ?
         Number(s.draft.technical_reserve_seconds): null, left_actual: s.draft.left_actual !== '' ? Number(s.draft.left_actual): null,
         right_actual: s.draft.right_actual !== '' ? Number(s.draft.right_actual): null, range_of_motion: s.draft.range_of_motion || undefined,
         execution_standard: s.draft.execution_standard || undefined, tempo: parseTempo(s.draft.tempo), technique_confirmed: s.draft.
@@ -576,7 +579,7 @@ function advanceBlock(s) {
   const before = {
     index: s.index, draft: s.draft, timer: s.timer
   };
-  const skippingRest = s.plan.blocks[s.index]?.phase === 'rest';
+  const leaving = s.plan.blocks[s.index], skippingRest = leaving?.phase === 'rest';
   s.index++;
   if (skippingRest) while (s.plan.blocks[s.index]?.phase === 'rest') s.index++;
   s.draft = {
@@ -584,9 +587,11 @@ function advanceBlock(s) {
   s.playerMessage = '';
   const n = s.plan.blocks[s.index];
   s.timer = {
-    left: workClockSeconds(n), running: !!(n?.phase === 'rest' || s.continuous && before.timer.running && n),
+    left: workClockSeconds(n), running: !!(n?.phase === 'rest' || autoStarts(n) || s.continuous && before.timer.running && n),
     started: Date.now()
   };
+  if (leaving?.emomMinute && n?.guided) s.timer.left = minuteRest(s.minuteStartedAt, n.seconds);
+  if (n?.emomMinute) s.minuteStartedAt = s.timer.started;
   if (!save()) {
     Object.assign(s, before);
     return
@@ -602,12 +607,13 @@ function beep() { playerSignal('end'); }
 function tick() {
   const s = user()?.session;
   if (state.page !== 'work' || !s || state.finishMode || !$('#clock')) return;
-  if (s.continuous) {
+  if (s.continuous || s.plan.blocks[s.index]?.guided) {
     const advanced = advanceIntervalClock(s);
     if (advanced.changed) {
       s.guideCandidates = [... new Set( [...(s.guideCandidates || []), ... advanced.candidates])];
       s.index = advanced.index;
       s.timer = advanced.timer;
+      if (s.plan.blocks[s.index]?.emomMinute) s.minuteStartedAt = s.timer.started;
       s.draft = {
       };
       if (!save()) return;
@@ -778,8 +784,11 @@ function finish() {
       note: $('#note').value.trim()
     };
     // Session impression never manufactures per-set technique evidence.
-    log.unresolvedDoses = unresolvedDoses(log.plan, log.sets);
+    log.unresolvedDoses = unresolvedDoses(log.plan, log.sets).map(compactDose);
     const capabilityResults = log.plan.capability ? applyCapabilityResults(u, log): null;
+    // The planning fingerprint belongs to a live session only; in a log it would nest every earlier log.
+    delete log.inputFingerprint;
+    log.plan = archivePlan(log.plan, log.sets);
     const alreadySaved = u.logs.some(l => l.id === s.id);
     if (!alreadySaved) u.logs.push(log);
     u.session = null;

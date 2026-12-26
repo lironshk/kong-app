@@ -1,8 +1,21 @@
-import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=38';
-import {workClockSeconds} from './training-safety.js?v=38';
+import {applyExtras, addRampUps, isExtra, mainSeconds} from './session-extras.js?v=39';
+import {workClockSeconds} from './training-safety.js?v=39';
 // Logged prescriptions only change after explicit confirmation; completed steps remain immutable.
 const stable = value => Array.isArray(value) ? value.map(stable): value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort
 ().map(k => [k, stable(value[k])])): value;
+// Logs and clearances grow for years; only a digest is needed to notice that they changed. Small values stay readable.
+function digest(value) {
+  const text = JSON.stringify(stable(value));
+  if (text === undefined || text.length <= 2000) return value;
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  return `${text.length}.${(a >>> 0).toString(36)}.${(b >>> 0).toString(36)}`;
+}
+const evidence = {logs: v => Array.isArray(v) ? digest(v.map(({inputFingerprint, ...log}) => log)) : v, exerciseClearances: digest};
 export function currentSessionOptions(profile, options = {
 }, previousFingerprint) {
   const next = {
@@ -34,7 +47,7 @@ export function sessionInputs(profile, options = {
   'trainingStyle', 'dedicatedLegDay', 'sessionStructure', 'sessionExtras',
   'movementExperience', 'trainingBlock', 'lighterPeriod', 'assessmentAt', 'painReviewedAt', 'logs'];
   return JSON.stringify(stable( {
-    profile: {...Object.fromEntries(keys.map(k => [k, rest[k] ?? null])),
+    profile: {...Object.fromEntries(keys.map(k => [k, rest[k] == null ? null : evidence[k] ? evidence[k](rest[k]) : rest[k]])),
       trainingStyle: profile.trainingStyle || 'full', dedicatedLegDay: !!profile.dedicatedLegDay,
       sessionStructure: profile.sessionStructure || 'mixed', sessionExtras: {warmup: true, cooldown: true, ...profile.sessionExtras}},
     options: {...Object.fromEntries( ['minutes',
@@ -45,7 +58,8 @@ export function sessionInputs(profile, options = {
     }
     [k]) ?? null])),
     // Difficulty joins only when it differs from normal, so sessions saved before it existed keep their fingerprint.
-    ...(Number(options.difficulty) ? {difficulty: Number(options.difficulty)} : {})}, checkIns
+    ...(Number(options.difficulty) ? {difficulty: Number(options.difficulty)} : {}),
+    ...(options.styleChoice ? {styleChoice: options.styleChoice} : {})}, checkIns
   }));
 }
 export function refreshSavedSession(session, {

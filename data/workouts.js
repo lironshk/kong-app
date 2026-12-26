@@ -1,8 +1,8 @@
-import { coachWorkouts } from './coach-workouts.js?v=38';
+import { coachWorkouts } from './coach-workouts.js?v=39';
 // Original editorial sessions. Durations cover main training; warm-up and cool-down are extras.
 const define=(id,he,en,description,format,minutes,muscleGroups,moves,extra={})=>({id,he,en,description,format,minutes,muscleGroups,moves,equipment:[],level:1,...extra});
 const originalWorkouts=[
- define('first-session','התחלה פשוטה','First steps','ארבע תנועות יסוד, קצב נינוח ומנוחה נדיבה.','sets',12,['fullbody'],['push-choice','squat','deadbug','bridge']),
+ define('first-session','התחלה פשוטה','First steps','ארבע תנועות יסוד, קצב נינוח ומנוחה נדיבה.','sets',12,['fullbody'],['push-choice','squat','deadbug','bridge'],{beginnerOnly:true}),
  define('full-body','כוח לכל הגוף','Whole body strength','דחיקה, משיכה כשיש ציוד, רגליים וליבה.','sets',25,['fullbody'],['push-choice','pull-optional','squat','core-choice','bridge']),
  define('push-foundations','יסודות הדחיקה','Push foundations','דחיקה מותאמת ליכולת לצד יציבות של השכמות.','sets',18,['chest','shoulders','arms'],['push-choice','scap-push','squat','deadbug']),
  define('pull-foundations','בונים משיכה','Pull foundations','עבודה מדודה עם מתח, מוט נמוך או גומייה.','sets',18,['back','arms'],['pull-choice','prone-w','hinge','deadbug'],{requiresPull:true}),
@@ -23,7 +23,7 @@ const addedWorkouts=[
  define("park-60","פארק 60","Park 60","תרגול מקורי בשליטה; החימום והשחרור נוספים לזמן האימון.","circuit",60,["fullbody"],["squat", "push-choice", "pull-optional", "bridge", "calf", "deadbug"]),
  define("amrap-control","סבבים באיכות","Quality AMRAP","תרגול מקורי בשליטה; החימום והשחרור נוספים לזמן האימון.","amrap",30,["fullbody"],["squat", "push-choice", "deadbug"]),
  define("skill-foundations","יום הכנת סקיל","Skill preparation day","תרגול מקורי בשליטה; החימום והשחרור נוספים לזמן האימון.","skill",30,["fullbody"],["scap-push", "bird-dog", "deadbug"]),
- define("beginner-week","שבוע ראשון — בסיס","Beginner first week","תרגול מקורי בשליטה; החימום והשחרור נוספים לזמן האימון.","sets",30,["fullbody"],["push-choice", "squat", "bridge", "deadbug"])
+ define("beginner-week","שבוע ראשון — בסיס","Beginner first week","תרגול מקורי בשליטה; החימום והשחרור נוספים לזמן האימון.","sets",30,["fullbody"],["push-choice", "squat", "bridge", "deadbug"],{beginnerOnly:true})
 ];
 const editorialWorkouts=[...originalWorkouts,...addedWorkouts].map(w=>({...w,level:['park-45','park-60','amrap-control'].includes(w.id)?2:w.level,reviewStatus:'pending-review',sessionStructure:['circuit','amrap'].includes(w.format)?'rounds':undefined,warmupSeconds:w.minutes>=30?300:180,cooldownSeconds:w.minutes>=30?180:60,rounds:w.rounds||2,phases:[{id:'warm',extra:true,seconds:w.minutes>=30?300:180},{id:'practice',seconds:w.minutes*60},{id:'cool',extra:true,seconds:w.minutes>=30?180:60}],firstWeek:w.id==='beginner-week'?{days:[1,3,5],rounds:2,rir:[3,4]}:undefined}));
 

@@ -1,24 +1,24 @@
-import {trainingStyle, trainingDays} from './session-structure.js?v=38';
+import {trainingStyle, trainingDays} from './session-structure.js?v=39';
 import {
   conditionsKnown, equipmentSchema
 }
-from './training-evidence.js?v=38';
+from './training-evidence.js?v=39';
 import {
   skills
 }
-from './data/skills.js?v=38';
+from './data/skills.js?v=39';
 import {
   skillSelections
 }
-from './skill-progress.js?v=38';
+from './skill-progress.js?v=39';
 import {
   validateHome
 }
-from './home-storage.js?v=38';
+from './home-storage.js?v=39';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=38';
+from './session-settings.js?v=39';
 const KEY = 'form-coach-v1';
 const RECOVERY_KEY = 'form-coach-recovery-v1';
 const MAX_LENGTH = 8_000_000;
@@ -34,7 +34,7 @@ const identifier = v => typeof v === 'string' && ID.test(v);
 function copyJSON(value, depth = 0, budget = {
   nodes: 0
 }) {
-  if (++ budget.nodes > 250000 || depth > 20) fail();
+  if (++ budget.nodes > 1500000 || depth > 20) fail();
   if (value === null || typeof value === 'boolean') return value;
   if (typeof value === 'number') {
     if (!Number.isFinite(value)) fail();
@@ -148,11 +148,27 @@ function validCheckInDate(date) {
   return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date + 'T12:00:00Z')) && new Date(date +
   'T12:00:00Z').toISOString().slice(0, 10) === date
 }
+// Older versions stored the planning fingerprint, with every earlier log inside it, in each finished workout. It is a
+// derived cache: drop it before validation so those profiles load again with all their real history.
+function withoutFingerprints(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return input;
+  const next = {...input};
+  if (Array.isArray(input.logs)) next.logs = input.logs.map(log => {
+    if (!log || typeof log !== 'object' || !('inputFingerprint' in log)) return log;
+    const {inputFingerprint, ...kept} = log;
+    return kept;
+  });
+  if (input.session?.inputFingerprint?.length > 20000) {
+    const {inputFingerprint, ...kept} = input.session;
+    next.session = kept;
+  }
+  return next;
+}
 function profile(input, {
   newIdentity = false
 } = {
 }) {
-  const u = copyJSON(input);
+  const u = copyJSON(withoutFingerprints(input));
   if (!u || typeof u.name !== 'string' || !u.name.trim() || u.name.length > 80 || !identifier(u.id) || !Array.isArray(u.logs) || u.logs.length >
   1000 || !Array.isArray(u.days) || !u.days.length || !u.days.every(d => Number.isInteger(d) && d >= 0 && d < 7) || !equipment(u.equipment)) fail
   ();

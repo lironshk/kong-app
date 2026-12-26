@@ -1,45 +1,46 @@
-import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=38';
-import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=38';
-import { variationSelectorHTML } from './variation-choice.js?v=38';
-import { effortText, painRule, doseText } from './training-safety.js?v=38';
+import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=39';
+import {styleCardHTML, setTargetsText, styleToken} from './session-styles.js?v=39';
+import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=39';
+import { variationSelectorHTML } from './variation-choice.js?v=39';
+import { effortText, painRule, doseText } from './training-safety.js?v=39';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=38';
+from './phase-bar.js?v=39';
 import {
   captureView
 }
-from './view-state.js?v=38';
+from './view-state.js?v=39';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=38';
+from './session-settings.js?v=39';
 import {
   focusLabels
 }
-from './session-planner.js?v=38';
+from './session-planner.js?v=39';
 import {
   todayWorkout, progressionCheckpoint
 }
-from './coach-insights.js?v=38';
+from './coach-insights.js?v=39';
 import {
   buildWorkout
 }
-from './workout-engine.js?v=38';
+from './workout-engine.js?v=39';
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=38';
+from './exercise-visuals.js?v=39';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=38';
-import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=38';
-import {openSelfDeclaration} from './self-declaration-view.js?v=38';
+from './ui.js?v=39';
+import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=39';
+import {openSelfDeclaration} from './self-declaration-view.js?v=39';
 const equipmentLabels = {
   wall: ['קיר', 'Wall'], bar: ['מתח', 'Pull-up bar'], lowbar: ['מוט נמוך', 'Low bar'], band: ['גומייה',
   'Band'], parallel: ['מקבילים', 'Parallel bars'], parallettes: ['מקבילונים', 'Parallettes'], rings: ['טבעות',
@@ -68,7 +69,7 @@ export function openCoachPreview( {
   // Without a self-declaration the engine ignores harder levels, so they never start above normal.
   let difficulty = clampDifficulty(Number(seed.difficulty ?? defaults.difficulty ?? 0));
   if (difficulty > 0 && !selfDeclared(profile)) difficulty = 0;
-  let difficultyUnlockShown = false;
+  let difficultyUnlockShown = false, styleChoice = seed.styleChoice || defaults.styleChoice || null;
   const dialog = modal( (
     `<div class="coach-preview"><span class="chapter-label">` +
     `${t('האימון שלך, עם הסבר', 'YOUR SESSION, EXPLAINED')}` +
@@ -206,7 +207,7 @@ export function openCoachPreview( {
     const options = {
       skillFocusOverride: $('#skill-focus-override').checked === true, minutes: Number($('#duration').value),
       readiness: $('#ready').value, structure: structureOverride, locationId, confirmedTargets: approvals, focus, skillChoice: ['lower',
-      'core'].includes(focus) && !skillChoiceExplicit ? 'none': skillChoice, difficulty
+      'core'].includes(focus) && !skillChoiceExplicit ? 'none': skillChoice, difficulty, styleChoice
     };
     let result = todayWorkout(p, options);
     // Recovery decisions take precedence even when entering through a prepared session.
@@ -330,7 +331,7 @@ export function openCoachPreview( {
         `${Math.max(1, Math.ceil((p.main_seconds ?? p.total_seconds) / 60))}` +
         `</strong><span>דקות · מתוך ` +
         `${p.requested_minutes ?? p.minutes}` +
-        ` שביקשת</span></div></div>${sessionHeaderHTML(p)}<p class="session-extra-time">` +
+        ` שביקשת</span></div></div>${sessionHeaderHTML(p)}${styleCardHTML(p, {choose: !savedPlan && !templateId})}<p class="session-extra-time">` +
         `${esc(extraTimeText(p))}</p>` +
         `<details class="stimulus-details"><summary>פירוט החשיפה והמאמץ</summary><p>מספר התנועות לבדו אינו מעיד על מספיק עבודה מאתגרת;
         בודקים גם מאמץ וימי אימון.</p>
@@ -382,6 +383,12 @@ export function openCoachPreview( {
         `</small></details>${extraRowHTML(p, 'warmup', !!savedPlan)}` +
         `${p.sessionExtras?.warmup === false && p.blocks.some(b => b.rampUp) ? `<p class="micro-note">${rampUpNotice}</p>` : ''}`
       );
+      dialog.querySelectorAll('[data-session-style]').forEach(button => button.onclick = () => {
+        // The pick lasts for this session only; the next one is chosen again from the updated history.
+        styleChoice = styleToken(button.dataset.sessionStyle, (profile.logs || []).filter(l => !l.plan?.capability));
+        render();
+        dialog.querySelector(`[data-session-style="${button.dataset.sessionStyle}"]`)?.focus?.();
+      });
       dialog.querySelectorAll('[data-structure]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.structure === p.structure));
         button.disabled = !!savedPlan;
@@ -494,9 +501,7 @@ export function openCoachPreview( {
             `</span><h4>` +
             `${esc(lang === 'en' ? e.en: e.he)}` +
             `</h4><p><b>` +
-            `${blocks.length}` +
-            ` × ` +
-            `${esc(doseText(e))}` +
+            `${esc(setTargetsText(blocks, doseText))}` +
             `</b>` +
             `</p><p>${esc(effortText(e))}</p><small>` +
             `${rest?.phase === 'rest' ? rest.seconds + ' ' + t('שנ׳ מנוחה', 'sec rest'): t('ללא מנוחה קצובה', 'No fixed rest')}` +

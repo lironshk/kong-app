@@ -1,7 +1,7 @@
 // Self-declaration sheet: an experienced athlete signs for themselves to open advanced work.
 // Opens its own <dialog> so it can stack above the shared #modal (the coach editor lives there).
-import {SELF_DECLARATION_TEXT, signSelfDeclaration, revokeSelfDeclaration, selfDeclared} from './self-declaration.js?v=38';
-import {escapeHTML as esc} from './ui.js?v=38';
+import {SELF_DECLARATION_TEXT, signSelfDeclaration, revokeSelfDeclaration, selfDeclared} from './self-declaration.js?v=39';
+import {escapeHTML as esc} from './ui.js?v=39';
 
 /** Replaces the live profile's fields in place so every holder of the object sees the change. */
 function replaceProfile(target, next) {
@@ -13,7 +13,7 @@ function replaceProfile(target, next) {
 async function commit(profile, next) {
   const previous = structuredClone(profile);
   replaceProfile(profile, next);
-  const {save} = await import('./state.js?v=38');
+  const {save} = await import('./state.js?v=39');
   if (save()) return true;
   replaceProfile(profile, previous);
   return false;

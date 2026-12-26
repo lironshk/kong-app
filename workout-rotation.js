@@ -1,8 +1,9 @@
-import { workouts } from './data/workouts.js?v=38';
-import { buildWorkout } from './workout-engine.js?v=38';
-import { recoveryState, isBlocked } from './training-evidence.js?v=38';
-import { exercises } from './data/exercises.js?v=38';
-import {volumeFamily} from './training-volume.js?v=38';
+import { workouts } from './data/workouts.js?v=39';
+import { buildWorkout } from './workout-engine.js?v=39';
+import { recoveryState, isBlocked } from './training-evidence.js?v=39';
+import { exercises } from './data/exercises.js?v=39';
+import {mainSeconds} from './session-extras.js?v=39';
+import {volumeFamily} from './training-volume.js?v=39';
 const hash = s => [...String(s)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
 const templateId = log => log.templateId ?? log.plan?.templateId;
 export const workoutUserLevel = p => Number.isInteger(p.level) ? p.level :
@@ -11,6 +12,10 @@ function preservesCoverage(candidate, adaptive, focus) {
   const active = candidate.blocks.filter(b => b.countsAsStrength), groups = new Set(active.map(b => b.group));
   if (['full', 'upper', 'park', 'fullbody', 'strength', 'hypertrophy', 'endurance'].includes(focus) &&
     (!groups.has('push') || !groups.has('legs') || !adaptive.missing_pull && !groups.has('pull'))) return false;
+  // An editorial template may replace the adapted session only when it is not a thinner workout.
+  const sets = plan => (plan.blocks || []).filter(b => ['work', 'skill'].includes(b.phase)).length;
+  if (candidate.origin !== 'coach' && (sets(candidate) < .75 * sets(adaptive) ||
+    mainSeconds(candidate.blocks) < .7 * mainSeconds(adaptive.blocks || []))) return false;
   const required = {}, offered = {};
   for (const b of (adaptive.blocks || []).filter(b => b.countsAsStrength)) {
     const key = volumeFamily(b); required[key] = (required[key] || 0) + 1;
@@ -27,6 +32,7 @@ export function rotationCandidates(profile, adaptive, options = {}) {
   const lastFive = new Set(recent.slice(-5).map(templateId).filter(Boolean));
   const recovery = recoveryState(logs, now), focus = options.focus === 'auto' || !options.focus ? adaptive.focus : options.focus;
   return workouts.filter(w => (w.origin === 'coach' || w.rotationEligible !== false) && (w.origin === 'coach' || w.level <= workoutUserLevel(profile)) &&
+    (!w.beginnerOnly || workoutUserLevel(profile) === 1) &&
     w.minutes <= (options.minutes ?? profile.minutes) && !lastFive.has(w.id) &&
     (w.origin === 'coach' || w.equipment.every(id => profile.equipment?.includes(id))) &&
     (['full', 'park', 'fullbody', 'strength', 'hypertrophy', 'endurance'].includes(focus) ?

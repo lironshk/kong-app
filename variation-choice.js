@@ -1,13 +1,13 @@
-import {executionBlock} from './session-execution.js?v=38';
-import { exercises } from './data/exercises.js?v=38';
-import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=38';
-import { adaptTarget } from './engine.js?v=38';
-import { unresolvedPain, returnDecision } from './training-safety.js?v=38';
+import {executionBlock} from './session-execution.js?v=39';
+import { exercises } from './data/exercises.js?v=39';
+import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=39';
+import { adaptTarget } from './engine.js?v=39';
+import { unresolvedPain, returnDecision } from './training-safety.js?v=39';
 import {
   hasEquipment, reviewedClearance, recoveryState, isBlocked, lighterActive,
   variationEvidence, variationPrescription, prescriptionBand, conditionsKnown, evidenceKey, emomPrescription
-} from './training-evidence.js?v=38';
-import { escapeHTML as esc } from './ui.js?v=38';
+} from './training-evidence.js?v=39';
+import { escapeHTML as esc } from './ui.js?v=39';
 const tiers = ['easy', 'regular', 'hard'];
 const labels = {easy: 'קלה', regular: 'רגילה', hard: 'קשה'};
 const byId = id => exercises.find(e => e.id === id);
@@ -29,13 +29,13 @@ function currentEvidence(profile, logs, now) {
 export function variationReady(e, logs, profile, now) {
   if (!e) return false;
   if (returnDecision(profile, logs, now).returnAfterBreak) return false;
-  const rows = logs.map(log => ({log, sets: (log.sets || []).filter(s => s.performed_exercise_id === e.id)}))
+  const rows = logs.map(log => ({log, sets: (log.sets || []).filter(s => s.performed_exercise_id === e.id && !s.submaximal)}))
     .filter(row => row.sets.length).slice(-3);
   if (rows.length !== 3 || new Set(rows.map(r => r.log.completed_at.slice(0, 10))).size !== 3) return false;
   const reference = rows.at(-1).sets[0], top = prescriptionBand(e, profile.goal)[1] * (e.perSide ? 2 : 1);
   const key = evidenceKey(reference);
   return rows.every(({log, sets}) => {
-    const planned = (log.plan?.blocks || []).filter(b => ['work', 'skill'].includes(b.phase) && b.id === e.id);
+    const planned = (log.plan?.blocks || []).filter(b => ['work', 'skill'].includes(b.phase) && b.id === e.id && !b.submaximal);
     if (!log.completed || log.pain || !['normal', 'easy'].includes(log.effort) || !planned.length || sets.length !== planned.length) return false;
     const remaining = sets.slice();
     return planned.every(b => {
@@ -96,8 +96,8 @@ export function recommendTier(profile, family, {
   if (current) {
     const e = byId(current.exerciseId);
     if (e) {
-      const first = evidenceScope.logs.filter(l => l.sets?.some(s => s.performed_exercise_id === e.id)).at(-1)?.sets
-        .find(s => s.performed_exercise_id === e.id);
+      const first = evidenceScope.logs.filter(l => l.sets?.some(s => s.performed_exercise_id === e.id && !s.submaximal)).at(-1)?.sets
+        .find(s => s.performed_exercise_id === e.id && !s.submaximal);
       const index = tiers.indexOf(current.tier);
       if (first && first.actual < prescriptionBand(e, profile.goal)[0] * (e.perSide ? 2 : 1)) {
         const lower = available.filter(o => tiers.indexOf(o.tier) < index).at(-1);

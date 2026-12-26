@@ -1,9 +1,9 @@
-import { returnDecision } from './training-safety.js?v=38';
+import { returnDecision } from './training-safety.js?v=39';
 // Editorial defaults pending qualified review. Intake doses stay provisional; the squat family has one explicit conservative step.
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 const byId = id => exercises.find(e => e.id === id);
 export const equipmentSchema = ['wall', 'band', 'lowbar', 'bar', 'parallettes', 'rings', 'parallel',
 'box', 'anchor', 'pole', 'bench'];
@@ -103,7 +103,7 @@ export function variationEvidence(profile, e, logs = profile.logs || []) {
   for (const l of logs) for (const s of l.sets || []) {
     if (l.plan?.capability) continue;
     if (s.performed_exercise_id !== e.id || s.unit !== e.unit || s.actual <= 0 || l.pain || s.pain || s.quality !== 'good' || !conditionsKnown(s)
-    ) continue;
+    || s.submaximal) continue;
     const reserve = e.unit === 'seconds' ? s.technical_reserve_seconds: s.rir;
     if (!Number.isFinite(reserve) || reserve < 2 || e.perSide &&(!Number.isFinite(s.left_actual) || !Number.isFinite(s.right_actual) || Math.min(
     s.left_actual, s.right_actual) <= 0)) continue;
@@ -280,7 +280,7 @@ export function variationPrescription(profile, e, logs, {
     s, l
   }))).filter(( {
     s, l
-  }) => !l.pain && !s.pain && !s.calibration && Date.parse(l.completed_at) >= Date.parse(last.date) && s.performed_exercise_id === e.id &&
+  }) => !l.pain && !s.pain && !s.calibration && !s.submaximal && Date.parse(l.completed_at) >= Date.parse(last.date) && s.performed_exercise_id === e.id &&
   conditionsKnown(s) && evidenceKey(s) === evidenceKey(last)).at(- 1);
   const reduced = !!later &&(later.s.quality !== 'good' || later.l.effort === 'hard' || later.s.actual < later.s.target);
   if (reduced) target = Math.max(0, Math.min(target -(e.perSide ? 2: 1), later.s.actual));

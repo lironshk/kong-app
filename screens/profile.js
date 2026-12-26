@@ -1,64 +1,64 @@
-import {reviewer} from '../coach-review.js?v=38';
-import {replayTour} from '../tour.js?v=38';
-import {selfDeclared} from '../self-declaration.js?v=38';
-import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=38';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=38';
+import {reviewer} from '../coach-review.js?v=39';
+import {replayTour} from '../tour.js?v=39';
+import {selfDeclared} from '../self-declaration.js?v=39';
+import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=39';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=39';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=38';
+from '../brand.js?v=39';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=38';
+from '../capability-check.js?v=39';
 import {
   skills
 }
-from '../data/skills.js?v=38';
+from '../data/skills.js?v=39';
 import {
   exercises
 }
-from '../engine.js?v=38';
+from '../engine.js?v=39';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=38';
+from '../store.js?v=39';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=38';
+from '../ui.js?v=39';
 import {
   go, render
 }
-from '../router.js?v=38';
+from '../router.js?v=39';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=38';
+from '../admin-inbox.js?v=39';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=38';
+from '../screens/capability.js?v=39';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=38';
+from '../screens/onboarding.js?v=39';
 import {
   captureDraft
 }
-from '../screens/player.js?v=38';
+from '../screens/player.js?v=39';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=38';
+from '../shared.js?v=39';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=38';
+from '../shell.js?v=39';
 import {
   save, state
 }
-from '../state.js?v=38';
+from '../state.js?v=39';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -385,7 +385,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=38');
+      } = await import('../media-store.js?v=39');
       await Promise.all(images.map(deleteImage))
     } catch {
     }

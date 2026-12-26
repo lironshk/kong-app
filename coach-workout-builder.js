@@ -1,12 +1,12 @@
-import {mainSeconds} from './session-extras.js?v=38';
-import {coachExecution} from './data/coach-execution.js?v=38';
-import {executionBlock,finishExecution,movementRole,orderExecution} from './session-execution.js?v=38';
-import { chooseVariation, variationBlock } from './variation-choice.js?v=38';
-import { exercises } from './data/exercises.js?v=38';
-import { volumeBudget } from './training-volume.js?v=38';
+import {mainSeconds} from './session-extras.js?v=39';
+import {coachExecution} from './data/coach-execution.js?v=39';
+import {executionBlock,finishExecution,movementRole,orderExecution} from './session-execution.js?v=39';
+import { chooseVariation, variationBlock } from './variation-choice.js?v=39';
+import { exercises } from './data/exercises.js?v=39';
+import { volumeBudget } from './training-volume.js?v=39';
 import {
   workSeconds, recoveryBefore
-} from './training-evidence.js?v=38';
+} from './training-evidence.js?v=39';
 const byId = id => exercises.find(e => e.id === id);
 const pause = (id, seconds, section) => ({
   id, he: 'מנוחה והכנה', en: 'Rest and prepare', phase: 'rest', section, seconds, target: null,
@@ -18,7 +18,7 @@ function historicalTarget(e, unit, target, logs, profile, now) {
   const comparable = logs.filter(l => Date.parse(l.completed_at) <= +now &&
     (!Number.isFinite(assessment) || Date.parse(l.completed_at) >= assessment)).slice()
     .sort((a, b) => Date.parse(a.completed_at) - Date.parse(b.completed_at)).map(log => ({
-      log, sets: (log.sets || []).filter(s => s.performed_exercise_id === e.id &&
+      log, sets: (log.sets || []).filter(s => s.performed_exercise_id === e.id && !s.submaximal &&
         (!s.planned_exercise_id || s.planned_exercise_id === s.performed_exercise_id) && s.unit === unit &&
         !(typeof s.setup === 'string' ? s.setup : '').trim() &&
         !(typeof s.assistance === 'string' ? s.assistance : '').trim() && Number(s.added_load || 0) === 0 &&

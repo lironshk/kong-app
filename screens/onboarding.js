@@ -1,57 +1,57 @@
-import {selfDeclared} from '../self-declaration.js?v=38';
-import {openSelfDeclaration} from '../self-declaration-view.js?v=38';
+import {selfDeclared} from '../self-declaration.js?v=39';
+import {openSelfDeclaration} from '../self-declaration-view.js?v=39';
 import {
   LOGO_SVG
 }
-from '../brand.js?v=38';
+from '../brand.js?v=39';
 import {
   skills
 }
-from '../data/skills.js?v=38';
+from '../data/skills.js?v=39';
 import {
   exercises, plan
 }
-from '../engine.js?v=38';
+from '../engine.js?v=39';
 import {
   movementThumb
 }
-from '../exercise-visuals.js?v=38';
+from '../exercise-visuals.js?v=39';
 import {
   dayKey as homeDate
 }
-from '../home-signals.js?v=38';
+from '../home-signals.js?v=39';
 import {
   SESSION_DURATIONS
 }
-from '../session-settings.js?v=38';
+from '../session-settings.js?v=39';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=38';
+from '../skill-progress.js?v=39';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=38';
+from '../ui.js?v=39';
 import {
   go, render
 }
-from '../router.js?v=38';
+from '../router.js?v=39';
 import {
   skillPicker
 }
-from '../screens/skills.js?v=38';
+from '../screens/skills.js?v=39';
 import {
   $, $$, days, equipmentNames, goalLabel, he, on, shortDays, t, tx, user
 }
-from '../shared.js?v=38';
+from '../shared.js?v=39';
 import {
   shell, toast
 }
-from '../shell.js?v=38';
+from '../shell.js?v=39';
 import {
   save, state
 }
-from '../state.js?v=38';
+from '../state.js?v=39';
 function startOnboarding(edit = false) {
   state.journeyProfile = false;
   state.editing = edit;

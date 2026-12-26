@@ -1,65 +1,65 @@
-import {renderTourPage, offerTour, isTourActive} from './tour.js?v=38';
-import {exercises} from './data/exercises.js?v=38';
-import {skills} from './data/skills.js?v=38';
-import {shell} from './shell.js?v=38';
+import {renderTourPage, offerTour, isTourActive} from './tour.js?v=39';
+import {exercises} from './data/exercises.js?v=39';
+import {skills} from './data/skills.js?v=39';
+import {shell} from './shell.js?v=39';
 import {
   bindEditorial, destinations
 }
-from './screens/home.js?v=38';
+from './screens/home.js?v=39';
 import {
   state
 }
-from './state.js?v=38';
+from './state.js?v=39';
 import {
   $, user, pageHead, t
 }
-from './shared.js?v=38';
+from './shared.js?v=39';
 import {
   captureView
 }
-from './view-state.js?v=38';
+from './view-state.js?v=39';
 import {
   dashboard
 }
-from './screens/coach.js?v=38';
+from './screens/coach.js?v=39';
 import {
   landing, home
 }
-from './screens/home.js?v=38';
+from './screens/home.js?v=39';
 import {
   library, exerciseDetail
 }
-from './screens/library.js?v=38';
+from './screens/library.js?v=39';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=38';
+from './screens/onboarding.js?v=39';
 import {
   captureDraft, work
 }
-from './screens/player.js?v=38';
+from './screens/player.js?v=39';
 import {
   research, settings
 }
-from './screens/profile.js?v=38';
+from './screens/profile.js?v=39';
 import {
   history as progress
 }
-from './screens/progress.js?v=38';
+from './screens/progress.js?v=39';
 import {
   skillDetail
 }
-from './screens/skills.js?v=38';
+from './screens/skills.js?v=39';
 import {
   admin
 }
-from './screens/admin.js?v=38';
+from './screens/admin.js?v=39';
 import {
   relief
 }
-from './screens/relief.js?v=38';
-import {guestCoach, guestProgress} from './screens/guest.js?v=38';
-import {review} from './screens/review.js?v=38';
+from './screens/relief.js?v=39';
+import {guestCoach, guestProgress} from './screens/guest.js?v=39';
+import {review} from './screens/review.js?v=39';
 const aliases = {
   today: 'home', history: 'progress', workouts: 'library', program: 'coach', settings: 'profile', research: 'profile'
 };

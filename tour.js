@@ -1,9 +1,9 @@
-import {focusPlayerHTML} from './focus-player.js?v=38';
-import {openCoachPreview} from './coach-flow.js?v=38';
-import {exercises} from './data/exercises.js?v=38';
-import {effortChoicesHTML} from './player-coach.js?v=38';
-import {createPlayerSignals} from './player-signals.js?v=38';
-import {escapeHTML as esc, formatTime, icon} from './ui.js?v=38';
+import {focusPlayerHTML} from './focus-player.js?v=39';
+import {openCoachPreview} from './coach-flow.js?v=39';
+import {exercises} from './data/exercises.js?v=39';
+import {effortChoicesHTML} from './player-coach.js?v=39';
+import {createPlayerSignals} from './player-signals.js?v=39';
+import {escapeHTML as esc, formatTime, icon} from './ui.js?v=39';
 
 export const TOUR_VERSION = 1;
 const tourStep = (id, route, target, title, text, extra = {}) => ({id, route, target, title, text, ...extra});

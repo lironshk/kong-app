@@ -70,3 +70,5 @@
  .focus-work .focus-muscles{margin:0 0 4px;line-height:1.25}
  .focus-work .focus-target{font-size:48px;line-height:1.1;margin:6px 0}
 }
+
+.focus-player .focus-style { margin: 4px 0; font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--action); }

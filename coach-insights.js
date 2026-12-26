@@ -1,14 +1,15 @@
-import { rotateWorkout } from './workout-rotation.js?v=38';
-import { buildVeteranSession } from './veteran-session.js?v=38';
-import { selfDeclared, applySelfDeclaration, clampDifficulty } from './self-declaration.js?v=38';
+import { rotateWorkout } from './workout-rotation.js?v=39';
+import { buildVeteranSession } from './veteran-session.js?v=39';
+import { styleSession } from './session-styles.js?v=39';
+import { selfDeclared, applySelfDeclaration, clampDifficulty } from './self-declaration.js?v=39';
 import {
   sessionMinutes
 }
-from './session-settings.js?v=38';
+from './session-settings.js?v=39';
 import {
   buildSession, budgets
 }
-from './session-planner.js?v=38';
+from './session-planner.js?v=39';
 /**
  * Read-only coaching API for the home screen (all inputs remain unmodified).
  * weeklyMovementLedger(logs,{now,timeZone}) -> groups of actual sets/local dates.
@@ -26,15 +27,15 @@ from './session-planner.js?v=38';
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 import {
   plan, weekPlan
 }
-from './engine.js?v=38';
+from './engine.js?v=39';
 export {
   progressionCheckpoint
 }
-from './engine.js?v=38';
+from './engine.js?v=39';
 const DAY = 86400000;
 const stamp = value => typeof value === 'string' && value.trim() ? Date.parse(value): NaN;
 const validLogs =(logs, now) =>(Array.isArray(logs) ? logs: []).filter(l => Number.isFinite(stamp(l?.completed_at)) && stamp(l.completed_at) <= +
@@ -98,25 +99,29 @@ export function todayWorkout(profile, options = {
   if (budgets[options.minutes ?? p.minutes] && selfDeclared(p, now)) {
     const result = buildVeteranSession({
       profile: applySelfDeclaration(p, now), logs, minutes: options.minutes ?? p.minutes, focus: options.focus ?? 'auto', equipment: p.equipment,
-      skillTrack: options.skillTrack, readiness: options.readiness ?? 'normal', difficulty, date: now, structure: options.structure
+      skillTrack: options.skillTrack, readiness: options.readiness ?? 'normal', difficulty, date: now, structure: options.structure,
+      styleChoice: options.styleChoice
     });
-    return {...result, dayIndex, today: {date: today, locationId: location?.id ?? null, recovery: false, reasonHe: result.rationaleHe,
+    return {...styleSession(result, applySelfDeclaration(p, now), {logs, now, readiness: options.readiness, styleChoice: options.styleChoice}),
+      dayIndex, today: {date: today, locationId: location?.id ?? null, recovery: false, reasonHe: result.rationaleHe,
       reasonEn: result.rationaleEn}};
   }
   // Without a self-declaration, an easier request lowers readiness; a harder one needs the declaration.
   if (difficulty < 0 && (options.readiness ?? 'normal') === 'normal') options = {...options, readiness: 'tired'};
   if (budgets[options.minutes ?? p.minutes]) {
+    // "Mixed" leaves the arrangement to the style engine; an explicit choice of sets or rounds is kept.
+    const chosen = options.structure || (['sets', 'rounds'].includes(p.sessionStructure) ? p.sessionStructure : undefined);
     const result = buildSession( {
       profile: p, logs, minutes: options.minutes ?? p.minutes, focus: options.focus ?? 'auto', equipment: p.equipment,
       skillTrack: options.skillTrack, skillChoice: options.skillChoice, skillFocusOverride: options.skillFocusOverride,
-      readiness: options.readiness ?? 'normal', date: now, seed: options.seed
+      readiness: options.readiness ?? 'normal', date: now, seed: options.seed, structure: chosen || 'sets'
     });
-    return rotateWorkout(p, {
+    return styleSession(rotateWorkout(p, {
       ... result, dayIndex, today: {
         date: today, locationId: location?.id ?? null, recovery: result.recovery, reasonHe: result.rationaleHe,
         reasonEn: result.rationaleEn
       }
-    }, options);
+    }, options), p, {logs, now, readiness: options.readiness, structure: chosen, styleChoice: options.styleChoice});
   }
   const recent = validLogs(logs, now).filter(isStrength).map(l => dateKey(new Date(l.completed_at),
   timeZone));

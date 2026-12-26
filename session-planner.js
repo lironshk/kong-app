@@ -1,39 +1,40 @@
-import {trainingQueue, legPatterns} from './session-structure.js?v=38';
-import {finishExecution,executionBlock} from './session-execution.js?v=38';
-import { chooseVariation } from './variation-choice.js?v=38';
+import {restoreDose} from './log-archive.js?v=39';
+import {trainingQueue, legPatterns} from './session-structure.js?v=39';
+import {finishExecution,executionBlock} from './session-execution.js?v=39';
+import { chooseVariation } from './variation-choice.js?v=39';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=38';
+from './data/glossary.js?v=39';
 import {
   volumeFamily, volumeBudget, fatigueDecision, experiencedProfile
 }
-from './training-volume.js?v=38';
+from './training-volume.js?v=39';
 import {
   unresolvedDoses, doseAuthorized, evidenceKey, conditionsKnown, recoveryState, isBlocked, hasEquipment,
   reviewedClearance, variationEvidence, variationPrescription, workSeconds, squatReportStep, recoveryBefore
 }
-from './training-evidence.js?v=38';
+from './training-evidence.js?v=39';
 import {
   focusSkills, skillState
 }
-from './skill-progress.js?v=38';
+from './skill-progress.js?v=39';
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 import {
   skills
 }
-from './data/skills.js?v=38';
+from './data/skills.js?v=39';
 import {
   plan as safetyPlan
 }
-from './engine.js?v=38';
+from './engine.js?v=39';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=38';
+from './session-settings.js?v=39';
 const phaseBudgets = [[300, 300, 1500, 0, 180], [360, 600, 2100, 0, 180],
   [420, 720, 2880, 0, 240], [480, 1080, 3420, 0, 300]];
 export const budgets = Object.fromEntries(SESSION_DURATIONS.map((minutes, i) => [minutes, phaseBudgets[i]]));
@@ -178,7 +179,10 @@ export function buildSession( {
   l.sets).length).at(- 1);
   let remainingDoses = [], unpackedDoses = [];
   if (requestedFocus === 'auto' && pendingPartial) {
-    remainingDoses = unresolvedDoses(pendingPartial.plan, pendingPartial.sets);
+    // A resumed dose keeps its target, not the clock or pairing of the style it was first arranged in.
+    remainingDoses = unresolvedDoses(pendingPartial.plan, pendingPartial.sets).map(restoreDose)
+      .map(({emomMinute, styleCue, ladder, slow, pairId, station, circuitId,
+      requiredRecoverySeconds, ... b}) => b);
     const remainingExercises = [... new Set(remainingDoses.filter(b => b.phase === 'work').map(b => b.id))].map(exercise);
     omissions.push(... remainingExercises.filter(e => !eligible(e)).map(e => e.movementSubtype));
     unpackedDoses.push(... remainingDoses.filter(b => !eligible(exercise(b.id)) || !doseAuthorized(p,

@@ -1,21 +1,21 @@
-import {isTourActive} from './tour.js?v=38';
-import {trainingStyle, trainingDays} from './session-structure.js?v=38';
+import {isTourActive} from './tour.js?v=39';
+import {trainingStyle, trainingDays} from './session-structure.js?v=39';
 import {
   emptyFilters
 }
-from './library-view.js?v=38';
+from './library-view.js?v=39';
 import {
   load, persist
 }
-from './store.js?v=38';
+from './store.js?v=39';
 import {
   t
 }
-from './shared.js?v=38';
+from './shared.js?v=39';
 import {
   toast
 }
-from './shell.js?v=38';
+from './shell.js?v=39';
 const state = {
   db: null, page: 'home', selectedDay: null, weekOffset: 0, libraryTab: 'exercises', libraryQuery: '',
   archive: null, onboard: null, onboardStep: 0,

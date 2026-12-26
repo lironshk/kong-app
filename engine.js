@@ -1,17 +1,17 @@
-import {mainSeconds} from './session-extras.js?v=38';
-import {finishExecution} from './session-execution.js?v=38';
-import { unresolvedPain, reportedPain, returnDecision, painRule } from './training-safety.js?v=38';
-import { volumeBudget, fatigueDecision } from './training-volume.js?v=38';
-import { chooseVariation, variationBlock } from './variation-choice.js?v=38';
+import {mainSeconds} from './session-extras.js?v=39';
+import {finishExecution} from './session-execution.js?v=39';
+import { unresolvedPain, reportedPain, returnDecision, painRule } from './training-safety.js?v=39';
+import { volumeBudget, fatigueDecision } from './training-volume.js?v=39';
+import { chooseVariation, variationBlock } from './variation-choice.js?v=39';
 import {
   equipmentSchema, hasEquipment, workSeconds, lighterActive
 }
-from './training-evidence.js?v=38';
+from './training-evidence.js?v=39';
 export const RULE_VERSION = 'foundation-0.3.0';
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 export {
   exercises
 };
@@ -83,7 +83,7 @@ export function adaptTarget(e, target, logs, {
 } = {
 }) {
   const entries = logs.map(log =>( {
-    log, sets:(log.sets || []).filter(s => baselineMatch(s, e))
+    log, sets:(log.sets || []).filter(s => !s.submaximal && baselineMatch(s, e))
   })).filter(x => x.sets.length);
   const latest = entries.at(- 1);
   if (!latest) return {

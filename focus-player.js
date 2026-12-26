@@ -1,24 +1,24 @@
-import {instructionRouteHTML} from './movement-instructions.js?v=38';
-import {sessionHeaderHTML} from './session-structure.js?v=38';
-import {extraTimeText} from './session-extras.js?v=38';
-import { variationSelectorHTML } from './variation-choice.js?v=38';
-import { effortText, painRule, doseText } from './training-safety.js?v=38';
+import {instructionRouteHTML} from './movement-instructions.js?v=39';
+import {sessionHeaderHTML} from './session-structure.js?v=39';
+import {extraTimeText} from './session-extras.js?v=39';
+import { variationSelectorHTML } from './variation-choice.js?v=39';
+import { effortText, painRule, doseText } from './training-safety.js?v=39';
 import {
   exercises
 }
-from './data/exercises.js?v=38';
+from './data/exercises.js?v=39';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=38';
+from './data/movement-atlas.js?v=39';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=38';
+from './ui.js?v=39';
 import {
   infographicSVG, siblingOptionsHTML
 }
-from './exercise-visuals.js?v=38';
+from './exercise-visuals.js?v=39';
 // Short doses are the screen's numeral; sentence-length doses read as instructions, not a poster.
 const targetHTML = text => `<div class="focus-target${String(text).length > 16 ? ' is-long' : ''}">${esc(text)}</div>`;
 const work = b => ['work', 'skill'].includes(b?.phase);
@@ -34,6 +34,10 @@ export function playerProgress(session) {
       ` מתוך ` +
       `${group.length}`
     );
+  }
+  if (active?.finisher) {
+    const {format, index, total} = active.finisher;
+    return `${format === 'flow' ? 'תנועה' : 'סיום'}, מקטע ${index} מתוך ${total}`;
   }
   const blocks = session.plan.blocks, steps = blocks.filter(work), ids = [... new Set(steps.map(b => b.id))];
   const current = work(blocks[session.index]) ? blocks[session.index]: blocks.slice(session.index).find(work) || steps.at(- 1);
@@ -95,7 +99,8 @@ export function playerPlate(block, session, {includeInstructions = true} = {}) {
 export function focusPlayerHTML( {
   session: s, block: b, performed, timer, logForm, phaseName, summary, details, previousNumbers = '', instructionsOpen = false
 }) {
-  const isWork = work(b), next = s.plan.blocks.slice(s.index + 1).find(b => work(b) || ['warm', 'cool'].includes(b.phase)), previous = s.plan.blocks.slice(0,
+  const isWork = work(b),
+  next = s.plan.blocks.slice(s.index + 1).find(b => work(b) || b.finisher || ['warm', 'cool'].includes(b.phase)), previous = s.plan.blocks.slice(0,
   s.index).findLast(work), sameSet = next && work(next) && next.id === previous?.id, sets = next ? s.plan.blocks.filter(x => work(x) && x.id ===
   next.id): [];
   const reserve = effortText(b);
@@ -141,7 +146,7 @@ export function focusPlayerHTML( {
     ): (
       `${playerPlate(isWork ? {
         ... performed, ...(performed.id === b.id ? b : {}), phase: b.phase
-      }: b, s, {includeInstructions: !isWork})}` +
+      }: b, s, {includeInstructions: !isWork && !b.finisher})}` +
       `<h1>` +
       `${esc(isWork ? performed.he: b.he)}` +
       `</h1>` +
@@ -150,6 +155,7 @@ export function focusPlayerHTML( {
         `${esc(performed.muscles.join(' · '))}` +
         `</p>`
       ): ''}` +
+      `${isWork && b.styleCue ? `<p class="focus-style">${esc(b.styleCue)}</p>` : ''}` +
       `${isWork || b.rampUp ? targetHTML(doseText(b)) : ''}` +
       `${isWork ? '<div class="difficulty-controls" role="group" aria-label="התאמת קושי">' +
         '<button class="secondary" data-difficulty="hard">קשה מדי</button>' +
@@ -160,7 +166,9 @@ export function focusPlayerHTML( {
         '<details><summary>פירוט וריאציות</summary>' + variationSelectorHTML(b) + '</details>' + previousNumbers : ''}` +
       `${isWork && b.feedbackReason ? `<p class="focus-feedback">${esc(b.feedbackReason)}</p>` : ''}` +
       `${b.rampEntryExitSeconds ? `<small>כניסה ויציאה: ${b.rampEntryExitSeconds} שניות בנפרד מזמן ההחזקה.</small>` : ''}` +
-      `${!isWork || b.unit === 'seconds' ? timer : ''}` +
+      `${!isWork || b.unit === 'seconds' || b.emomMinute ? timer : ''}` +
+      // On short clock-driven segments the clock stays above the written guide.
+      `${b.finisher ? instructionRouteHTML(b) : ''}` +
       `${isWork && b.unit === 'seconds' && b.target > 0 ? (
         `<small>כניסה ויציאה: ${b.entryExitRestSeconds || Math.max(0, b.seconds-b.target)} שניות בנפרד; ` +
         (b.entryExitRestSeconds ? 'זמן ההכנה כלול במנוחה של הדקה. ' : '') +
@@ -175,7 +183,7 @@ export function focusPlayerHTML( {
         `<p>` +
         `${esc(reserve)}` +
         `</p><small>${b.actualRestSeconds ?? b.restSeconds ?? 0} שניות מנוחה אחרי הסט</small>` +
-        `${b.unit === 'seconds' ? '': (
+        `${b.unit === 'seconds' || b.emomMinute ? '': (
           `<details class="focus-timer"><summary>טיימר לסט</summary>` +
           `${timer}` +
           `</details>`

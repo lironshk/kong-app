@@ -1,110 +1,111 @@
-import {extraTimeText} from '../session-extras.js?v=38';
-import {clampDifficulty} from '../self-declaration.js?v=38';
-import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=38';
+import {styleCardHTML} from '../session-styles.js?v=39';
+import {extraTimeText} from '../session-extras.js?v=39';
+import {clampDifficulty} from '../self-declaration.js?v=39';
+import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=39';
 import {
   localDateKey
 }
-from '../calendar.js?v=38';
+from '../calendar.js?v=39';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=38';
+from '../capability-check.js?v=39';
 import {
   openCoachPreview
 }
-from '../coach-flow.js?v=38';
+from '../coach-flow.js?v=39';
 import {
   todayWorkout
 }
-from '../coach-insights.js?v=38';
+from '../coach-insights.js?v=39';
 import {
   renderDailyHome
 }
-from '../daily-home.js?v=38';
+from '../daily-home.js?v=39';
 import {
   checkInReadiness, dailyDate
 }
-from '../daily-insights.js?v=38';
+from '../daily-insights.js?v=39';
 import {
   workouts
 }
-from '../data/workouts.js?v=38';
+from '../data/workouts.js?v=39';
 import {
   exercises, plan
 }
-from '../engine.js?v=38';
+from '../engine.js?v=39';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=38';
+from '../exercise-visuals.js?v=39';
 import {
   bindHome
 }
-from '../home-controller.js?v=38';
+from '../home-controller.js?v=39';
 import {
   bindMedia
 }
-from '../media.js?v=38';
+from '../media.js?v=39';
 import {
   renderPhaseBar
 }
-from '../phase-bar.js?v=38';
+from '../phase-bar.js?v=39';
 import {
   currentSessionOptions, refreshSavedSession, sessionInputs as baseSessionInputs
 }
-from '../session-refresh.js?v=38';
+from '../session-refresh.js?v=39';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from '../session-settings.js?v=38';
+from '../session-settings.js?v=39';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=38';
+from '../skill-progress.js?v=39';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=38';
+from '../ui.js?v=39';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=38';
+from '../workout-engine.js?v=39';
 import {
   go, render
 }
-from '../router.js?v=38';
+from '../router.js?v=39';
 import {
   capabilityIntro, painReview
 }
-from '../screens/capability.js?v=38';
+from '../screens/capability.js?v=39';
 import {
   openLesson
 }
-from '../screens/home.js?v=38';
+from '../screens/home.js?v=39';
 import {
   renderLibraryResults
 }
-from '../screens/library.js?v=38';
+from '../screens/library.js?v=39';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=38';
+from '../screens/onboarding.js?v=39';
 import {
   bindNextSkill
 }
-from '../screens/skills.js?v=38';
+from '../screens/skills.js?v=39';
 import {
   $, $$, dayIndex, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=38';
+from '../shared.js?v=39';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=38';
+from '../shell.js?v=39';
 import {
   save, state
 }
-from '../state.js?v=38';
+from '../state.js?v=39';
 function planUpdateNotice() {
   return('<aside id="saved-plan-notice" class="plan-update-notice" role="status"><p>התוכנית עודכנה — ' +
   'להחיל על האימון הבא</p><button type="button" class="secondary" id="apply-plan-now">להחיל עכשיו' + '</button></aside>');
@@ -204,8 +205,10 @@ function dashboard() {
   shell((refresh.pending ? planUpdateNotice(): '') + renderDailyHome( {
     profile: u, todayPlan: {...p, total_seconds: p.main_seconds ?? p.total_seconds}, screen: state.page === 'coach' ? 'coach': 'home', lang: he() ? 'he': 'en'
   }) +(state.page === 'coach' ? (offerPreferences ? trainingPreferencesHTML(u) : '') + capabilityOffer(u): ''));
-  if (state.page === 'coach' && !p.blocked) $('.daily-today')?.insertAdjacentHTML('beforeend',
-    sessionHeaderHTML(p));
+  if (state.page === 'coach' && !p.blocked) {
+    $('.daily-today')?.insertAdjacentHTML('beforeend', sessionHeaderHTML(p));
+    $('.daily-today .today-thumbnails')?.insertAdjacentHTML('beforebegin', styleCardHTML(p));
+  }
   bindTrainingPreferences(document, u, () => {save(); dashboard();});
   if (offerPreferences) {u.trainingPreferencesOffered = true; save();}
   if (state.page === 'coach' && window.matchMedia('(min-width: 1024px)').matches) {
