@@ -1,14 +1,14 @@
-import {validateExecution, loadedStep} from './execution-validation.js?v=37';
-import {exercises} from './data/exercises.js?v=37';
-import {familyOf} from './data/exercise-families.js?v=37';
-import {volumeFamily} from './training-volume.js?v=37';
-import {recoveryBefore} from './training-evidence.js?v=37';
-import {doseText} from './training-safety.js?v=37';
-import {applyExtras, sessionExtras, mainSeconds} from './session-extras.js?v=37';
-import {buildRounds, sessionStructure, sessionHeader, legPatterns} from './session-structure.js?v=37';
-import {chooseVariation, variationBlock} from './variation-choice.js?v=37';
-import {volumeBudget, weeklyWorkSummary, posteriorAssessmentOptions} from './training-volume.js?v=37';
-import {isBlocked, recoveryState, doseAuthorized, lighterActive} from './training-evidence.js?v=37';
+import {validateExecution, loadedStep} from './execution-validation.js?v=38';
+import {exercises} from './data/exercises.js?v=38';
+import {familyOf} from './data/exercise-families.js?v=38';
+import {volumeFamily} from './training-volume.js?v=38';
+import {recoveryBefore} from './training-evidence.js?v=38';
+import {doseText} from './training-safety.js?v=38';
+import {applyExtras, sessionExtras, mainSeconds} from './session-extras.js?v=38';
+import {buildRounds, sessionStructure, sessionHeader, legPatterns} from './session-structure.js?v=38';
+import {chooseVariation, variationBlock} from './variation-choice.js?v=38';
+import {volumeBudget, weeklyWorkSummary, posteriorAssessmentOptions} from './training-volume.js?v=38';
+import {isBlocked, recoveryState, doseAuthorized, lighterActive} from './training-evidence.js?v=38';
 const work = b => ['work', 'skill'].includes(b.phase);
 const by = id => exercises.find(e => e.id === id);
 export function movementRole(b) {

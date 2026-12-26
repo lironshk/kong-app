@@ -1,64 +1,64 @@
-import {reviewer} from '../coach-review.js?v=37';
-import {replayTour} from '../tour.js?v=37';
-import {selfDeclared} from '../self-declaration.js?v=37';
-import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=37';
-import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=37';
+import {reviewer} from '../coach-review.js?v=38';
+import {replayTour} from '../tour.js?v=38';
+import {selfDeclared} from '../self-declaration.js?v=38';
+import {openSelfDeclaration, revokeProfileDeclaration, selfDeclarationDate} from '../self-declaration-view.js?v=38';
+import {trainingPreferencesHTML, bindTrainingPreferences} from '../session-structure.js?v=38';
 import {
   BRAND_NAME, LOGO_SVG, applyBrand
 }
-from '../brand.js?v=37';
+from '../brand.js?v=38';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=37';
+from '../capability-check.js?v=38';
 import {
   skills
 }
-from '../data/skills.js?v=37';
+from '../data/skills.js?v=38';
 import {
   exercises
 }
-from '../engine.js?v=37';
+from '../engine.js?v=38';
 import {
   canDeleteRecovery, deleteRecoveryBackup, exportFile, exportRecovery, validateImport
 }
-from '../store.js?v=37';
+from '../store.js?v=38';
 import {
   dateKey, escapeHTML as esc, icon, safeUrl
 }
-from '../ui.js?v=37';
+from '../ui.js?v=38';
 import {
   go, render
 }
-from '../router.js?v=37';
+from '../router.js?v=38';
 import {
   isAdmin, setAdmin
 }
-from '../admin-inbox.js?v=37';
+from '../admin-inbox.js?v=38';
 import {
   capabilityIntro, reviewedExecution
 }
-from '../screens/capability.js?v=37';
+from '../screens/capability.js?v=38';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=37';
+from '../screens/onboarding.js?v=38';
 import {
   captureDraft
 }
-from '../screens/player.js?v=37';
+from '../screens/player.js?v=38';
 import {
   $, $$, change, days, equipmentLabel, equipmentNames, goalLabel, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=37';
+from '../shared.js?v=38';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=37';
+from '../shell.js?v=38';
 import {
   save, state
 }
-from '../state.js?v=37';
+from '../state.js?v=38';
 function privacy() {
   modal((`<h2>` + (
     `${t('הנתונים שלך. במכשיר שלך.', 'Your data. On your device.')}`
@@ -110,7 +110,7 @@ function profileMenu() {
   `מקצוע בכוח וכושר להערכות וריאציה, כיסוי שבועי, עומסים משותפים, התקדמות ותקופה קלה ולניסוי חמשת ` +
   `סוגי האימונים; דיאטן ספורט מורשה למחשבון חלבון, משקלים קיצוניים, אנרגיה, תוספים וצום; ורופא ` +
   `ספורט או קלינאי חום לכאב, חזרה לפעילות והוראות חירום בעברית. טרם התקבל אישור מקצועי בשם ` +
-  `ובתאריך. תרגילים מתקדמים מוגבלים עד בדיקה אישית מתועדת.</p></details><p id="menu-copyright">© ` + (
+  `ובתאריך. תרגילים מתקדמים נפתחים אחרי הצהרה עצמית על ניסיון.</p></details><p id="menu-copyright">© ` + (
     `${new Date().getFullYear()}`
   ) + ` KONG</p>${selfDeclarationRow()}<div class="profile-menu-actions"><button class="secondary" id="menu-sources">מקורות ` +
   `ושקיפות</button><button class="secondary" id="menu-privacy">פרטיות והנתונים שלי</button>` +
@@ -385,7 +385,7 @@ function settings() {
     try {
       const {
         deleteImage
-      } = await import('../media-store.js?v=37');
+      } = await import('../media-store.js?v=38');
       await Promise.all(images.map(deleteImage))
     } catch {
     }

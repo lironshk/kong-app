@@ -1,23 +1,23 @@
 import {
   skills
 }
-from './data/skills.js?v=37';
+from './data/skills.js?v=38';
 import {
   exercises
 }
-from './data/exercises.js?v=37';
+from './data/exercises.js?v=38';
 import {
   skillState
 }
-from './skill-progress.js?v=37';
+from './skill-progress.js?v=38';
 import {
   movementThumb
 }
-from './exercise-visuals.js?v=37';
+from './exercise-visuals.js?v=38';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=37';
+from './ui.js?v=38';
 export const TARGET_SKILLS = {
   'first-push': 'push', 'first-pull': 'pull', 'front-lever': 'front-lever', 'muscle-up': 'muscle-up-strict',
   handstand: 'handstand-free', planche: 'full-planche', lsit: 'lsit', 'human-flag': 'human-flag', hspu: 'wall-hspu',
@@ -85,8 +85,8 @@ export function skillStepsHTML(skill, state, {currentDetails = '', lang = 'he'} 
     <summary>${t('פירוט תנאי המעבר', 'Criterion details')}</summary>
     <p>${esc(c.task)} · ${esc(c.setup)} · ${esc(c.assistance)} ·
     ${esc(c.range_of_motion)} · ${esc(c.reserve)} · ${esc(c.safeExit)}</p><p>${esc(skill.branchPolicy)}</p><p>${t(
-    'ביצוע נשלט, ללא כאב. תרגיל מתקדם מחייב אישור אישי גם לאחר מעבר שלב.',
-    'Controlled, pain-free execution. Advanced exercises still require individual clearance after advancement.')}</p></details></div>` : ''}
+    'ביצוע נשלט, ללא כאב. תרגיל מתקדם דורש הצהרה עצמית או אישור אישי, גם לאחר מעבר שלב.',
+    'Controlled, pain-free execution. Advanced exercises still need a self-declaration or clearance.')}</p></details></div>` : ''}
     </div></li>`;
   }).join('')}</ol></section>`;
 }

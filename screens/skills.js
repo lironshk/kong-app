@@ -1,51 +1,51 @@
 import {
   todayWorkout
 }
-from '../coach-insights.js?v=37';
+from '../coach-insights.js?v=38';
 import {
   skills
 }
-from '../data/skills.js?v=37';
+from '../data/skills.js?v=38';
 import {
   exercises, plan
 }
-from '../engine.js?v=37';
+from '../engine.js?v=38';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=37';
+from '../exercise-visuals.js?v=38';
 import {
   onboardingSkillChoices, skillStepsHTML
 }
-from '../journey-view.js?v=37';
+from '../journey-view.js?v=38';
 import {
   confirmStage, selectSkill, skillSelections, skillState, stageProposal
 }
-from '../skill-progress.js?v=37';
+from '../skill-progress.js?v=38';
 import {
   escapeHTML as esc
 }
-from '../ui.js?v=37';
+from '../ui.js?v=38';
 import {
   go
 }
-from '../router.js?v=37';
+from '../router.js?v=38';
 import {
   parseTempo
 }
-from '../screens/player.js?v=37';
+from '../screens/player.js?v=38';
 import {
   $, $$, he, nameOf, on, t, user
 }
-from '../shared.js?v=37';
+from '../shared.js?v=38';
 import {
   modal
 }
-from '../shell.js?v=37';
+from '../shell.js?v=38';
 import {
   save, state
 }
-from '../state.js?v=37';
+from '../state.js?v=38';
 function weeklySkillPractice(u, s) {
   if (!u) return '';
   const p = todayWorkout( {
@@ -141,7 +141,7 @@ function skillDetail(id) {
     ) + ` הבא</button>`): ''}`
   ) + (
     `${proposal ?('<section class="notice"><p>נראה שעמדת בקריטריון — לעבור לשלב הבא?</p><p>אישור הדיווח אינו ' +
-    'אישור טכניקה. תרגילים מתקדמים דורשים בדיקה אישית.</p><button id="confirm-skill-stage">') +(proposal.final ? 'אישור השלמת היעד': 'אישור מעבר שלב'
+    'אישור טכניקה. תרגילים מתקדמים דורשים הצהרה עצמית.</p><button id="confirm-skill-stage">') +(proposal.final ? 'אישור השלמת היעד': 'אישור מעבר שלב'
     ) + '</button></section>': ''}`
   ) + ` ` + (
     `${!state.achieved ?(`<button class="secondary" data-next-skill="` + (

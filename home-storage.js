@@ -1,7 +1,7 @@
 import {
   validateForecast
 }
-from './home-weather.js?v=37';
+from './home-weather.js?v=38';
 export function validateHome(h = {
 }) {
   const fail =() => {

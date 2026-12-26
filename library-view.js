@@ -1,45 +1,45 @@
-import {variationEvidence} from './training-evidence.js?v=37';
-import {xrayPlates, muscleRoles} from './data/xray.js?v=37';
-import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=37';
-import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=37';
-import {recommendTier} from './variation-choice.js?v=37';
+import {variationEvidence} from './training-evidence.js?v=38';
+import {xrayPlates, muscleRoles} from './data/xray.js?v=38';
+import {coachReviewer, coachReviews} from './data/coach-reviews.js?v=38';
+import {exerciseFamilies, familyOf} from './data/exercise-families.js?v=38';
+import {recommendTier} from './variation-choice.js?v=38';
 import {
   skillTarget
 }
-from './journey-view.js?v=37';
+from './journey-view.js?v=38';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=37';
+from './phase-bar.js?v=38';
 import {
   phaseLabel
 }
-from './data/glossary.js?v=37';
+from './data/glossary.js?v=38';
 // Library (ספרייה): pure render + filter helpers. No DOM access, so Node tests can render every area.
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=37';
+from './data/movement-atlas.js?v=38';
 import {
   exercises
 }
-from './data/exercises.js?v=37';
+from './data/exercises.js?v=38';
 import {
   skills
 }
-from './data/skills.js?v=37';
+from './data/skills.js?v=38';
 import {
   workouts
 }
-from './data/workouts.js?v=37';
+from './data/workouts.js?v=38';
 import {
   exerciseVisual, movementThumb
 }
-from './exercise-visuals.js?v=37';
+from './exercise-visuals.js?v=38';
 import {
   skillState, skillSelections
 }
-from './skill-progress.js?v=37';
+from './skill-progress.js?v=38';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }
@@ -388,7 +388,7 @@ export function familyCard(family, {lang = 'he', matches = null, currentId = nul
         ${movementThumb(e, {lang})}<span class="lib-card-body"><span class="lib-card-title">${esc(nameOf(e, lang))}</span>
         <span class="lib-tag">${esc(levelLabel(e.level, lang))}</span>
         <span class="lib-tag">${esc(e.equipment.length ? e.equipment.map(x => equipmentLabel(x, lang)).join(' · ') : equipmentLabel('none', lang))}</span>
-        ${e.advancedOnly || e.novelEccentric ? `<small>${t('נדרש אישור אישי', 'Individual clearance required')}</small>` : ''}
+        ${e.advancedOnly || e.novelEccentric ? `<small>${t('נדרשת הצהרה עצמית', 'Self-declaration required')}</small>` : ''}
         ${currentId === e.id ? `<b>${t('התרגיל הנוכחי', 'Current exercise')}</b>` : ''}
         ${recommended === e.id ? `<b>${t('מומלץ לך', 'Recommended for you')}</b>` : ''}</span></a></li>`;
     }).join('')}</ul>
@@ -752,7 +752,7 @@ export function prescription(e, {
     `</dl>` +
     `${e.advancedOnly ? (
       `<p class="lib-note">` +
-      `${t('בתרגול סקיל: 4–8 ניסיונות קצרים של 5–15 שניות, עם 60–120 שניות בין ניסיונות. דורש בדיקה אישית.',
+      `${t('בתרגול סקיל: 4–8 ניסיונות קצרים של 5–15 שניות, עם 60–120 שניות בין ניסיונות. דורש הצהרה עצמית על ניסיון.',
       'Skill practice: 4–8 short attempts of 5–15 s with 60–120 s between attempts. Individual review required.')}` +
       `</p>`
     ): ''}`

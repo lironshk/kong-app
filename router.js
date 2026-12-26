@@ -1,64 +1,65 @@
-import {renderTourPage, offerTour, isTourActive} from './tour.js?v=37';
-import {exercises} from './data/exercises.js?v=37';
-import {skills} from './data/skills.js?v=37';
-import {shell} from './shell.js?v=37';
+import {renderTourPage, offerTour, isTourActive} from './tour.js?v=38';
+import {exercises} from './data/exercises.js?v=38';
+import {skills} from './data/skills.js?v=38';
+import {shell} from './shell.js?v=38';
 import {
   bindEditorial, destinations
 }
-from './screens/home.js?v=37';
+from './screens/home.js?v=38';
 import {
   state
 }
-from './state.js?v=37';
+from './state.js?v=38';
 import {
   $, user, pageHead, t
 }
-from './shared.js?v=37';
+from './shared.js?v=38';
 import {
   captureView
 }
-from './view-state.js?v=37';
+from './view-state.js?v=38';
 import {
   dashboard
 }
-from './screens/coach.js?v=37';
+from './screens/coach.js?v=38';
 import {
   landing, home
 }
-from './screens/home.js?v=37';
+from './screens/home.js?v=38';
 import {
   library, exerciseDetail
 }
-from './screens/library.js?v=37';
+from './screens/library.js?v=38';
 import {
   onboarding, startOnboarding
 }
-from './screens/onboarding.js?v=37';
+from './screens/onboarding.js?v=38';
 import {
   captureDraft, work
 }
-from './screens/player.js?v=37';
+from './screens/player.js?v=38';
 import {
   research, settings
 }
-from './screens/profile.js?v=37';
+from './screens/profile.js?v=38';
 import {
   history as progress
 }
-from './screens/progress.js?v=37';
+from './screens/progress.js?v=38';
 import {
   skillDetail
 }
-from './screens/skills.js?v=37';
+from './screens/skills.js?v=38';
 import {
   admin
 }
-from './screens/admin.js?v=37';
+from './screens/admin.js?v=38';
 import {
   relief
 }
-from './screens/relief.js?v=37';
-import {review} from './screens/review.js?v=37';
+from './screens/relief.js?v=38';
+import {guestCoach, guestProgress} from './screens/guest.js?v=38';
+import {review} from './screens/review.js?v=38';
 const aliases = {
   today: 'home', history: 'progress', workouts: 'library', program: 'coach', settings: 'profile', research: 'profile'
 };
@@ -240,6 +241,8 @@ export function renderPage() {
   if (state.page === 'relief') return relief();
   if (!user()) {
     if (state.page === 'settings') return startOnboarding();
+    if (state.page === 'coach') return guestCoach();
+    if (state.page === 'history') return guestProgress();
     return landing();
   }( {
     home, coach: dashboard, work, history: progress, settings

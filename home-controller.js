@@ -1,31 +1,31 @@
 import {
   dayKey, weeklyReview, stepReference
 }
-from './home-signals.js?v=37';
+from './home-signals.js?v=38';
 import {
   homeModel
 }
-from './home-view.js?v=37';
+from './home-view.js?v=38';
 import {
   searchCities, fetchForecast, weatherPolicy
 }
-from './home-weather.js?v=37';
+from './home-weather.js?v=38';
 import {
   recordLesson
 }
-from './home-content.js?v=37';
+from './home-content.js?v=38';
 import {
   validateHome
 }
-from './home-storage.js?v=37';
+from './home-storage.js?v=38';
 import {
   setDailyCheckIn
 }
-from './store.js?v=37';
+from './store.js?v=38';
 import {
   escapeHTML as esc
 }
-from './ui.js?v=37';
+from './ui.js?v=38';
 const $ = s => document.querySelector(s);
 export function bindHome( {
   profile: p, save, render, go, modal, toast, onCoach =() => go('coach')

@@ -1,110 +1,110 @@
-import {extraTimeText} from '../session-extras.js?v=37';
-import {clampDifficulty} from '../self-declaration.js?v=37';
-import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=37';
+import {extraTimeText} from '../session-extras.js?v=38';
+import {clampDifficulty} from '../self-declaration.js?v=38';
+import {trainingPreferencesHTML, bindTrainingPreferences, sessionHeaderHTML} from '../session-structure.js?v=38';
 import {
   localDateKey
 }
-from '../calendar.js?v=37';
+from '../calendar.js?v=38';
 import {
   capabilityOffer
 }
-from '../capability-check.js?v=37';
+from '../capability-check.js?v=38';
 import {
   openCoachPreview
 }
-from '../coach-flow.js?v=37';
+from '../coach-flow.js?v=38';
 import {
   todayWorkout
 }
-from '../coach-insights.js?v=37';
+from '../coach-insights.js?v=38';
 import {
   renderDailyHome
 }
-from '../daily-home.js?v=37';
+from '../daily-home.js?v=38';
 import {
   checkInReadiness, dailyDate
 }
-from '../daily-insights.js?v=37';
+from '../daily-insights.js?v=38';
 import {
   workouts
 }
-from '../data/workouts.js?v=37';
+from '../data/workouts.js?v=38';
 import {
   exercises, plan
 }
-from '../engine.js?v=37';
+from '../engine.js?v=38';
 import {
   exerciseVisual
 }
-from '../exercise-visuals.js?v=37';
+from '../exercise-visuals.js?v=38';
 import {
   bindHome
 }
-from '../home-controller.js?v=37';
+from '../home-controller.js?v=38';
 import {
   bindMedia
 }
-from '../media.js?v=37';
+from '../media.js?v=38';
 import {
   renderPhaseBar
 }
-from '../phase-bar.js?v=37';
+from '../phase-bar.js?v=38';
 import {
   currentSessionOptions, refreshSavedSession, sessionInputs as baseSessionInputs
 }
-from '../session-refresh.js?v=37';
+from '../session-refresh.js?v=38';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from '../session-settings.js?v=37';
+from '../session-settings.js?v=38';
 import {
   selectSkill, skillSelections
 }
-from '../skill-progress.js?v=37';
+from '../skill-progress.js?v=38';
 import {
   escapeHTML as esc, icon
 }
-from '../ui.js?v=37';
+from '../ui.js?v=38';
 import {
   buildWorkout
 }
-from '../workout-engine.js?v=37';
+from '../workout-engine.js?v=38';
 import {
   go, render
 }
-from '../router.js?v=37';
+from '../router.js?v=38';
 import {
   capabilityIntro, painReview
 }
-from '../screens/capability.js?v=37';
+from '../screens/capability.js?v=38';
 import {
   openLesson
 }
-from '../screens/home.js?v=37';
+from '../screens/home.js?v=38';
 import {
   renderLibraryResults
 }
-from '../screens/library.js?v=37';
+from '../screens/library.js?v=38';
 import {
   startOnboarding
 }
-from '../screens/onboarding.js?v=37';
+from '../screens/onboarding.js?v=38';
 import {
   bindNextSkill
 }
-from '../screens/skills.js?v=37';
+from '../screens/skills.js?v=38';
 import {
   $, $$, dayIndex, he, on, pageHead, t, tx, user
 }
-from '../shared.js?v=37';
+from '../shared.js?v=38';
 import {
   confirmAction, modal, shell, toast
 }
-from '../shell.js?v=37';
+from '../shell.js?v=38';
 import {
   save, state
 }
-from '../state.js?v=37';
+from '../state.js?v=38';
 function planUpdateNotice() {
   return('<aside id="saved-plan-notice" class="plan-update-notice" role="status"><p>התוכנית עודכנה — ' +
   'להחיל על האימון הבא</p><button type="button" class="secondary" id="apply-plan-now">להחיל עכשיו' + '</button></aside>');

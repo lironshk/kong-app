@@ -1,15 +1,15 @@
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=37';
+from './ui.js?v=38';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=37';
+from './exercise-visuals.js?v=38';
 import {
   playback
 }
-from './data/playback.js?v=37';
+from './data/playback.js?v=38';
 export function youtubeId(url) {
   try {
     const u = new URL(url);

@@ -1,45 +1,45 @@
-import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=37';
-import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=37';
-import { variationSelectorHTML } from './variation-choice.js?v=37';
-import { effortText, painRule, doseText } from './training-safety.js?v=37';
+import {sessionHeaderHTML, roundCardsHTML} from './session-structure.js?v=38';
+import {extraTimeText, extraRowHTML, rampUpNotice} from './session-extras.js?v=38';
+import { variationSelectorHTML } from './variation-choice.js?v=38';
+import { effortText, painRule, doseText } from './training-safety.js?v=38';
 import {
   renderPhaseBar
 }
-from './phase-bar.js?v=37';
+from './phase-bar.js?v=38';
 import {
   captureView
 }
-from './view-state.js?v=37';
+from './view-state.js?v=38';
 import {
   SESSION_DURATIONS, sessionMinutes
 }
-from './session-settings.js?v=37';
+from './session-settings.js?v=38';
 import {
   focusLabels
 }
-from './session-planner.js?v=37';
+from './session-planner.js?v=38';
 import {
   todayWorkout, progressionCheckpoint
 }
-from './coach-insights.js?v=37';
+from './coach-insights.js?v=38';
 import {
   buildWorkout
 }
-from './workout-engine.js?v=37';
+from './workout-engine.js?v=38';
 import {
   exercises
 }
-from './data/exercises.js?v=37';
+from './data/exercises.js?v=38';
 import {
   exerciseVisual
 }
-from './exercise-visuals.js?v=37';
+from './exercise-visuals.js?v=38';
 import {
   escapeHTML as esc, icon
 }
-from './ui.js?v=37';
-import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=37';
-import {openSelfDeclaration} from './self-declaration-view.js?v=37';
+from './ui.js?v=38';
+import {selfDeclared, difficultyLabel, clampDifficulty} from './self-declaration.js?v=38';
+import {openSelfDeclaration} from './self-declaration-view.js?v=38';
 const equipmentLabels = {
   wall: ['קיר', 'Wall'], bar: ['מתח', 'Pull-up bar'], lowbar: ['מוט נמוך', 'Low bar'], band: ['גומייה',
   'Band'], parallel: ['מקבילים', 'Parallel bars'], parallettes: ['מקבילונים', 'Parallettes'], rings: ['טבעות',

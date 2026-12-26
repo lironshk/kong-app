@@ -1,17 +1,17 @@
-import {executionBlock} from './session-execution.js?v=37';
-import { exercises } from './data/exercises.js?v=37';
-import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=37';
-import { adaptTarget } from './engine.js?v=37';
-import { unresolvedPain, returnDecision } from './training-safety.js?v=37';
+import {executionBlock} from './session-execution.js?v=38';
+import { exercises } from './data/exercises.js?v=38';
+import { exerciseFamilies, familyOf } from './data/exercise-families.js?v=38';
+import { adaptTarget } from './engine.js?v=38';
+import { unresolvedPain, returnDecision } from './training-safety.js?v=38';
 import {
   hasEquipment, reviewedClearance, recoveryState, isBlocked, lighterActive,
   variationEvidence, variationPrescription, prescriptionBand, conditionsKnown, evidenceKey, emomPrescription
-} from './training-evidence.js?v=37';
-import { escapeHTML as esc } from './ui.js?v=37';
+} from './training-evidence.js?v=38';
+import { escapeHTML as esc } from './ui.js?v=38';
 const tiers = ['easy', 'regular', 'hard'];
 const labels = {easy: 'קלה', regular: 'רגילה', hard: 'קשה'};
 const byId = id => exercises.find(e => e.id === id);
-const clearanceReason = 'נדרש אישור פרטני בתוקף לתרגילים המתקדמים באימון.';
+const clearanceReason = 'נדרשת הצהרה עצמית על ניסיון כדי לפתוח את התרגילים המתקדמים באימון.';
 const datedLogs = (logs, now) => logs.filter(l => Date.parse(l.completed_at) <= +now).slice()
   .sort((a, b) => Date.parse(a.completed_at) - Date.parse(b.completed_at));
 function currentEvidence(profile, logs, now) {
@@ -75,7 +75,7 @@ export function recommendTier(profile, family, {
   const available = options.filter(o => o.available);
   const result = (option, reason, decision = 'retain') =>
     ({tier: option?.tier ?? null, exerciseId: option?.exerciseId ?? null, reason, options, decision});
-  if (!available.length) return result(null, 'אין כרגע וריאציה זמינה; נדרשים ציוד, התאוששות או אישור פרטני.');
+  if (!available.length) return result(null, 'אין כרגע וריאציה זמינה; נדרשים ציוד, התאוששות או הצהרה עצמית.');
   const authored = options.find(o => o.exerciseId === sourceExerciseId) || options[1];
   const evidenceScope = currentEvidence(profile, logs, now);
   const evidence = options.map(o => ({...o,

@@ -1,4 +1,4 @@
-import {exercises} from './exercises.js?v=37';
+import {exercises} from './exercises.js?v=38';
 const originalSkills = [
   {
     "id": "first-push",

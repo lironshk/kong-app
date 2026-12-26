@@ -2,15 +2,15 @@
 // Spec: per-slot tiers from reported maxes, variation ladders of catalogue ids, ~2 RIR dosing,
 // antagonist supersets, a straight-arm skill block first, and a difficulty control -2..+2.
 // Safety still applies: pain gate, tired readiness, fatigue and return after a break lower difficulty.
-import { exercises } from './data/exercises.js?v=37';
-import { skills } from './data/skills.js?v=37';
-import { skillState } from './skill-progress.js?v=37';
-import { hasEquipment, recoveryState, isBlocked, workSeconds } from './training-evidence.js?v=37';
-import { volumeBudget, fatigueDecision } from './training-volume.js?v=37';
-import { returnDecision } from './training-safety.js?v=37';
-import { plan as safetyPlan } from './engine.js?v=37';
-import { finishExecution } from './session-execution.js?v=37';
-import { applySelfDeclaration, selfConditions, clampDifficulty, difficultyLabel } from './self-declaration.js?v=37';
+import { exercises } from './data/exercises.js?v=38';
+import { skills } from './data/skills.js?v=38';
+import { skillState } from './skill-progress.js?v=38';
+import { hasEquipment, recoveryState, isBlocked, workSeconds } from './training-evidence.js?v=38';
+import { volumeBudget, fatigueDecision } from './training-volume.js?v=38';
+import { returnDecision } from './training-safety.js?v=38';
+import { plan as safetyPlan } from './engine.js?v=38';
+import { finishExecution } from './session-execution.js?v=38';
+import { applySelfDeclaration, selfConditions, clampDifficulty, difficultyLabel } from './self-declaration.js?v=38';
 
 export const VETERAN_PLANNER = 'veteran-1';
 const byId = id => exercises.find(e => e.id === id);
@@ -195,7 +195,7 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
     if (level < 0) sets--;
     if (skill?.ladder.family === 'pull' && s.key === 'vpull') sets--;
     if (skill?.ladder.family === 'push' && s.key === 'hpush') sets--;
-    s.sets = Math.max(2, Math.min(5, sets));
+    s.wanted = s.sets = Math.max(2, Math.min(5, sets));
     const step = s.e.perSide ? 2 : 1;
     s.target = Math.max(step, Math.round(s.dose.target * repScale / step) * step);
     if (s.e.unit !== 'seconds') s.target = Math.min(s.target, s.e.perSide ? 16 : 8);
@@ -210,6 +210,7 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
     for (const s of pair) s.pairRest = Math.max(s.pairRest, Math.ceil((180 - others(s)) / 2 / 5) * 5);
   }
   let skillSets = skill ? (minutes >= 45 ? 5 : 4) - (level < 0 ? 1 : 0) - (level <= -2 ? 1 : 0) : 0;
+  const wantedSkillSets = skillSets;
   const skillHold = skill ? (() => {
     const declaredHold = Number(p.skillProgress?.[skill.trackId]?.maxHold);
     const base = Number.isFinite(declaredHold) && declaredHold > 0 ? Math.round(declaredHold * (level >= 2 ? 0.7 : 0.65)) : 8;
@@ -253,6 +254,21 @@ export function buildVeteranSession({profile, logs = profile?.logs || [], minute
   const tooLong = r => r.blocked ? /אין די זמן/.test(r.reason || '') : seconds(r) > budget;
   while (tooLong(result) && trimStep()) result = assemble();
   if (result.blocked) return result;
+  // Trimming works in coarse steps; hand spare minutes back as extra sets while the measured session still fits.
+  const workSets = r => (r.blocks || []).filter(b => ['work', 'skill'].includes(b.phase)).length;
+  const extra = level >= 0 ? 1 : 0;
+  const tryGrow = (grow, undo) => {
+    grow();
+    const next = assemble();
+    if (!next.blocked && seconds(next) <= budget && workSets(next) > workSets(result)) {result = next; return true;}
+    undo();
+    return false;
+  };
+  const growStep = () => (skillSets < wantedSkillSets && tryGrow(() => skillSets++, () => skillSets--)) ||
+    [...pairs.flat().filter(s => s.compound), ...pairs.flat().filter(s => !s.compound)]
+      .sort((a, b) => (a.sets - a.wanted) - (b.sets - b.wanted))
+      .some(s => s.sets < Math.min(5, s.wanted + extra) && tryGrow(() => s.sets++, () => s.sets--));
+  while (budget - seconds(result) > 90 && growStep());
   const total = seconds(result);
   return {...result, total_seconds: total, minutes: total / 60, unused_seconds: budget - total,
     sets: result.blocks.filter(b => ['work', 'skill'].includes(b.phase)).length};

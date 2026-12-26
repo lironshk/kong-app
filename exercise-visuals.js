@@ -1,13 +1,13 @@
-import {exercises} from './data/exercises.js?v=37';
-import {familyOf} from './data/exercise-families.js?v=37';
+import {exercises} from './data/exercises.js?v=38';
+import {familyOf} from './data/exercise-families.js?v=38';
 import {
   movementAtlas
 }
-from './data/movement-atlas.js?v=37';
+from './data/movement-atlas.js?v=38';
 import {
   poses
 }
-from './data/poses.js?v=37';
+from './data/poses.js?v=38';
 export const visualExerciseIds = Object.keys(poses);
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c =>( {
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -87,7 +87,7 @@ export function siblingOptionsHTML(exercise, {lang = 'he'} = {}) {
     const e = exercises.find(e => e.id === id);
     return e ? `<a href="#library/exercise/${encodeURIComponent(id)}" data-chain-ex="${escape(id)}"
       ${id === exercise.id ? 'aria-current="true"' : ''}>${labels[tier]}: ${escape(he ? e.he : e.en)}
-      ${e.advancedOnly || e.novelEccentric ? ` · ${he ? 'נדרש אישור אישי' : 'Clearance required'}` : ''}</a>` : '';
+      ${e.advancedOnly || e.novelEccentric ? ` · ${he ? 'נדרשת הצהרה עצמית' : 'Self-declaration required'}` : ''}</a>` : '';
   }).join('')}</nav>`;
 }
 export function exerciseVisual(exercise, options = {}) {

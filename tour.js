@@ -1,9 +1,9 @@
-import {focusPlayerHTML} from './focus-player.js?v=37';
-import {openCoachPreview} from './coach-flow.js?v=37';
-import {exercises} from './data/exercises.js?v=37';
-import {effortChoicesHTML} from './player-coach.js?v=37';
-import {createPlayerSignals} from './player-signals.js?v=37';
-import {escapeHTML as esc, formatTime, icon} from './ui.js?v=37';
+import {focusPlayerHTML} from './focus-player.js?v=38';
+import {openCoachPreview} from './coach-flow.js?v=38';
+import {exercises} from './data/exercises.js?v=38';
+import {effortChoicesHTML} from './player-coach.js?v=38';
+import {createPlayerSignals} from './player-signals.js?v=38';
+import {escapeHTML as esc, formatTime, icon} from './ui.js?v=38';
 
 export const TOUR_VERSION = 1;
 const tourStep = (id, route, target, title, text, extra = {}) => ({id, route, target, title, text, ...extra});
@@ -76,7 +76,7 @@ export const TOUR_STEPS = [
   tourStep('skills-path', 'skills/handstand', '.skill-steps', 'השלבים בדרך לסקיל',
     'לכל סקיל יש דרך ברורה מהכנה ליכולת המלאה. רואים את השלבים, בלי לנחש מה צריך ללמוד קודם.'),
   tourStep('skills-current', 'skills/handstand', '.current-stage', 'השלב שלך ותנאי המעבר',
-    'כאן מופיעים התרגיל הנוכחי והקריטריון להתקדמות. מעבר דורש ביצוע מתועד ואישור שלך; תרגיל מתקדם עדיין דורש בדיקה אישית.'),
+    'כאן מופיעים התרגיל הנוכחי והקריטריון להתקדמות. מעבר דורש ביצוע מתועד ואישור שלך; תרגיל מתקדם דורש הצהרה עצמית.'),
   tourStep('progress', 'progress', '#main', 'התקדמות שמבוססת עליך',
     'נשמרים סטים שבוצעו, חזרות או שניות, מאמץ ותנאי ביצוע. המאמן משווה באותם תנאים ושוקל התקדמות, הקלה או התאוששות.'),
   tourStep('profile-style', 'profile', '[aria-label="סגנון אימון"]', 'שגרת אימון שמתאימה לך',
@@ -122,6 +122,8 @@ export function offerTour() {
   if (!['home', 'coach'].includes(env.state.page) && env.initialProfile !== u.id) return;
   clearTimeout(offerTimer);
   offerTimer = (env.schedule || setTimeout)(() => {
+    // The self-declaration opens right after setup; the tour waits its turn instead of covering it.
+    if (globalThis.document?.querySelector?.('.self-declaration-sheet[open]')) return offerTour();
     if (env.user()?.id === u.id && !['work', 'onboarding', 'discover'].includes(env.state.page)) replayTour();
   }, 450);
 }

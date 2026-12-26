@@ -127,3 +127,39 @@ html:root body .welcome-art.welcome-photo::after{content:"";position:absolute;in
   background:linear-gradient(to top,rgba(23,18,13,.55),transparent 38%)}
 @media(max-width:700px){html:root body .welcome-art.welcome-photo{aspect-ratio:4/3;border-radius:16px}}
 html:root body .welcome-step-number{display:none}
+/* First-run tabs (guest.js): a sample session and a skill path, one open list each. */
+html:root body .guest-page{max-width:720px;margin-inline:auto;display:grid;gap:20px;padding-bottom:32px}
+html:root body .guest-page>*{min-width:0}
+html:root body .guest-page header h1{margin:0 0 8px}
+html:root body .guest-page :is(header,.guest-next) p{margin:0;color:var(--text-secondary);line-height:1.6}
+html:root body .guest-page .guest-next{display:grid;gap:12px}
+html:root body .guest-page #guest-start{background:var(--action);color:var(--on-action);min-height:52px;font-weight:700}
+html:root body .guest-controls{display:grid;gap:8px}
+html:root body .guest-segments{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;
+  border-radius:14px;background:var(--surface)}
+html:root body .guest-segment{min-height:48px;padding:6px 8px;border:0;border-radius:10px;background:transparent;box-shadow:none;
+  color:var(--text-secondary);font-weight:600;white-space:nowrap}
+html:root body .guest-segment[aria-pressed=true]{background:var(--accent-soft);color:var(--text-primary)}
+html:root body .guest-segment::before{content:none!important}
+html:root body .guest-skills{grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none}
+html:root body .guest-skills .guest-segment{padding-inline:16px}
+html:root body .guest-page section h2{margin:0 0 8px;font-family:var(--font-ui);font-weight:700;font-size:18px}
+html:root body .guest-list{list-style:none;margin:0;padding:0}
+html:root body .guest-row{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:16px;width:100%;padding:10px 0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-primary);text-align:start;white-space:normal}
+html:root body .guest-list>:not(:last-child){border-bottom:1px solid var(--divider)}
+html:root body .guest-row .lib-media{display:block;padding:0;width:108px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;margin:0}
+html:root body .guest-row .lib-media img{display:block;padding:0;width:100%;height:100%;object-fit:cover}
+html:root body .guest-row strong{display:block;font-size:16px;line-height:1.35}
+html:root body .guest-row small{display:block;margin-top:4px;font-size:14px;color:var(--text-secondary)}
+html:root body .guest-goal{position:relative;overflow:hidden;border-radius:16px;margin-bottom:12px;background:var(--surface)}
+html:root body .guest-goal .lib-media{display:block;padding:0;aspect-ratio:16/10;margin:0;border-radius:0}
+html:root body .guest-goal .lib-media img{display:block;padding:0;width:100%;height:100%;object-fit:cover}
+html:root body .guest-goal>div{padding:14px 16px 16px}
+html:root body .guest-page .guest-goal h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:26px}
+html:root body .guest-goal p{margin:4px 0 0;color:var(--text-secondary)}
+html:root body .guest-path{counter-reset:step}
+html:root body .guest-path li{counter-increment:step;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px}
+html:root body .guest-path li::before{content:counter(step);font-weight:700;color:var(--action);font-variant-numeric:tabular-nums}
+@media(max-width:359px){html:root body .guest-row{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  html:root body .guest-row .lib-media{width:84px}}

@@ -1,11 +1,11 @@
 import {
   exercises
 }
-from './data/exercises.js?v=37';
+from './data/exercises.js?v=38';
 import {
   loadingExposure, conditionsKnown, evidenceKey
 }
-from './training-evidence.js?v=37';
+from './training-evidence.js?v=38';
 // Pattern budgets are an editorial distribution, not muscle hypertrophy bands.
 export const volumeFamily = e => e.group === 'pull' || e.movementPattern === 'straight_arm_pull' ? 'pull': e.group === 'push' ? 'push': ['squat',
 'single_leg'].includes(e.movementPattern) ? 'knee': ['hinge', 'hip_extension', 'knee_flexion'].includes(e.movementPattern) ? 'hip': e.group ===
